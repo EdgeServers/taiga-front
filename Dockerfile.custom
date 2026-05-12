@@ -1,0 +1,19 @@
+ARG BASE_TAG=6.9.0
+
+FROM node:16.19.1-bullseye AS builder
+WORKDIR /src
+ENV NODE_OPTIONS=--openssl-legacy-provider
+
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+RUN npx gulp deploy
+
+FROM taigaio/taiga-front:${BASE_TAG}
+
+USER root
+
+RUN rm -rf /taiga/dist
+COPY --from=builder /src/dist /taiga/dist
+COPY docker/conf.json.template /taiga/dist/conf.json.template
