@@ -1,14 +1,7 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
-//- Copyright (c) 2021-present Kaleidos INC
-
-.login-form-container(tg-login)
-    form.login-form(ng-if="defaultLoginEnabled")
-        fieldset
-            input(
+div(tg-login)
+    form(ng-if="defaultLoginEnabled").tw-space-y-4
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="text"
                 autocorrect="off"
                 autocapitalize="none"
@@ -19,8 +12,8 @@
                 placeholder="{{'LOGIN_COMMON.PLACEHOLDER_AUTH_NAME' | translate}}"
             )
 
-        fieldset.login-password
-            input(
+        fieldset.tw-p-0.tw-m-0.tw-border-0.tw-relative
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="password"
                 name="password"
                 data-required="true"
@@ -29,29 +22,31 @@
                 ng-keyup="onKeyUp($event)"
             )
 
-            a.forgot-pass(
-                href=""
-                tg-nav="forgot-password"
-                title="{{'LOGIN_COMMON.TITLE_LINK_FORGOT_PASSWORD' | translate}}"
-                translate="LOGIN_COMMON.LINK_FORGOT_PASSWORD"
-            )
-
             tg-capslock
 
-        fieldset.end
-            button.btn-small.full(
+            .tw-text-right.tw-mt-2
+                a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(
+                    href=""
+                    tg-nav="forgot-password"
+                    title="{{'LOGIN_COMMON.TITLE_LINK_FORGOT_PASSWORD' | translate}}"
+                    translate="LOGIN_COMMON.LINK_FORGOT_PASSWORD"
+                )
+
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            button.tw-w-full.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-3.tw-px-4.tw-rounded-md.hover_tw-bg-blue-700.tw-transition.disabled_tw-opacity-50(
                 variant="primary"
                 type="submit"
                 title="{{'LOGIN_COMMON.ACTION_SIGN_IN' | translate}}"
                 translate="LOGIN_COMMON.ACTION_SIGN_IN"
             )
 
-    .contrib-plugins-wrapper(ng-if="authPlugins.length")
-        label(translate="LOGIN_COMMON.ALT_LOGIN", ng-if="defaultLoginEnabled")
+    .tw-mt-6(ng-if="authPlugins.length")
+        label.tw-block.tw-text-xs.tw-uppercase.tw-text-gray-500.tw-text-center.tw-mb-3(translate="LOGIN_COMMON.ALT_LOGIN", ng-if="defaultLoginEnabled")
 
-        fieldset(
+        fieldset.tw-p-0.tw-m-0.tw-border-0(
             ng-repeat="plugin in authPlugins"
             ng-include="plugin.template"
         )
 
-    tg-public-register-message
+    .tw-mt-6.tw-text-center.tw-text-sm.tw-text-gray-600
+        tg-public-register-message

@@ -1,19 +1,11 @@
+div(tg-forgot-password)
+    .tw-text-center.tw-mb-6
+        p.tw-text-sm.tw-text-gray-700.tw-m-0(translate="FORGOT_PASSWORD_FORM.TITLE")
+        p.tw-text-xs.tw-text-gray-500.tw-mt-1(translate="FORGOT_PASSWORD_FORM.SUBTITLE")
 
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
-//- Copyright (c) 2021-present Kaleidos INC
-
-div.forgot-form-container(tg-forgot-password)
-    p.forgot-text
-        span(translate="FORGOT_PASSWORD_FORM.TITLE")
-        br
-        span(translate="FORGOT_PASSWORD_FORM.SUBTITLE")
-
-    form(ng-submit="ctrl.submit()")
-        fieldset
-            input(
+    form.tw-space-y-4(ng-submit="ctrl.submit()")
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="text"
                 autocorrect="off"
                 autocapitalize="none"
@@ -22,12 +14,12 @@ div.forgot-form-container(tg-forgot-password)
                 data-required="true"
                 placeholder="{{'FORGOT_PASSWORD_FORM.PLACEHOLDER_FIELD' | translate}}"
             )
-        fieldset
-            button.btn-small.full(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            button.tw-w-full.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-3.tw-px-4.tw-rounded-md.hover_tw-bg-blue-700.tw-transition(
                 variant="primary"
                 title="{{'FORGOT_PASSWORD_FORM.ACTION_RESET_PASSWORD' | translate}}"
                 translate="FORGOT_PASSWORD_FORM.ACTION_RESET_PASSWORD"
             )
 
-        .register-text
-            a(href="", tg-nav="login", translate="FORGOT_PASSWORD_FORM.LINK_CANCEL")
+        .tw-text-center.tw-text-sm.tw-mt-4
+            a.tw-text-blue-600.tw-no-underline.hover_tw-underline(href="", tg-nav="login", translate="FORGOT_PASSWORD_FORM.LINK_CANCEL")

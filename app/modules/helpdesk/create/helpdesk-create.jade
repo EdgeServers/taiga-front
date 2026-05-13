@@ -1,5 +1,5 @@
 .tw-max-w-3xl.tw-mx-auto.tw-px-6.tw-py-8
-    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover:tw-underline.tw-mb-3.tw-inline-block(
+    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline.tw-mb-3.tw-inline-block(
         href="#"
         ng-click="vm.cancel(); $event.preventDefault()"
     ) &larr; Back to helpdesk
@@ -14,7 +14,7 @@
         form.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6.tw-space-y-4(ng-submit="vm.submit()")
             div
                 label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Subject
-                input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent(
+                input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                     type="text"
                     ng-model="vm.form.subject"
                     required
@@ -23,12 +23,12 @@
 
             div
                 label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Description
-                textarea.tw-w-full.tw-min-h-36.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent(
+                textarea.tw-w-full.tw-min-h-36.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                     ng-model="vm.form.body"
                     required
                 )
 
-            .tw-grid.tw-grid-cols-1.md:tw-grid-cols-2.tw-gap-4
+            .tw-grid.tw-grid-cols-1.md_tw-grid-cols-2.tw-gap-4
                 div
                     label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Priority
                     select.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(ng-model="vm.form.priority")
@@ -43,7 +43,7 @@
 
             fieldset.tw-border.tw-border-gray-200.tw-rounded-md.tw-p-4
                 legend.tw-px-2.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500 Requester (optional — defaults to you)
-                .tw-grid.tw-grid-cols-1.md:tw-grid-cols-2.tw-gap-3
+                .tw-grid.tw-grid-cols-1.md_tw-grid-cols-2.tw-gap-3
                     div
                         label.tw-block.tw-text-xs.tw-text-gray-600.tw-mb-1 Email
                         input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(
@@ -58,11 +58,11 @@
                         )
 
             .tw-flex.tw-gap-3.tw-pt-2
-                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled:tw-opacity-50.disabled:tw-cursor-not-allowed.hover:tw-bg-blue-700.tw-transition(
+                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled_tw-opacity-50.disabled_tw-cursor-not-allowed.hover_tw-bg-blue-700.tw-transition(
                     type="submit"
                     ng-disabled="vm.submitting || !vm.form.subject || !vm.form.body"
                 ) {{ vm.submitting ? "Creating…" : "Create ticket" }}
-                button.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-border.tw-border-gray-300.hover:tw-bg-gray-50.tw-transition(
+                button.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-border.tw-border-gray-300.hover_tw-bg-gray-50.tw-transition(
                     type="button"
                     ng-click="vm.cancel()"
                 ) Cancel

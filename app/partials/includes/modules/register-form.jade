@@ -1,16 +1,9 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
-//- Copyright (c) 2021-present Kaleidos INC
-
-div.register-form-container(tg-register)
-    form.register-form
+div(tg-register)
+    form.tw-space-y-4
         tg-register-options
 
-        fieldset
-            input(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="text"
                 autocorrect="off"
                 autocapitalize="none"
@@ -22,8 +15,8 @@ div.register-form-container(tg-register)
                 placeholder="{{'REGISTER_FORM.PLACEHOLDER_NAME' | translate}}"
             )
 
-        fieldset
-            input(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="text"
                 name="full_name"
                 ng-model="data.full_name"
@@ -32,8 +25,8 @@ div.register-form-container(tg-register)
                 placeholder="{{'REGISTER_FORM.PLACEHOLDER_FULL_NAME' | translate}}"
             )
 
-        fieldset
-            input(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="email"
                 name="email"
                 ng-model="data.email"
@@ -42,8 +35,8 @@ div.register-form-container(tg-register)
                 placeholder="{{'REGISTER_FORM.PLACEHOLDER_EMAIL' | translate}}"
             )
 
-        fieldset
-            input(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 type="password"
                 name="password"
                 tg-capslock
@@ -56,26 +49,27 @@ div.register-form-container(tg-register)
         //- Only displays terms notice when terms plugin is loaded.
         tg-terms-of-service-and-privacy-policy-notice(target="data.accepted_terms")
 
-        fieldset.end
-            button.btn-small.full(
+        fieldset.tw-p-0.tw-m-0.tw-border-0
+            button.tw-w-full.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-3.tw-px-4.tw-rounded-md.hover_tw-bg-blue-700.tw-transition.disabled_tw-opacity-50.disabled_tw-cursor-not-allowed(
                 variant="primary"
                 ng-disabled="data.accepted_terms == false"
                 title="{{'REGISTER_FORM.ACTION_SIGN_UP' | translate}}"
                 translate="REGISTER_FORM.ACTION_SIGN_UP"
             )
 
-        .contrib-plugins-wrapper(ng-if="authPlugins.length")
-            label(translate="LOGIN_COMMON.ALT_LOGIN")
+        .tw-mt-6(ng-if="authPlugins.length")
+            label.tw-block.tw-text-xs.tw-uppercase.tw-text-gray-500.tw-text-center.tw-mb-3(translate="LOGIN_COMMON.ALT_LOGIN")
 
-            fieldset(
+            fieldset.tw-p-0.tw-m-0.tw-border-0(
                 ng-repeat="plugin in authPlugins"
                 ng-include="plugin.template"
             )
 
-        a.register-text-top(
-            href=""
-            title="{{'REGISTER_FORM.TITLE_LINK_LOGIN' | translate}}"
-            tg-nav="login"
-            tg-nav-get-params="{\"next\": \"{{nextUrl}}\"}"
-            translate="REGISTER_FORM.LINK_LOGIN"
-        )
+        .tw-mt-6.tw-text-center.tw-text-sm
+            a.tw-text-blue-600.tw-no-underline.hover_tw-underline(
+                href=""
+                title="{{'REGISTER_FORM.TITLE_LINK_LOGIN' | translate}}"
+                tg-nav="login"
+                tg-nav-get-params="{\"next\": \"{{nextUrl}}\"}"
+                translate="REGISTER_FORM.LINK_LOGIN"
+            )

@@ -13,6 +13,13 @@
 
 module.exports = {
     prefix: 'tw-',
+    // Use `_` instead of `:` for variants (focus_, hover_, md_, ...).
+    // Reason: Jade reserves `:` for its filter syntax, so any
+    // dot-shorthand class containing a colon (e.g. `.focus:tw-ring-2`)
+    // fails to compile and the template silently drops out of the
+    // bundle. Underscore lets us keep the dot-shorthand syntax across
+    // the codebase.
+    separator: '_',
     content: [
         './app/**/*.jade',
         './app/**/*.html',

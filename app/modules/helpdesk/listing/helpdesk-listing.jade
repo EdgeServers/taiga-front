@@ -1,7 +1,7 @@
 .tw-max-w-6xl.tw-mx-auto.tw-px-6.tw-py-8
     header.tw-flex.tw-items-center.tw-justify-between.tw-mb-6
         h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900 Helpdesk
-        a.tw-inline-flex.tw-items-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover:tw-bg-blue-700.tw-transition(
+        a.tw-inline-flex.tw-items-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
             href="#"
             ng-click="vm.location.path('/helpdesk/new'); $event.preventDefault()"
         ) + New ticket
@@ -28,17 +28,17 @@
                             th.tw-px-4.tw-py-3.tw-font-medium Requester
                             th.tw-px-4.tw-py-3.tw-font-medium Updated
                     tbody.tw-divide-y.tw-divide-gray-200
-                        tr.hover:tw-bg-blue-50.tw-cursor-pointer.tw-transition(
+                        tr.hover_tw-bg-blue-50.tw-cursor-pointer.tw-transition(
                             ng-repeat="t in vm.tickets track by t.id"
                             ng-click="vm.open(t)"
                         )
                             td.tw-px-4.tw-py-3.tw-text-gray-500.tw-font-mono &#35;{{ t.sequence_no }}
                             td.tw-px-4.tw-py-3.tw-text-gray-900.tw-font-medium {{ t.subject }}
                             td.tw-px-4.tw-py-3
-                                span.tw-inline-flex.tw-items-center.tw-bg-gray-100.tw-text-gray-700.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full {{ vm.statusName(t.status) }}
+                                span.tw-inline-flex.tw-items-center.tw-bg-gray-100.tw-text-gray-700.tw-text-xs.tw-font-medium.tw-px-2.tw-py-1.tw-rounded-full {{ vm.statusName(t.status) }}
                             td.tw-px-4.tw-py-3.tw-text-gray-600 {{ vm.queueName(t.queue) }}
                             td.tw-px-4.tw-py-3
-                                span.tw-inline-flex.tw-items-center.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full(
+                                span.tw-inline-flex.tw-items-center.tw-text-xs.tw-font-medium.tw-px-2.tw-py-1.tw-rounded-full(
                                     ng-class="{ 'tw-bg-red-100 tw-text-red-700': t.priority === 'urgent', 'tw-bg-amber-100 tw-text-amber-700': t.priority === 'high', 'tw-bg-blue-100 tw-text-blue-700': t.priority === 'normal', 'tw-bg-gray-100 tw-text-gray-600': t.priority === 'low' }"
                                 ) {{ t.priority }}
                             td.tw-px-4.tw-py-3.tw-text-gray-600 {{ t.requester_email || t.requester_user || "—" }}

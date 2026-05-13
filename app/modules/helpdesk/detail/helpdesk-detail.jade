@@ -1,5 +1,5 @@
 .tw-max-w-4xl.tw-mx-auto.tw-px-6.tw-py-8(ng-if="!vm.loading && !vm.error")
-    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover:tw-underline.tw-mb-3.tw-inline-block(
+    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline.tw-mb-3.tw-inline-block(
         href="#"
         ng-click="vm.back(); $event.preventDefault()"
     ) &larr; Back to helpdesk
@@ -8,11 +8,11 @@
         | {{ vm.ticket.subject }}
 
     section.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6.tw-mb-6
-        dl.tw-grid.tw-grid-cols-2.md:tw-grid-cols-4.tw-gap-4
+        dl.tw-grid.tw-grid-cols-2.md_tw-grid-cols-4.tw-gap-4
             div
                 dt.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Status
                 dd
-                    select.tw-w-full.tw-text-sm.tw-px-2.tw-py-1.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500(
+                    select.tw-w-full.tw-text-sm.tw-px-2.tw-py-1.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500(
                         ng-model="vm.ticket.status"
                         ng-change="vm.changeStatus(vm.ticket.status)"
                     )
@@ -40,7 +40,7 @@
         ).tw-border.tw-rounded-lg.tw-shadow-sm.tw-p-4.tw-mb-3
             .tw-flex.tw-items-center.tw-justify-between.tw-mb-2
                 .tw-flex.tw-items-center.tw-gap-2.tw-text-xs.tw-text-gray-600
-                    span(ng-if="c.is_internal_note").tw-inline-flex.tw-items-center.tw-bg-amber-100.tw-text-amber-800.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full Internal note
+                    span(ng-if="c.is_internal_note").tw-inline-flex.tw-items-center.tw-bg-amber-100.tw-text-amber-800.tw-text-xs.tw-font-medium.tw-px-2.tw-py-1.tw-rounded-full Internal note
                     span.tw-font-medium.tw-text-gray-700 {{ c.author_email || c.author || "system" }}
                 span.tw-text-xs.tw-text-gray-400 {{ c.created_at | date:'short' }}
             pre.tw-whitespace-pre-wrap.tw-text-sm.tw-text-gray-900.tw-font-sans.tw-m-0 {{ c.body }}
@@ -48,7 +48,7 @@
     section.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6
         h3.tw-text-sm.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-3 Reply
         form(ng-submit="vm.submitReply()")
-            textarea.tw-w-full.tw-min-h-24.tw-text-sm.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent.tw-mb-3(
+            textarea.tw-w-full.tw-min-h-24.tw-text-sm.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent.tw-mb-3(
                 ng-model="vm.reply.body"
                 placeholder="Type your reply…"
             )
@@ -56,7 +56,7 @@
                 label.tw-flex.tw-items-center.tw-gap-2.tw-text-sm.tw-text-gray-700.tw-cursor-pointer
                     input.tw-h-4.tw-w-4.tw-rounded.tw-border-gray-300(type="checkbox", ng-model="vm.reply.is_internal_note")
                     span Internal note (staff only)
-                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled:tw-opacity-50.disabled:tw-cursor-not-allowed.hover:tw-bg-blue-700.tw-transition(
+                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled_tw-opacity-50.disabled_tw-cursor-not-allowed.hover_tw-bg-blue-700.tw-transition(
                     type="submit"
                     ng-disabled="!vm.reply.body || !vm.reply.body.trim()"
                 ) Send reply
