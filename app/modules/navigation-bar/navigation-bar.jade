@@ -1,41 +1,43 @@
-
 //- This source code is licensed under the terms of the
 //- GNU Affero General Public License found in the LICENSE file in
 //- the root directory of this source tree.
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-nav.navbar(ng-if="vm.isEnabledHeader")
-    .nav-left
-        a.logo(
+nav.tw-bg-white.tw-border-b.tw-border-gray-200.tw-shadow-sm.tw-h-14.tw-flex.tw-items-center.tw-justify-between.tw-px-4(ng-if="vm.isEnabledHeader")
+    .tw-flex.tw-items-center.tw-gap-2
+        a.tw-flex.tw-items-center.tw-h-10.tw-w-10.tw-text-blue-600(
             ng-if="!vm.isAuthenticated"
-            href="https://taiga.io/",
+            href="https://taiga.io/"
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
             include ../../svg/logo.svg
 
-        a.logo(
+        a.tw-flex.tw-items-center.tw-h-10.tw-w-10.tw-text-blue-600(
             ng-if="vm.isAuthenticated"
-            href="#",
-            tg-nav="home",
+            href="#"
+            tg-nav="home"
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
             include ../../svg/logo.svg
 
-        .topnav-dropdown-wrapper(
+        //- Project-list dropdown. The `.tw-group` parent enables
+        //- `group-hover_tw-block` on the panel inside the directive
+        //- template (dropdown-project-list.jade).
+        .tw-relative.tw-group.tw-h-14.tw-flex.tw-items-center(
             ng-if="vm.isAuthenticated"
             tg-dropdown-project-list
             active="vm.active == 'projects' || vm.active == 'project'"
         )
 
-    .nav-right.center(ng-if="!vm.isAuthenticated")
-        a.login(
+    .tw-flex.tw-items-center.tw-gap-1(ng-if="!vm.isAuthenticated")
+        a.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-px-3.tw-py-2.tw-rounded-md.tw-no-underline.hover_tw-bg-gray-100.tw-transition(
             ng-click="vm.login()"
-            href="#",
+            href="#"
             title="{{ 'LOGIN_COMMON.ACTION_SIGN_IN' | translate }}"
             translate="LOGIN_COMMON.ACTION_SIGN_IN"
         )
-        a.register(
+        a.tw-text-sm.tw-font-medium.tw-text-white.tw-bg-blue-600.tw-px-3.tw-py-2.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
             href="#"
             ng-if="vm.publicRegisterEnabled"
             tg-nav="register"
@@ -43,43 +45,39 @@ nav.navbar(ng-if="vm.isEnabledHeader")
             translate="REGISTER_FORM.ACTION_SIGN_UP"
         )
 
-    .nav-right(ng-if="vm.isAuthenticated")
-        a(
-            tg-nav="discover",
-            ng-class="{'active': vm.active == 'discover' }"
+    .tw-flex.tw-items-center.tw-gap-1(ng-if="vm.isAuthenticated")
+        a.tw-flex.tw-items-center.tw-justify-center.tw-w-10.tw-h-10.tw-rounded-md.tw-text-gray-600.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
+            tg-nav="discover"
+            ng-class="{'tw-bg-blue-50 tw-text-blue-600': vm.active == 'discover' }"
             title="{{'PROJECT.NAVIGATION.DISCOVER_TITLE' | translate}}"
         )
             tg-svg(svg-icon="icon-compass")
 
-        //- EdgeServers: helpdesk + organizations entries.
-        //- Existing .navbar SCSS controls the bar's flex layout
-        //- and dropdown hover-to-open behaviour; we layer Tailwind
-        //- utilities on top here just to style the new links.
-        a.es-nav-link.tw-text-white.tw-text-sm.tw-font-medium.tw-px-3.tw-h-full.tw-flex.tw-items-center.tw-no-underline.hover_tw-text-white.hover_tw-bg-black.hover_tw-bg-opacity-10.tw-transition(
+        a.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-px-3.tw-py-2.tw-rounded-md.tw-no-underline.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
             href="/helpdesk"
             title="Helpdesk"
-            ng-class="{'active': vm.active == 'helpdesk' }"
+            ng-class="{'tw-bg-blue-50 tw-text-blue-600': vm.active == 'helpdesk' }"
         ) Helpdesk
 
-        a.es-nav-link.tw-text-white.tw-text-sm.tw-font-medium.tw-px-3.tw-h-full.tw-flex.tw-items-center.tw-no-underline.hover_tw-text-white.hover_tw-bg-black.hover_tw-bg-opacity-10.tw-transition(
+        a.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-px-3.tw-py-2.tw-rounded-md.tw-no-underline.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
             href="/organizations"
             title="Organizations"
-            ng-class="{'active': vm.active == 'organizations' }"
+            ng-class="{'tw-bg-blue-50 tw-text-blue-600': vm.active == 'organizations' }"
         ) Orgs
 
-        .topnav-dropdown-wrapper.nav-bar-support(ng-if="vm.customSupportUrl")
-            a(
-                ng-if="vm.customSupportUrl"
-                href="{{ vm.customSupportUrl }}",
-                target="_blank",
-                title="{{'PROJECT.NAVIGATION.HELP_TITLE' | translate}}",
+        //- Help / support dropdown
+        .tw-relative.tw-group.tw-h-14.tw-flex.tw-items-center(ng-if="vm.customSupportUrl")
+            a.tw-flex.tw-items-center.tw-justify-center.tw-w-10.tw-h-10.tw-rounded-md.tw-text-gray-600.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
+                href="{{ vm.customSupportUrl }}"
+                target="_blank"
+                title="{{'PROJECT.NAVIGATION.HELP_TITLE' | translate}}"
             )
                 tg-svg(svg-icon="icon-help-circle")
 
-            .navbar-dropdown.navigation-help
-                ul
+            .tw-hidden.group-hover_tw-block.tw-absolute.tw-right-0.tw-top-full.tw-z-50.tw-mt-1.tw-w-64.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-lg.tw-py-2
+                ul.tw-list-none.tw-m-0.tw-p-0
                     li(ng-if="vm.userpilotEnabled")
-                        a.secondary(
+                        a.tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
                             href="#"
                             title="{{ vm.userPilotTitle }}"
                         )
@@ -87,27 +85,31 @@ nav.navbar(ng-if="vm.isEnabledHeader")
                             span {{ vm.userPilotTitle }}
 
                     li
-                        a.secondary(
-                            href="{{ vm.customSupportUrl }}",
-                            target="_blank",
+                        a.tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+                            href="{{ vm.customSupportUrl }}"
+                            target="_blank"
                             title="{{ 'PROJECT.NAVIGATION.TAIGA_COMMUNITY_TITLE' | translate }}"
                         )
                             tg-svg(svg-icon="icon-resources")
                             span {{ 'PROJECT.NAVIGATION.TAIGA_COMMUNITY' | translate }}
 
                     li
-                        a.secondary(
+                        a.tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
                             ng-show="vm.isFeedbackEnabled"
                             href="#"
-                            ng-click="vm.sendFeedback()",
+                            ng-click="vm.sendFeedback()"
                             title="{{ 'PROJECT.NAVIGATION.FEEDBACK_TITLE' | translate }}"
                         )
                             tg-svg(svg-icon="icon-message-square")
                             span {{ 'PROJECT.NAVIGATION.FEEDBACK' | translate }}
 
-        .topnav-dropdown-wrapper(
+        //- Notifications. Uses ng-show + ng-mouseover/leave (template
+        //- internal), so the wrapper here only needs to provide the
+        //- positioning anchor.
+        .tw-relative.tw-h-14.tw-flex.tw-items-center(
             tg-dropdown-notifications
             active="vm.active == 'notifications'"
         )
 
-        div(tg-dropdown-user)
+        //- User menu
+        .tw-relative.tw-group.tw-h-14.tw-flex.tw-items-center(tg-dropdown-user)

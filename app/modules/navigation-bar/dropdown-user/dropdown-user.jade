@@ -1,72 +1,74 @@
-
 //- This source code is licensed under the terms of the
 //- GNU Affero General Public License found in the LICENSE file in
 //- the root directory of this source tree.
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.dropdown-user-inner
-    .dropdown-user-navbar
-        a.user-avatar(
-            tg-nav="profile"
-            title="{{ vm.user.get('full_name_display') }}"
+.tw-flex.tw-items-center.tw-gap-1.tw-px-2.tw-py-1.tw-rounded-md.hover_tw-bg-gray-100.tw-transition
+    a.tw-block.tw-w-9.tw-h-9.tw-rounded-full.tw-overflow-hidden(
+        tg-nav="profile"
+        title="{{ vm.user.get('full_name_display') }}"
+    )
+        img.tw-w-full.tw-h-full.tw-object-cover(
+            tg-avatar="vm.user"
+            alt="{{ vm.user.get('full_name_display') }}"
         )
-            img(
+
+    button.tw-text-gray-500.hover_tw-text-gray-900.tw-bg-transparent.tw-border-0.tw-cursor-pointer
+        tg-svg(svg-icon="icon-chevron-down")
+
+.tw-hidden.group-hover_tw-block.tw-absolute.tw-right-0.tw-top-full.tw-z-50.tw-mt-1.tw-w-72.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-lg
+    .tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-3.tw-border-b.tw-border-gray-200
+        a.tw-block.tw-w-12.tw-h-12.tw-rounded-full.tw-overflow-hidden.tw-flex-shrink-0(
+            tg-nav="profile"
+            href="#"
+        )
+            img.tw-w-full.tw-h-full.tw-object-cover(
                 tg-avatar="vm.user"
-                alt="{{ vm.user.get('full_name_display') }}"
+                alt="{{ ::vm.user.get('full_name_display') }}"
             )
-
-        button.chevron
-            tg-svg(svg-icon="icon-chevron-down")
-
-    div.navbar-dropdown.dropdown-user
-        .dropdown-user-profile
-            a.profile-link.avatar(
-                tg-nav="profile",
+        .tw-min-w-0
+            a.tw-block.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-no-underline.tw-truncate(
+                tg-nav="profile"
                 href="#"
+            ) {{ ::vm.user.get('full_name_display') }}
+            .tw-text-xs.tw-text-gray-500.tw-truncate {{ ::vm.user.get('email') }}
+            a.tw-text-xs.tw-text-blue-600.tw-no-underline.hover_tw-underline(
+                href="#"
+                tg-nav="user-settings-user-profile"
+                title="{{'PROJECT.NAVIGATION.EDIT_PROFILE' | translate}}"
+                translate="PROJECT.NAVIGATION.EDIT_PROFILE"
             )
-                img(
-                    tg-avatar="vm.user"
-                    alt="{{ ::vm.user.get('full_name_display') }}"
-                )
-            .dropdown-user-data
-                a.profile-link.full-name(
-                    tg-nav="profile",
-                    href="#"
-                ) {{ ::vm.user.get('full_name_display') }}
-                .profile-link.email {{ ::vm.user.get('email') }}
-                p
-                    a.edit-profile(
-                        href="#",
-                        tg-nav="user-settings-user-profile",
-                        title="{{'PROJECT.NAVIGATION.EDIT_PROFILE' | translate}}",
-                        translate="PROJECT.NAVIGATION.EDIT_PROFILE")
 
-        ul
-            li.plugin(ng-repeat="plugin in vm.userSettingsPlugins")
-                a.secondary(
-                    href=""
-                    tg-nav="user-settings-contrib:plugin=plugin.slug"
-                    ng-class="{active: plugin.slug == currentPlugin.slug}"
-                )
-                    span.title {{ plugin.name }}
-            li.user-profile-option
-                a.secondary(
-                    href="#",
-                    tg-nav="user-settings-user-change-password",
-                    title="{{'PROJECT.NAVIGATION.ACCOUNT_SETTINGS' | translate}}",
-                    translate="PROJECT.NAVIGATION.ACCOUNT_SETTINGS")
+    ul.tw-list-none.tw-m-0.tw-p-0.tw-py-2
+        li(ng-repeat="plugin in vm.userSettingsPlugins")
+            a.tw-flex.tw-items-center.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+                href=""
+                tg-nav="user-settings-contrib:plugin=plugin.slug"
+                ng-class="{'tw-bg-blue-50 tw-text-blue-700': plugin.slug == currentPlugin.slug}"
+            )
+                span {{ plugin.name }}
 
-            li.user-profile-option
-                a.secondary(
-                    href="#",
-                    tg-nav="user-settings-mail-notifications",
-                    title="{{'PROJECT.NAVIGATION.NOTIFICATIONS_TITLE' | translate}}",
-                    translate="PROJECT.NAVIGATION.NOTIFICATIONS")
+        li
+            a.tw-flex.tw-items-center.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+                href="#"
+                tg-nav="user-settings-user-change-password"
+                title="{{'PROJECT.NAVIGATION.ACCOUNT_SETTINGS' | translate}}"
+                translate="PROJECT.NAVIGATION.ACCOUNT_SETTINGS"
+            )
 
-            li.user-profile-option
-                a(
-                    href="#",
-                    ng-click="vm.logout()",
-                    title="{{'COMMON.LOGOUT' | translate}}",
-                    translate="COMMON.LOGOUT")
+        li
+            a.tw-flex.tw-items-center.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+                href="#"
+                tg-nav="user-settings-mail-notifications"
+                title="{{'PROJECT.NAVIGATION.NOTIFICATIONS_TITLE' | translate}}"
+                translate="PROJECT.NAVIGATION.NOTIFICATIONS"
+            )
+
+        li.tw-border-t.tw-border-gray-200.tw-mt-2.tw-pt-2
+            a.tw-flex.tw-items-center.tw-px-4.tw-py-2.tw-text-sm.tw-text-red-600.tw-no-underline.hover_tw-bg-red-50.tw-transition(
+                href="#"
+                ng-click="vm.logout()"
+                title="{{'COMMON.LOGOUT' | translate}}"
+                translate="COMMON.LOGOUT"
+            )

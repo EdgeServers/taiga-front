@@ -1,35 +1,43 @@
-
 //- This source code is licensed under the terms of the
 //- GNU Affero General Public License found in the LICENSE file in
 //- the root directory of this source tree.
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-a(
+a.tw-relative.tw-flex.tw-items-center.tw-justify-center.tw-w-10.tw-h-10.tw-rounded-md.tw-text-gray-600.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
     href=""
     title="{{ 'EVENTS.TITLE' | translate }}"
     tg-nav="notifications"
     ng-mouseover="visible=true"
-    ng-class="{'active': active, 'pending-notifications': total}"
+    ng-class="{'tw-bg-blue-50 tw-text-blue-600': active}"
 )
     tg-svg(svg-icon="icon-bell")
-    div.counter(ng-if="total", ng-class="{'counter-active': newEvent, 'large': total > 99, 'small': total < 10}") {{ total }}
-div.navbar-dropdown-notifications(
-    ng-show="visible",
+    div.tw-absolute.tw-top-1.tw-right-1.tw-min-w-5.tw-h-5.tw-px-1.tw-bg-red-500.tw-text-white.tw-text-xs.tw-font-semibold.tw-rounded-full.tw-flex.tw-items-center.tw-justify-center(
+        ng-if="total"
+        ng-class="{'tw-bg-red-600': newEvent}"
+    ) {{ total }}
+
+div.tw-absolute.tw-right-0.tw-top-full.tw-z-50.tw-mt-1.tw-w-96.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-lg(
+    ng-show="visible"
     ng-mouseleave="visible=false"
 )
-    .header
-        a.action(href="", ng-class="{'disabled': !total}", ng-click="!total||setAllAsRead()") {{ 'EVENTS.DISMISS_ALL' | translate }}
+    .tw-flex.tw-items-center.tw-justify-between.tw-px-4.tw-py-3.tw-border-b.tw-border-gray-200
+        h3.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-m-0(translate="EVENTS.TITLE")
+        a.tw-text-xs.tw-text-blue-600.tw-no-underline.hover_tw-underline(
+            href=""
+            ng-class="{'tw-opacity-50 tw-pointer-events-none': !total}"
+            ng-click="!total||setAllAsRead()"
+        ) {{ 'EVENTS.DISMISS_ALL' | translate }}
 
-    .notifications-wrapper
-        .empty(ng-if="!total && !loading")
+    .tw-max-h-96.tw-overflow-y-auto
+        .tw-px-4.tw-py-6.tw-text-center.tw-text-sm.tw-text-gray-500(ng-if="!total && !loading")
             span {{ 'EVENTS.NO_NEW_EVENTS' | translate }}
 
-        tg-notifications-list#my-notifications.dropdown-notifications-list(
-            only-unread="true",
+        tg-notifications-list#my-notifications.tw-block(
+            only-unread="true"
             infinite-scroll-container="#my-notifications"
             infinite-scroll-disabled="true"
         )
 
-    .notifications-bottom
-        a.action(tg-nav="notifications") {{ 'EVENTS.VIEW_ALL' | translate }}
+    .tw-border-t.tw-border-gray-200.tw-px-4.tw-py-2.tw-text-center
+        a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(tg-nav="notifications") {{ 'EVENTS.VIEW_ALL' | translate }}

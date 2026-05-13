@@ -1,67 +1,58 @@
-
 //- This source code is licensed under the terms of the
 //- GNU Affero General Public License found in the LICENSE file in
 //- the root directory of this source tree.
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.dropdown-project-list(ng-class="{'active': active}")
-    a(
-        href=""
-        title="{{'PROJECT.NAVIGATION.PROJECTS' | translate}}"
-        tg-nav="projects"
-        class="dropdown-project-list-projects"
-    )
-        tg-svg(
-            class="icon-folder"
-            svg-icon="icon-folder"
-        )
+a.tw-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-rounded-md.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-100.hover_tw-text-gray-900.tw-transition(
+    href=""
+    title="{{'PROJECT.NAVIGATION.PROJECTS' | translate}}"
+    tg-nav="projects"
+)
+    tg-svg(svg-icon="icon-folder")
+    span {{'PROJECT.NAVIGATION.PROJECTS' | translate}}
 
-        span {{'PROJECT.NAVIGATION.PROJECTS' | translate}}
-
-        div.empty-projects(ng-if="vm.projects.size === 0")
-
-    div.navbar-dropdown
-        div(ng-if="vm.projects.size")
-            ul.dropdown-project-list-ul
-                li(tg-repeat="project in vm.projects track by project.get('id')")
-                    a.dropdown-project-list-link.secondary(
-                        href="#"
-                        tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
-                        ng-class="{'blocked-project': project.get('blocked_code'), 'active': vm.currentProject == project.get('id')}"
+.tw-hidden.group-hover_tw-block.tw-absolute.tw-left-0.tw-top-full.tw-z-50.tw-mt-1.tw-w-72.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-lg
+    div(ng-if="vm.projects.size")
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-py-2.tw-max-h-96.tw-overflow-y-auto
+            li(tg-repeat="project in vm.projects track by project.get('id')")
+                a.tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+                    href="#"
+                    tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
+                    ng-class="{'tw-opacity-50': project.get('blocked_code'), 'tw-bg-blue-50 tw-text-blue-700': vm.currentProject == project.get('id')}"
+                )
+                    img.tw-w-6.tw-h-6.tw-rounded(
+                        tg-project-logo-small-src="::project"
+                        alt="{{::project.get('name')}}"
                     )
-                        img(
-                            tg-project-logo-small-src="::project"
-                            alt="{{::project.get('name')}}"
-                        )
-                        span {{::project.get("name")}}
-                        tg-svg(
-                            svg-icon="icon-slash"
-                            ng-if="project.get('blocked_code')"
-                            svg-title="PROJECT.BLOCKED_PROJECT.BLOCKED"
-                        )
+                    span.tw-truncate {{::project.get("name")}}
+                    tg-svg.tw-ml-auto.tw-text-amber-500(
+                        svg-icon="icon-slash"
+                        ng-if="project.get('blocked_code')"
+                        svg-title="PROJECT.BLOCKED_PROJECT.BLOCKED"
+                    )
 
-            a.see-more-projects-btn(
-                href="#",
-                tg-nav="projects",
-                title="{{'PROJECT.NAVIGATION.VIEW_ALL_PROJECTS' | translate}}",
-                translate="PROJECT.NAVIGATION.VIEW_ALL_PROJECTS")
+        .tw-border-t.tw-border-gray-200.tw-py-2.tw-px-2.tw-flex.tw-flex-col.tw-gap-2
+            a.tw-block.tw-text-center.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline.tw-py-1(
+                href="#"
+                tg-nav="projects"
+                title="{{'PROJECT.NAVIGATION.VIEW_ALL_PROJECTS' | translate}}"
+                translate="PROJECT.NAVIGATION.VIEW_ALL_PROJECTS"
+            )
+            a.tw-flex.tw-items-center.tw-justify-center.tw-gap-2.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
+                href="#"
+                tg-nav="create-project"
+                title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}"
+            )
+                tg-svg(svg-icon="icon-plus-1")
+                span {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}
 
-            div.create-options
-                a.create-project-btn.button-primary(
-                    href="#",
-                    tg-nav="create-project"
-                    title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}",
-                )
-                    tg-svg(svg-icon="icon-plus-1")
-                    span {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}
-        div(ng-if="!vm.projects.size")
-            h2 {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT_FIRST' | translate}}
-            p.dropdown-project-list-desc {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT_FIRST_TEXT' | translate}}
-            div.create-options
-                a.create-project-btn.button-primary(
-                    href="#",
-                    tg-nav="create-project"
-                    title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}",
-                )
-                    span {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}
+    div.tw-p-6.tw-text-center(ng-if="!vm.projects.size")
+        h2.tw-text-base.tw-font-semibold.tw-text-gray-900.tw-mb-2 {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT_FIRST' | translate}}
+        p.tw-text-sm.tw-text-gray-500.tw-mb-4 {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT_FIRST_TEXT' | translate}}
+        a.tw-inline-flex.tw-items-center.tw-justify-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
+            href="#"
+            tg-nav="create-project"
+            title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}"
+        )
+            span {{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}
