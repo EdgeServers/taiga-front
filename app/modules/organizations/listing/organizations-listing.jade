@@ -1,8 +1,45 @@
 .project-list-wrapper.centered
     .project-list-title
         h1 Organizations
+        .create-options
+            a.btn-small(
+                href="#"
+                ng-click="vm.toggleCreate(); $event.preventDefault()"
+            ) {{ vm.showCreate ? "Cancel" : "New organization" }}
 
     section.project-list-section
+        div(
+            ng-if="vm.showCreate"
+            style="background:#f6f6f6; padding:16px; border:1px solid #ddd; margin-bottom:16px;"
+        )
+            form(ng-submit="vm.submitCreate()")
+                .field(style="margin-bottom:12px;")
+                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Name
+                    input(
+                        type="text"
+                        ng-model="vm.newOrg.name"
+                        ng-change="vm.autoSlug()"
+                        style="width:100%; padding:8px;"
+                        required
+                        autofocus
+                    )
+                .field(style="margin-bottom:12px;")
+                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Slug
+                    input(
+                        type="text"
+                        ng-model="vm.newOrg.slug"
+                        ng-focus="vm.newOrg._slugTouched = true"
+                        style="width:100%; padding:8px; font-family:monospace;"
+                        pattern="[a-z0-9-]+"
+                        required
+                    )
+                    p(style="font-size:11px; color:#888; margin:4px 0 0;") lowercase, digits, hyphens only — used in URLs and headers
+                .actions(style="display:flex; gap:12px;")
+                    button(
+                        type="submit"
+                        ng-disabled="vm.creating || !vm.newOrg.name || !vm.newOrg.slug"
+                        style="padding:8px 16px;"
+                    ) {{ vm.creating ? "Creating…" : "Create organization" }}
         .project-list(ng-if="!vm.loading")
             div(ng-if="vm.error")
                 p Failed to load organizations: {{ vm.error }}
