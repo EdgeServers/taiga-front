@@ -10,10 +10,12 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npx gulp deploy
 
+# The 6.9.0 upstream image serves from /usr/share/nginx/html/ directly
+# (it ships a pre-built taiga-front-dist, not a /taiga/dist tree), so
+# that's where we overlay our build. Keep the upstream's conf.json
+# templating + plugins by overlaying only the gulp-produced files.
 FROM taigaio/taiga-front:${BASE_TAG}
 
 USER root
 
-RUN rm -rf /taiga/dist
-COPY --from=builder /src/dist /taiga/dist
-COPY docker/conf.json.template /taiga/dist/conf.json.template
+COPY --from=builder /src/dist /usr/share/nginx/html
