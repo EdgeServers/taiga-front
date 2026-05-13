@@ -146,6 +146,20 @@ configure = ($routeProvider, $locationProvider, $httpProvider, $provide, $tgEven
             controllerAs: "vm"
         }
     )
+    # NB: /helpdesk/new must come BEFORE /helpdesk/:id so that "new"
+    # is not consumed as the :id param.
+    $routeProvider.when("/helpdesk/new",
+        {
+            templateUrl: "helpdesk/create/helpdesk-create.html",
+            access: {
+                requiresLogin: true
+            },
+            title: "New ticket",
+            loader: true,
+            controller: "HelpdeskCreate",
+            controllerAs: "vm"
+        }
+    )
     $routeProvider.when("/helpdesk/:id",
         {
             templateUrl: "helpdesk/detail/helpdesk-detail.html",

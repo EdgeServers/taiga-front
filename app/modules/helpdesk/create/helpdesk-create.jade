@@ -1,0 +1,75 @@
+.project-list-wrapper.centered
+    .project-list-title
+        a(href="#" ng-click="vm.cancel(); $event.preventDefault()") &larr; Back to helpdesk
+        h1 New ticket
+
+    section.project-list-section
+        .project-list(ng-if="vm.loading") Loading…
+        .project-list(ng-if="!vm.loading")
+            div(
+                ng-if="vm.error"
+                style="background:#fde0e0; padding:12px; margin-bottom:16px; border:1px solid #f5b6b6;"
+            )
+                | {{ vm.error | json }}
+
+            form(ng-submit="vm.submit()")
+                .field(style="margin-bottom:16px;")
+                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Subject
+                    input(
+                        type="text"
+                        ng-model="vm.form.subject"
+                        style="width:100%; padding:8px;"
+                        required
+                        autofocus
+                    )
+
+                .field(style="margin-bottom:16px;")
+                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Description
+                    textarea(
+                        ng-model="vm.form.body"
+                        style="width:100%; min-height:140px; padding:8px;"
+                        required
+                    )
+
+                .field-row(style="display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;")
+                    .field(style="flex:1; min-width:200px;")
+                        label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Priority
+                        select(ng-model="vm.form.priority", style="width:100%; padding:8px;")
+                            option(value="low") Low
+                            option(value="normal") Normal
+                            option(value="high") High
+                            option(value="urgent") Urgent
+                    .field(style="flex:1; min-width:200px;")
+                        label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Queue
+                        select(ng-model="vm.form.queue", style="width:100%; padding:8px;")
+                            option(ng-repeat="q in vm.queues track by q.id", ng-value="q.id") {{ q.name }}
+
+                fieldset(style="border:1px solid #ddd; padding:12px; margin-bottom:16px;")
+                    legend(style="font-size:12px; text-transform:uppercase; color:#666;") Requester (optional — defaults to you)
+                    .field-row(style="display:flex; gap:16px; flex-wrap:wrap;")
+                        .field(style="flex:1; min-width:200px;")
+                            label(style="display:block; font-size:12px;") Email
+                            input(
+                                type="email"
+                                ng-model="vm.form.requester_email"
+                                style="width:100%; padding:8px;"
+                            )
+                        .field(style="flex:1; min-width:200px;")
+                            label(style="display:block; font-size:12px;") Name
+                            input(
+                                type="text"
+                                ng-model="vm.form.requester_name"
+                                style="width:100%; padding:8px;"
+                            )
+
+                .actions(style="display:flex; gap:12px;")
+                    button(
+                        type="submit"
+                        ng-disabled="vm.submitting || !vm.form.subject || !vm.form.body"
+                        style="padding:8px 16px;"
+                    ) {{ vm.submitting ? "Creating…" : "Create ticket" }}
+                    button(
+                        type="button"
+                        ng-click="vm.cancel()"
+                        style="padding:8px 16px;"
+                    ) Cancel
