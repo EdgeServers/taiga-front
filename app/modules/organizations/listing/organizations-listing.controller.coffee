@@ -4,7 +4,7 @@
 
 class OrganizationsListingController
     @.$inject = [
-        "$http"
+        "$tgHttp"
         "$tgConfig"
         "$tgAuth"
         "$tgLocation"

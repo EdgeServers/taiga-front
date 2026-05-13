@@ -4,13 +4,14 @@
 
 class HelpdeskDetailController
     @.$inject = [
-        "$http"
+        "$tgHttp"
+        "$q"
         "$tgConfig"
         "$tgLocation"
         "$routeParams"
     ]
 
-    constructor: (@http, @config, @location, @routeParams) ->
+    constructor: (@http, @q, @config, @location, @routeParams) ->
         api = @config.get("api") or "/api/v1/"
         @apiUrl = api.replace(/\/$/, "")
         @ticket = null
@@ -26,7 +27,7 @@ class HelpdeskDetailController
         @.load()
 
     load: () ->
-        Promise.all([
+        @q.all([
             @http.get("#{@apiUrl}/helpdesk/tickets/#{@id}")
             @http.get("#{@apiUrl}/helpdesk/comments?ticket=#{@id}")
             @http.get("#{@apiUrl}/helpdesk/statuses")
@@ -39,7 +40,7 @@ class HelpdeskDetailController
             @statusById[s.id] = s for s in @statuses
             @queueById[q2.id] = q2 for q2 in @queues
             @loading = false
-        .catch (err) =>
+        , (err) =>
             @loading = false
             @error = err?.data or err?.statusText or "load failed"
 
