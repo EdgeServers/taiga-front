@@ -7,11 +7,11 @@
 
 doctype html
 
-div.wrapper
-    div.auth
-        div.auth-container
-            div.logo-svg
+div.wrapper.tw-min-h-screen.tw-bg-gray-50
+    div.auth.tw-flex.tw-items-center.tw-justify-center.tw-min-h-screen.tw-px-4.tw-py-8
+        div.auth-container.tw-w-full.tw-max-w-md.tw-bg-white.tw-rounded-lg.tw-shadow-md.tw-p-8
+            div.logo-svg.tw-flex.tw-justify-center.tw-mb-4
                 include ../../svg/logo-color.svg
-            h1.logo Taiga
+            h1.logo.tw-text-center.tw-text-2xl.tw-font-semibold.tw-text-gray-900.tw-mb-6 Taiga
 
             include ../includes/modules/verify-email-form

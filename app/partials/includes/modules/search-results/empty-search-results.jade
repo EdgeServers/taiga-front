@@ -5,9 +5,10 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-img(
-    src="#{v}/images/empty/empty_tex.png"
-    alt="{{ 'SEARCH.EMPTY_TITLE' | translate }}"
-)
-p.title {{ 'SEARCH.EMPTY_TITLE' | translate }}
-p {{ 'SEARCH.EMPTY_DESCRIPTION' | translate }}
+.tw-flex.tw-flex-col.tw-items-center.tw-justify-center.tw-py-12
+    img.tw-max-w-48.tw-mb-4.tw-opacity-60(
+        src="#{v}/images/empty/empty_tex.png"
+        alt="{{ 'SEARCH.EMPTY_TITLE' | translate }}"
+    )
+    p.title.tw-text-lg.tw-font-semibold.tw-text-gray-700.tw-mb-2 {{ 'SEARCH.EMPTY_TITLE' | translate }}
+    p.tw-text-sm.tw-text-gray-500 {{ 'SEARCH.EMPTY_DESCRIPTION' | translate }}

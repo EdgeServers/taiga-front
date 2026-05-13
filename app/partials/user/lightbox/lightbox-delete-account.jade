@@ -7,18 +7,18 @@
 
 tg-lightbox-close
 
-form
-    h2.title(translate="LIGHTBOX.DELETE_ACCOUNT.CONFIRM")
+form.tw-bg-white.tw-rounded-lg.tw-p-6.tw-max-w-md.tw-mx-auto
+    h2.title.tw-text-lg.tw-font-semibold.tw-text-gray-900.tw-mb-3(translate="LIGHTBOX.DELETE_ACCOUNT.CONFIRM")
 
-    p(ng-bind-html="'LIGHTBOX.DELETE_ACCOUNT.BLOCK_PROJECT' | translate")
-    div.options
-        button.js-cancel.btn-small(
+    p.tw-text-sm.tw-text-gray-700.tw-mb-4(ng-bind-html="'LIGHTBOX.DELETE_ACCOUNT.BLOCK_PROJECT' | translate")
+    div.options.tw-flex.tw-items-center.tw-justify-end.tw-gap-2
+        button.js-cancel.btn-small.tw-bg-gray-100.tw-text-gray-700.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-gray-200.tw-transition(
             variant="primary"
             type="button",
             title="{{'LIGHTBOX.DELETE_ACCOUNT.CANCEL' | translate}}"
         )
             span(translate="LIGHTBOX.DELETE_ACCOUNT.CANCEL")
-        button.js-confirm.btn-small(
+        button.js-confirm.btn-small.tw-bg-red-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-red-700.tw-transition(
             variant="destructive"
             type="button",
             title="{{'LIGHTBOX.DELETE_ACCOUNT.ACCEPT' | translate}}"

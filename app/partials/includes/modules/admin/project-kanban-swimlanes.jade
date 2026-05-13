@@ -5,8 +5,8 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.admin-kanban-powerups
-    div.project-values-title
+section.admin-kanban-powerups.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.tw-mb-4
+    div.project-values-title.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-3
         h2 {{ sectionName | translate }}
         button.btn-small(
             variant="primary"
@@ -56,7 +56,7 @@ section.admin-kanban-powerups
             ng-if="!values.length && !isFormVisible && !deletingSwimlane"
             translate="ADMIN.PROJECT_KANBAN_OPTIONS.NO_SWIMLANES")
 
-    .project-values-title
+    .project-values-title.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-3
         h2(translate="ADMIN.PROJECT_KANBAN_OPTIONS.WIP_LIMITS")
 
     .admin-wip-manager(ng-if="!values.length")

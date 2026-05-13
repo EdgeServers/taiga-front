@@ -7,23 +7,23 @@
 
 
 //- New attachment added
-.diff-attachments-new(
+.diff-attachments-new.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-text-sm.tw-py-1(
     ng-if="diff.new.length"
     ng-repeat="newAttachment in diff.new"
 )
-    span.key(translate="ACTIVITY.NEW_ATTACHMENT")
-    span.diff {{newAttachment.filename}}
+    span.key.tw-font-medium.tw-text-green-700(translate="ACTIVITY.NEW_ATTACHMENT")
+    span.diff.tw-text-gray-700 {{newAttachment.filename}}
 
 //- Attachment updated
-.diff-attachments-update(
+.diff-attachments-update.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-text-sm.tw-py-1(
     ng-if="diff.changed.length"
     ng-repeat="editAttachment in diff.changed"
 )
-    span.key(
+    span.key.tw-font-medium.tw-text-blue-700(
         translate="ACTIVITY.UPDATED_ATTACHMENT"
         translate-values="{filename: editAttachment.filename}"
     )
-    span.diff(ng-if="editAttachment.changes.is_deprecated")
+    span.diff.tw-text-gray-700(ng-if="editAttachment.changes.is_deprecated")
         span(
             ng-if="editAttachment.changes.is_deprecated[1] == false"
             translate="ACTIVITY.BECAME_UNDEPRECATED"
@@ -32,18 +32,18 @@
             ng-if="editAttachment.changes.is_deprecated[1] == true"
             translate="ACTIVITY.BECAME_DEPRECATED"
         )
-    span.diff(ng-if="editAttachment.changes.description")
+    span.diff.tw-inline-flex.tw-items-center.tw-gap-2.tw-text-gray-700(ng-if="editAttachment.changes.description")
         span(ng-if='editAttachment.changes.description[0].length') {{editAttachment.changes.description[0]}}
         span(ng-if='!editAttachment.changes.description[0].length') ...
-        tg-svg(
+        tg-svg.tw-text-gray-400(
             svg-icon="icon-arrow-right"
         )
         span {{editAttachment.changes.description[1]}}
 
 //- Attachment deleted
-.diff-attachments-deleted(
+.diff-attachments-deleted.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-text-sm.tw-py-1(
     ng-if="diff.deleted.length"
     ng-repeat="deletedAttachment in diff.deleted"
 )
-    span.key(translate="ACTIVITY.DELETED_ATTACHMENT")
-    span.diff {{deletedAttachment.filename}}
+    span.key.tw-font-medium.tw-text-red-700(translate="ACTIVITY.DELETED_ATTACHMENT")
+    span.diff.tw-text-gray-700.tw-line-through {{deletedAttachment.filename}}

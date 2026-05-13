@@ -6,12 +6,12 @@
 //- Copyright (c) 2021-present Kaleidos INC
 
 tg-lightbox-close
-.add-member-wrapper
-    h2.title(translate="LIGHTBOX.ADD_MEMBER.TITLE")
-    form.add-member-form(ng-submit="vm.submit()")
-        .add-single-member(ng-repeat="member in vm.memberInvites")
-            fieldset
-                input(
+.add-member-wrapper.tw-bg-white.tw-rounded-lg.tw-p-6.tw-max-w-2xl.tw-mx-auto
+    h2.title.tw-text-lg.tw-font-semibold.tw-text-gray-900.tw-mb-4(translate="LIGHTBOX.ADD_MEMBER.TITLE")
+    form.add-member-form.tw-flex.tw-flex-col.tw-gap-3(ng-submit="vm.submit()")
+        .add-single-member.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap(ng-repeat="member in vm.memberInvites")
+            fieldset.tw-p-0.tw-m-0.tw-border-0.tw-flex-1.tw-min-w-0
+                input.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                     ng-if="$first"
                     type="email"
                     required
@@ -21,7 +21,7 @@ tg-lightbox-close
                     data-type="email"
                     ng-model="member.email"
                 )
-                input(
+                input.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                     ng-if="!$first"
                     type="email"
                     placeholder="{{'LIGHTBOX.CREATE_MEMBER.PLACEHOLDER_TYPE_EMAIL' | translate}}"
@@ -29,21 +29,21 @@ tg-lightbox-close
                     data-type="email"
                     ng-model="member.email"
                 )
-            fieldset
-                select(
+            fieldset.tw-p-0.tw-m-0.tw-border-0.tw-w-40
+                select.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.tw-bg-white.focus_tw-ring-2.focus_tw-ring-blue-500(
                     ng-if="vm.project"
                     name="role-{{$index}}"
                     ng-model="member.role_id"
                     ng-options="role.id as role.name for role in vm.project.roles"
                 )
-            fieldset
-                a.add-fieldset.ng-animate-disabled(
+            fieldset.tw-p-0.tw-m-0.tw-border-0
+                a.add-fieldset.ng-animate-disabled.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-8.tw-h-8.tw-rounded.tw-text-blue-600.hover_tw-bg-blue-50(
                     href=""
                     ng-click="vm.addSingleMember()"
                     ng-if="$last && vm.canAddUsers"
                 )
                     tg-svg(svg-icon="icon-add")
-                a.remove-fieldset.ng-animate-disabled(
+                a.remove-fieldset.ng-animate-disabled.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-8.tw-h-8.tw-rounded.tw-text-red-600.hover_tw-bg-red-50(
                     href=""
                     ng-click="vm.removeSingleMember($index)"
                     ng-if="!$last || ($last && !vm.canAddUsers && vm.membersLimit > 1)"
@@ -52,18 +52,18 @@ tg-lightbox-close
 
         tg-lightbox-add-members-warning-message(ng-if="vm.showWarningMessage", project="vm.project")
 
-        fieldset.invitation-text
-            textarea(
+        fieldset.invitation-text.tw-p-0.tw-m-0.tw-border-0
+            textarea.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.tw-min-h-20.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
                 ng-attr-placeholder="{{'LIGHTBOX.CREATE_MEMBER.PLACEHOLDER_INVITATION_TEXT' | translate}}"
                 maxlength="255"
                 ng-model="vm.invitationText"
             )
 
-        button.button-green.button-large.button-block(
+        button.button-green.button-large.button-block.tw-w-full.tw-bg-green-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-green-700.tw-transition(
             type="submit"
             title="{{'COMMON.CREATE' | translate}}"
             translate="COMMON.CREATE"
             tg-loading="vm.submitInvites"
         )
 
-    p.help-text(translate="LIGHTBOX.ADD_MEMBER.HELP_TEXT")
+    p.help-text.tw-text-xs.tw-text-gray-500.tw-mt-3(translate="LIGHTBOX.ADD_MEMBER.HELP_TEXT")

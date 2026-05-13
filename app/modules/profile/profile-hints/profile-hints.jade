@@ -5,11 +5,11 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-h4
-    tg-svg(svg-icon="icon-question")
+h4.tw-flex.tw-items-center.tw-gap-2.tw-text-base.tw-font-semibold.tw-text-gray-900.tw-mb-2
+    tg-svg.tw-text-blue-600(svg-icon="icon-question")
     span(translate="HINTS.SECTION_NAME")
 
-p {{::vm.hint.title}}
-p {{::vm.hint.text}}
+p.tw-text-sm.tw-font-medium.tw-text-gray-800.tw-mb-1 {{::vm.hint.title}}
+p.tw-text-sm.tw-text-gray-600 {{::vm.hint.text}}
     | &nbsp;
-    a(ng-if="::vm.hint.url", target="_blank", ng-href="{{::vm.hint.url}}", title="{{'HINTS.LINK_TITLE' | translate}}", translate="{{::vm.hint.linkText}}")
+    a.tw-text-blue-600.tw-no-underline.hover_tw-underline(ng-if="::vm.hint.url", target="_blank", ng-href="{{::vm.hint.url}}", title="{{'HINTS.LINK_TITLE' | translate}}", translate="{{::vm.hint.linkText}}")

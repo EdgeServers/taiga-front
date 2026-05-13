@@ -7,33 +7,33 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     ng-controller="UserProjectSettingsController as ctrl",
     ng-init="section='project-settings'"
 )
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-user-settings-navigation="project-settings")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-user-settings-navigation="project-settings")
         include ../includes/modules/user-settings-menu
 
-    section.main.admin-common
-        header
-            h1 {{ 'USER_SETTINGS.PROJECT_SETTINGS.SET_START_PAGES' | translate }}
+    section.main.admin-common.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        header.tw-mb-4
+            h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900 {{ 'USER_SETTINGS.PROJECT_SETTINGS.SET_START_PAGES' | translate }}
 
-        p.total(translate="USER_SETTINGS.PROJECT_SETTINGS.START_PAGES_PER_PROJECT")
+        p.total.tw-text-sm.tw-text-gray-700.tw-mb-3(translate="USER_SETTINGS.PROJECT_SETTINGS.START_PAGES_PER_PROJECT")
 
-        section.project-settings-table
+        section.project-settings-table.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-overflow-hidden
             div.project-settings-table-header
-                div.project-settings-table-row
+                div.project-settings-table-row.tw-grid.tw-grid-cols-2.tw-gap-3.tw-px-4.tw-py-3.tw-bg-gray-50.tw-border-b.tw-border-gray-200.tw-text-xs.tw-font-medium.tw-text-gray-500.tw-uppercase.tw-tracking-wider
                     div.project-settings-table-project
                         span(translate="USER_SETTINGS.PROJECT_SETTINGS.COLUMN_PROJECT")
                     div.project-settings-table-homepage
                         span(translate="USER_SETTINGS.PROJECT_SETTINGS.COLUMN_STARTPAGE")
             div.project-settings-table-body
-                .project-settings-table-row(ng-repeat="projectSettings in userProjectSettings")
+                .project-settings-table-row.tw-grid.tw-grid-cols-2.tw-gap-3.tw-items-center.tw-px-4.tw-py-3.tw-border-b.tw-border-gray-100(ng-repeat="projectSettings in userProjectSettings")
                     .project-settings-table-project
-                        span {{ projectSettings.project_name }}
+                        span.tw-text-sm.tw-text-gray-900 {{ projectSettings.project_name }}
                     .project-settings-table-homepage
-                        select(
+                        select.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.tw-bg-white.focus_tw-ring-2.focus_tw-ring-blue-500(
                             id="projects-settings-{{projectSettings.id}}-homepage-dropdown"
                             ng-model="projectSettings.homepage"
                             ng-options="section.id as section.title for section in ctrl.filteredSections(projectSettings)"

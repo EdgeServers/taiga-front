@@ -5,18 +5,19 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.owner-avatar
-    img(tg-avatar="owner", alt="{{::owner.full_name_display}}")
+.tw-flex.tw-items-start.tw-gap-3.tw-flex-wrap
+    .owner-avatar.tw-flex-shrink-0
+        img.tw-w-12.tw-h-12.tw-rounded-full.tw-object-cover(tg-avatar="owner", alt="{{::owner.full_name_display}}")
 
-.owner-info
-    .title {{ 'ADMIN.PROJECT_PROFILE.PROJECT_OWNER' | translate }}
-    .owner-name {{::owner.full_name_display}}
+    .owner-info.tw-flex-1.tw-min-w-0
+        .title.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider {{ 'ADMIN.PROJECT_PROFILE.PROJECT_OWNER' | translate }}
+        .owner-name.tw-text-sm.tw-font-medium.tw-text-gray-900 {{::owner.full_name_display}}
 
-.request
-    a(href="", ng-click="requestOwnership()") {{ 'ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP' | translate }}
+    .request.tw-flex.tw-flex-col.tw-gap-1
+        a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(href="", ng-click="requestOwnership()") {{ 'ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP' | translate }}
 
-    p.limit-message(
-        ng-if="!canRequest"
-        translate="ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP_LIMIT"
-        translate-values="{ 'maxProjects': owner.max_private_projects}"
-    ) {{ 'ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP_LIMIT ' | translate }}
+        p.limit-message.tw-text-xs.tw-text-red-600(
+            ng-if="!canRequest"
+            translate="ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP_LIMIT"
+            translate-values="{ 'maxProjects': owner.max_private_projects}"
+        ) {{ 'ADMIN.PROJECT_PROFILE.REQUEST_OWNERSHIP_LIMIT ' | translate }}

@@ -7,18 +7,18 @@
 
 tg-lightbox-close
 
-form
-    h2.title(translate="LIGHTBOX.SEARCH.TITLE")
-    fieldset
-        input(
+form.tw-bg-white.tw-rounded-lg.tw-p-6.tw-max-w-md.tw-mx-auto
+    h2.title.tw-text-lg.tw-font-semibold.tw-text-gray-900.tw-mb-4(translate="LIGHTBOX.SEARCH.TITLE")
+    fieldset.tw-p-0.tw-m-0.tw-border-0.tw-mb-4
+        input.tw-w-full.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-text-sm.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
             type="text"
             name="text"
             id="search-text"
             placeholder="{{'LIGHTBOX.SEARCH.PLACEHOLDER_SEARCH' | translate}}"
             data-required="true"
         )
-    fieldset
-        button.btn-big(
+    fieldset.tw-p-0.tw-m-0.tw-border-0
+        button.btn-big.tw-w-full.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.hover_tw-bg-blue-700.tw-transition(
             type="submit"
             title="{{' LIGHTBOX.SEARCH.TITLE' | translate}}"
             translate="LIGHTBOX.SEARCH.TITLE"

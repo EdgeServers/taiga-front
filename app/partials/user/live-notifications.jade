@@ -7,19 +7,19 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     tg-user-live-notifications
     ng-controller="UserLiveNotificationsController as ctrl",
     ng-init="section='live-notifications'"
 )
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-user-settings-navigation="live-notifications")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-user-settings-navigation="live-notifications")
         include ../includes/modules/user-settings-menu
 
-    section.main.admin-common
-        header
-            h1  {{sectionName | translate}}
+    section.main.admin-common.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        header.tw-mb-4
+            h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900  {{sectionName | translate}}
 
-        p.total(translate="NOTIFICATION.DESKTOP")
+        p.total.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-uppercase.tw-tracking-wider.tw-mb-3(translate="NOTIFICATION.DESKTOP")
 
         include ../includes/modules/user-settings/live-notifications-table

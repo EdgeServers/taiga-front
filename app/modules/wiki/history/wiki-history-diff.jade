@@ -5,19 +5,19 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.diff-status-wrapper(
+.diff-status-wrapper.tw-mb-2(
     ng-if="key === 'attachments'"
 )
     include history-templates/history-attachments
 
-.diff-status-wrapper(
+.diff-status-wrapper.tw-mb-2(
     ng-if="key === 'content_diff'"
 )
-    p.diff(
+    p.diff.tw-text-sm.tw-text-gray-700.tw-bg-gray-50.tw-rounded.tw-px-3.tw-py-2.tw-my-1.tw-whitespace-pre-wrap.tw-break-words(
         ng-if="diff[0]"
         ng-bind-html="diff[0]"
     )
-    p.diff(
+    p.diff.tw-text-sm.tw-text-gray-700.tw-bg-gray-50.tw-rounded.tw-px-3.tw-py-2.tw-my-1.tw-whitespace-pre-wrap.tw-break-words(
         ng-if="diff[1]"
         ng-bind-html="diff[1]"
     )

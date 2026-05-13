@@ -7,23 +7,23 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     ng-controller="WikiDetailController as ctrl"
     ng-init="section='wiki'"
 )
     tg-project-menu
-    sidebar.menu-secondary.wiki-nav(
+    sidebar.menu-secondary.wiki-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(
         ng-if="linksVisible"
         tg-wiki-nav
         ng-model="wikiLinks"
     )
-    section.main.wiki.wiki-main(ng-if="attachmentsReady")
-        header
-            h1(translate="PROJECT.SECTION.WIKI")
+    section.main.wiki.wiki-main.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0(ng-if="attachmentsReady")
+        header.tw-mb-4
+            h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900(translate="PROJECT.SECTION.WIKI")
 
         tg-wiki-wysiwyg(model="wiki")
 
-        .summary.wiki-summary(
+        .summary.wiki-summary.tw-flex.tw-items-center.tw-gap-4.tw-flex-wrap.tw-mt-4.tw-p-4.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm(
             tg-wiki-summary
             ng-model="wiki"
             ng-if="wiki.id"

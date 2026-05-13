@@ -7,29 +7,29 @@
 
 section.admin-menu
     nav
-        ul
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-flex.tw-flex-col.tw-gap-1
             li#usersettingsmenu-user-profile
-                a(href="", tg-nav="user-settings-user-profile", title="{{ 'USER_SETTINGS.MENU.SECTION_TITLE' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="user-settings-user-profile", title="{{ 'USER_SETTINGS.MENU.SECTION_TITLE' | translate }}")
                     span.title(translate="USER_SETTINGS.MENU.SECTION_TITLE")
             li#usersettingsmenu-change-password
-                a(href="" tg-nav="user-settings-user-change-password", title="{{ 'USER_SETTINGS.MENU.CHANGE_PASSWORD' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="" tg-nav="user-settings-user-change-password", title="{{ 'USER_SETTINGS.MENU.CHANGE_PASSWORD' | translate }}")
                     span.title(translate="USER_SETTINGS.MENU.CHANGE_PASSWORD")
             li#usersettingsmenu-project-settings
-                a(href="", tg-nav="user-settings-user-project-settings", title="{{ 'USER_SETTINGS.PROJECT_SETTINGS.SET_START_PAGES' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="user-settings-user-project-settings", title="{{ 'USER_SETTINGS.PROJECT_SETTINGS.SET_START_PAGES' | translate }}")
                     span.title(translate="USER_SETTINGS.PROJECT_SETTINGS.SET_START_PAGES")
             li#usersettingsmenu-mail-notifications
-                a(href="", tg-nav="user-settings-mail-notifications", title="{{ 'USER_SETTINGS.MENU.EMAIL_NOTIFICATIONS' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="user-settings-mail-notifications", title="{{ 'USER_SETTINGS.MENU.EMAIL_NOTIFICATIONS' | translate }}")
                     span.title(translate="USER_SETTINGS.MENU.EMAIL_NOTIFICATIONS")
             li#usersettingsmenu-live-notifications
-                a(href="", tg-nav="user-settings-live-notifications", title="{{ 'USER_SETTINGS.MENU.DESKTOP_NOTIFICATIONS' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="user-settings-live-notifications", title="{{ 'USER_SETTINGS.MENU.DESKTOP_NOTIFICATIONS' | translate }}")
                     span.title(translate="USER_SETTINGS.MENU.DESKTOP_NOTIFICATIONS")
             li#usersettingsmenu-web-notifications
-                a(href="", tg-nav="user-settings-web-notifications", title="{{ 'USER_SETTINGS.MENU.EVENTS' | translate }}")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="user-settings-web-notifications", title="{{ 'USER_SETTINGS.MENU.EVENTS' | translate }}")
                     span.title(translate="USER_SETTINGS.MENU.EVENTS")
             li#usersettings-contrib(ng-repeat="plugin in userSettingsPlugins")
-                a(
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(
                     href=""
                     tg-nav="user-settings-contrib:plugin=plugin.slug"
-                    ng-class="{active: plugin.slug == currentPlugin.slug}"
+                    ng-class="{active: plugin.slug == currentPlugin.slug, 'tw-bg-blue-50': plugin.slug == currentPlugin.slug, 'tw-text-blue-700': plugin.slug == currentPlugin.slug}"
                 )
                     span.title {{ plugin.name }}

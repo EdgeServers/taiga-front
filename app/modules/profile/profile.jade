@@ -5,13 +5,13 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-div.profile.centered(ng-if="vm.user")
+div.profile.centered.tw-max-w-7xl.tw-mx-auto.tw-px-6.tw-py-6(ng-if="vm.user")
     tg-profile-bar(
         user="vm.user"
         isCurrentUser="vm.isCurrentUser"
     )
-    div.main
-        tg-profile-tabs.timeline-wrapper
+    div.main.tw-flex.tw-flex-col.lg_tw-flex-row.tw-gap-6.tw-mt-6
+        tg-profile-tabs.timeline-wrapper.tw-flex-1.tw-min-w-0
             div(
                 tg-profile-tab="{{'USER.PROFILE.TABS.ACTIVITY_TAB' | translate}}"
                 tab-title="{{'USER.PROFILE.TABS.ACTIVITY_TAB_TITLE' | translate}}"

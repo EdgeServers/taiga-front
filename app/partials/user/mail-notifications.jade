@@ -7,49 +7,49 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     tg-user-notifications
     ng-controller="UserNotificationsController as ctrl",
     ng-init="section='mail-notifications'"
 )
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-user-settings-navigation="mail-notifications")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-user-settings-navigation="mail-notifications")
         include ../includes/modules/user-settings-menu
 
-    section.main.admin-common
-        header
-            h1 {{sectionName | translate}}
+    section.main.admin-common.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        header.tw-mb-4
+            h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900 {{sectionName | translate}}
 
-        div(ng-if="!ctrl.isSaas")
-            p.total(translate="NOTIFICATION.COMMUNICATION")
+        div.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-6.tw-mb-6(ng-if="!ctrl.isSaas")
+            p.total.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-uppercase.tw-tracking-wider.tw-mb-3(translate="NOTIFICATION.COMMUNICATION")
 
-            .newsletter-email.setting
-                p(translate="PROJECT.NEWSLETTER_OPENING.NOTIFY_EXPLANATION")
-                button.btn-small.subscribed-button(
+            .newsletter-email.setting.tw-flex.tw-flex-col.tw-gap-3
+                p.tw-text-sm.tw-text-gray-700(translate="PROJECT.NEWSLETTER_OPENING.NOTIFY_EXPLANATION")
+                button.btn-small.subscribed-button.tw-inline-flex.tw-items-center.tw-gap-2.tw-self-start.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-blue-700.tw-transition(
                     ng-if="!ctrl.onPremiseSubscribed"
                     ng-click="ctrl.subscribed()"
                 )
                     span(translate="PROJECT.NEWSLETTER_OPENING.SUBSCRIBE")
-                    img.loading-spinner(
+                    img.loading-spinner.tw-w-4.tw-h-4(
                         ng-if="ctrl.loadPremise"
                         src="#{v}/svg/spinner-circle.svg",
                         alt="{{'COMMON.LOADING' | translate}}"
                     )
-                button.btn-small.subscribed(
+                button.btn-small.subscribed.tw-inline-flex.tw-items-center.tw-gap-2.tw-self-start.tw-text-sm.tw-text-green-700.tw-border.tw-border-green-300.tw-bg-green-50.tw-py-2.tw-px-4.tw-rounded-md(
                     variant="secondary"
                     ng-if="ctrl.onPremiseSubscribed"
                 )
                     span(translate="PROJECT.NEWSLETTER_OPENING.SUBSCRIBED")
                     tg-svg.check-sub(svg-icon="icon-check-empty")
 
-                .text-container
-                    p.text-info
-                        span.italic(
+                .text-container.tw-mt-2
+                    p.text-info.tw-text-xs.tw-text-gray-500
+                        span.italic.tw-italic(
                             translate="PROJECT.NEWSLETTER_OPENING.NO_SHARE"
                         )
                         br
-                        span.italic(translate="PROJECT.NEWSLETTER_OPENING.OPT_OUT")
+                        span.italic.tw-italic(translate="PROJECT.NEWSLETTER_OPENING.OPT_OUT")
 
-        p.total(translate="NOTIFICATION.MAIL")
+        p.total.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-uppercase.tw-tracking-wider.tw-mb-3(translate="NOTIFICATION.MAIL")
 
         include ../includes/modules/user-settings/mail-notifications-table

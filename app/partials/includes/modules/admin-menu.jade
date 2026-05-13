@@ -7,22 +7,22 @@
 
 section.admin-menu
     nav
-        ul
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-flex.tw-flex-col.tw-gap-1
             li#adminmenu-project-profile
-                a(href="", tg-nav="project-admin-project-profile-details:project=project.slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="project-admin-project-profile-details:project=project.slug")
                     span.title(translate="ADMIN.MENU.PROJECT")
             li#adminmenu-project-values
-                a(href="", tg-nav="project-admin-project-values-status:project=project.slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="", tg-nav="project-admin-project-values-status:project=project.slug")
                     span.title(translate="ADMIN.MENU.ATTRIBUTES")
             li#adminmenu-memberships
-                a(href="" tg-nav="project-admin-memberships:project=project.slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="" tg-nav="project-admin-memberships:project=project.slug")
                     span.title(translate="ADMIN.MENU.MEMBERS")
             li#adminmenu-roles
-                a(href="" tg-nav="project-admin-roles:project=project.slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="" tg-nav="project-admin-roles:project=project.slug")
                     span.title(translate="ADMIN.MENU.PERMISSIONS")
             li#adminmenu-third-parties
-                a(href="" tg-nav="project-admin-third-parties-webhooks:project=project.slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="" tg-nav="project-admin-third-parties-webhooks:project=project.slug")
                     span.title(translate="ADMIN.MENU.INTEGRATIONS")
             li#adminmenu-contrib(ng-if="adminPlugins.length > 0")
-                a(href="" tg-nav="project-admin-contrib:project=project.slug,plugin=adminPlugins[0].slug")
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(href="" tg-nav="project-admin-contrib:project=project.slug,plugin=adminPlugins[0].slug")
                     span.title(translate="COMMON.PLUGINS")

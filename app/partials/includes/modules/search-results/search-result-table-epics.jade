@@ -7,18 +7,18 @@
 
 div.search-result-table-container(ng-class="{'hidden': !epics.length}", tg-bind-scope)
     div.search-result-table-header
-        div.row.title
+        div.row.title.tw-grid.tw-grid-cols-2.tw-gap-3.tw-px-4.tw-py-3.tw-bg-gray-50.tw-border-b.tw-border-gray-200.tw-text-xs.tw-font-medium.tw-text-gray-500.tw-uppercase.tw-tracking-wider
             div.user-stories(translate="SEARCH.FILTER_EPICS")
             div.status(translate="COMMON.FIELDS.STATUS")
     div.search-result-table-body
-        div.row.table-main(ng-repeat="epic in epics track by epic.id")
+        div.row.table-main.tw-grid.tw-grid-cols-2.tw-gap-3.tw-px-4.tw-py-3.tw-border-b.tw-border-gray-100.tw-text-sm.tw-text-gray-700.hover_tw-bg-gray-50(ng-repeat="epic in epics track by epic.id")
             div.user-stories
                 div.user-story-name
-                    a(
+                    a.tw-text-blue-600.tw-no-underline.hover_tw-underline(
                         href=""
                         tg-nav="project-epics-detail:project=project.slug,ref=epic.ref"
                     )
-                        span.ref(tg-bo-ref="epic.ref")
+                        span.ref.tw-text-gray-400.tw-mr-1(tg-bo-ref="epic.ref")
                         span(ng-bind-html="epic.subject | emojify")
             div.status(tg-listitem-epic-status="epic")
 

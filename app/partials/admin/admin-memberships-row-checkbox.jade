@@ -5,8 +5,8 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.check.js-check
-    input(type="checkbox", id!="<%- inputId %>")
+.check.js-check.tw-inline-flex.tw-items-center.tw-gap-2
+    input.tw-h-4.tw-w-4.tw-cursor-pointer.tw-rounded.tw-border-gray-300.tw-text-blue-600.focus_tw-ring-blue-500(type="checkbox", id!="<%- inputId %>")
     div
-    span.check-text.check-yes(translate="COMMON.YES")
-    span.check-text.check-no(translate="COMMON.NO")
+    span.check-text.check-yes.tw-text-xs.tw-text-gray-600(translate="COMMON.YES")
+    span.check-text.check-no.tw-text-xs.tw-text-gray-400(translate="COMMON.NO")

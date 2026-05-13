@@ -7,21 +7,21 @@
 
 section.admin-submenu.admin-submenu-roles(ng-if="roles")
     nav
-        ul
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-flex.tw-flex-col.tw-gap-1
             li(
                 ng-repeat="item in roles",
-                ng-class="{active: role.id == item.id}"
+                ng-class="{active: role.id == item.id, 'tw-bg-blue-50': role.id == item.id, 'tw-border-l-4': role.id == item.id, 'tw-border-blue-600': role.id == item.id}"
             )
-                a(
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.tw-cursor-pointer.hover_tw-bg-gray-100(
                     href=""
                     ng-click="ctrl.setRole(item)"
                 )
                   span.single-role {{ item.name }}
 
-        div(tg-new-role)
-            button.btn-small.btn-menu-full.add-button(
+        div.tw-mt-3(tg-new-role)
+            button.btn-small.btn-menu-full.add-button.tw-w-full.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-3.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-blue-700.tw-transition(
                 variant="primary"
                 title="{{'ADMIN.SUBMENU_ROLES.TITLE_ACTION_NEW_ROLE' | translate}}",
                 translate="ADMIN.SUBMENU_ROLES.ACTION_NEW_ROLE"
             )
-            input(type="text", class="hidden new")
+            input.tw-hidden(type="text", class="hidden new")

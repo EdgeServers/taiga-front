@@ -7,12 +7,12 @@
 
 section.admin-submenu
     nav
-        ul
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-flex.tw-flex-col.tw-gap-1
             li#adminmenu-contrib(
                 ng-repeat="plugin in adminPlugins",
-                ng-class="{active: plugin.slug == currentPlugin.slug}"
+                ng-class="{active: plugin.slug == currentPlugin.slug, 'tw-bg-blue-50': plugin.slug == currentPlugin.slug}"
             )
-                a(
+                a.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(
                     href=""
                     tg-nav="project-admin-contrib:project=projectSlug,plugin=plugin.slug"
                 )

@@ -5,72 +5,72 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.profile-projects
-    div(ng-if="vm.projects === undefined")
+section.profile-projects.tw-flex.tw-flex-col.tw-gap-2
+    div.tw-flex.tw-justify-center.tw-py-8(ng-if="vm.projects === undefined")
          div.spin
-            img(src="#{v}/svg/spinner-circle.svg", alt="Loading...")
+            img.tw-w-8.tw-h-8(src="#{v}/svg/spinner-circle.svg", alt="Loading...")
 
-    .empty-tab(ng-if="vm.projects && !vm.projects.size")
-        tg-svg(svg-icon="icon-unwatch")
+    .empty-tab.tw-flex.tw-flex-col.tw-items-center.tw-justify-center.tw-py-12.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200(ng-if="vm.projects && !vm.projects.size")
+        tg-svg.tw-text-gray-300.tw-mb-3(svg-icon="icon-unwatch")
 
-        p(
+        p.tw-text-sm.tw-text-gray-600(
             translate="USER.PROFILE.PROJECTS_EMPTY"
             translate-values="{username: vm.user.get('full_name_display')}"
         )
-    .list-itemtype-project(
+    .list-itemtype-project.tw-flex.tw-items-start.tw-justify-between.tw-gap-3.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.hover_tw-shadow-md.tw-transition(
         tg-repeat="project in vm.projects"
         ng-class="{'blocked-project': project.get('blocked_code')}"
     )
-        .list-itemtype-project-left
-            .project-list-single-title-wrapper
-                a.list-itemtype-project-image(
+        .list-itemtype-project-left.tw-flex-1.tw-min-w-0
+            .project-list-single-title-wrapper.tw-flex.tw-items-start.tw-gap-3
+                a.list-itemtype-project-image.tw-flex-shrink-0.tw-block(
                     href="#"
                     tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                     title="{{ ::project.get('name') }}"
                 )
-                    img(
+                    img.tw-w-12.tw-h-12.tw-rounded.tw-object-cover(
                         tg-project-logo-small-src="::project"
                         alt="{{::project.get('name')}}"
                     )
-                .project-list-single-title
-                    h2
-                        a.project-title(
+                .project-list-single-title.tw-flex-1.tw-min-w-0
+                    h2.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
+                        a.project-title.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
                             href="#"
                             tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                             title="{{ ::project.get('name') }}"
                         ) {{::project.get('name')}}
 
-                        tg-svg(
+                        tg-svg.tw-text-red-500(
                             ng-if="project.get('blocked_code')",
                             svg-icon="icon-blocked-project"
                             svg-title-translate="PROJECT.BLOCKED_PROJECT.BLOCKED"
                         )
-                    p.project-description {{ ::project.get('description') | limitTo:300 }}
+                    p.project-description.tw-text-sm.tw-text-gray-600.tw-mt-1.tw-line-clamp-2 {{ ::project.get('description') | limitTo:300 }}
 
-        .list-itemtype-project-right
+        .list-itemtype-project-right.tw-flex.tw-flex-col.tw-items-end.tw-gap-2.tw-flex-shrink-0
 
-            .list-itemtype-track
-                span.list-itemtype-track-likers(
-                    ng-class="{'active': project.get('is_fan')}"
+            .list-itemtype-track.tw-flex.tw-items-center.tw-gap-3
+                span.list-itemtype-track-likers.tw-inline-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-500(
+                    ng-class="{'active': project.get('is_fan'), 'tw-text-red-500': project.get('is_fan')}"
                     title="{{ 'PROJECT.LIKE_BUTTON.COUNTER_TITLE'|translate:{total:project.get(\"total_fans\")||0}:'messageformat' }}"
                 )
                     tg-svg(svg-icon="icon-like")
                     span {{ ::project.get('total_fans') }}
 
-                span.list-itemtype-track-watchers(
-                    ng-class="{'active': project.get('is_watcher')}"
+                span.list-itemtype-track-watchers.tw-inline-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-500(
+                    ng-class="{'active': project.get('is_watcher'), 'tw-text-blue-500': project.get('is_watcher')}"
                     title="{{ 'PROJECT.WATCH_BUTTON.COUNTER_TITLE'|translate:{total:project.get(\"total_watchers\")||0}:'messageformat' }}"
                 )
                     tg-svg(svg-icon="icon-watch")
                     span {{ ::project.get('total_watchers') }}
 
-            .list-itemtype-project-members
-                a(
+            .list-itemtype-project-members.tw-flex.tw-items-center.tw-gap-1
+                a.tw-block(
                     tg-repeat="contact in ::project.get('contacts')"
                     tg-nav="user-profile:username=contact.get('username')"
                     title="{{::contact.get('full_name')}}"
                 )
-                    img(
+                    img.tw-w-6.tw-h-6.tw-rounded-full.tw-object-cover.tw-border-2.tw-border-white(
                         tg-avatar="contact"
                         alt="{{::contact.get('full_name')}}"
                     )

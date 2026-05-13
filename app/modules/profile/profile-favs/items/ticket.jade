@@ -5,78 +5,78 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.list-itemtype-ticket(ng-class="{'blocked-project': vm.item.get('project_blocked_code')}")
-    a.list-itemtype-avatar(
+.list-itemtype-ticket.tw-flex.tw-items-start.tw-justify-between.tw-gap-3.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.hover_tw-shadow-md.tw-transition(ng-class="{'blocked-project': vm.item.get('project_blocked_code')}")
+    a.list-itemtype-avatar.tw-flex-shrink-0(
         href=""
         ng-if="::vm.item.get('assigned_to')"
         tg-nav="user-profile:username=vm.item.get('assigned_to_username')"
         title="{{ ::vm.item.getIn(['assigned_to_extra_info', 'full_name_display']) }}"
     )
-        img(
+        img.tw-w-10.tw-h-10.tw-rounded-full.tw-object-cover(
             tg-avatar="vm.item.get('assigned_to_extra_info')",
             alt="{{ ::vm.item.getIn(['assigned_to_extra_info', 'full_name_display']) }}"
         )
 
-    a.list-itemtype-avatar(
+    a.list-itemtype-avatar.tw-flex-shrink-0(
         href=""
         ng-if="::!vm.item.get('assigned_to')",
         title="{{ 'COMMON.ASSIGNED_TO.NOT_ASSIGNED'|translate }}"
     )
-        img(
+        img.tw-w-10.tw-h-10.tw-rounded-full.tw-object-cover.tw-opacity-50(
             src="#{v}/images/unnamed.png",
             alt="{{ 'COMMON.ASSIGNED_TO.NOT_ASSIGNED'|translate }}"
         )
 
-    .list-itemtype-ticket-data
-        .list-itemtype-data-meta
+    .list-itemtype-ticket-data.tw-flex-1.tw-min-w-0
+        .list-itemtype-data-meta.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-text-xs.tw-text-gray-500.tw-mb-1
             span.ticket-project
                 | {{:: vm.item.get('project_name') }}
-            span.ticket-type(
+            span.ticket-type.tw-px-2.tw-py-1.tw-rounded.tw-bg-gray-100.tw-text-gray-700(
                 ng-if="::vm.item.get('type') === 'epic'"
                 translate="COMMON.EPIC"
             )
-            span.ticket-type(
+            span.ticket-type.tw-px-2.tw-py-1.tw-rounded.tw-bg-gray-100.tw-text-gray-700(
                 ng-if="::vm.item.get('type') === 'userstory'"
                 translate="COMMON.USER_STORY"
             )
-            span.ticket-type(
+            span.ticket-type.tw-px-2.tw-py-1.tw-rounded.tw-bg-gray-100.tw-text-gray-700(
                 ng-if="::vm.item.get('type') === 'task'"
                 translate="COMMON.TASK"
             )
-            span.ticket-type(
+            span.ticket-type.tw-px-2.tw-py-1.tw-rounded.tw-bg-gray-100.tw-text-gray-700(
                 ng-if="::vm.item.get('type') === 'issue'"
                 translate="COMMON.ISSUE"
             )
-            span.ticket-status(ng-style="::{'color': vm.item.get('status_color')}") {{:: vm.item.get('status') }}
-            tg-svg(
+            span.ticket-status.tw-font-medium(ng-style="::{'color': vm.item.get('status_color')}") {{:: vm.item.get('status') }}
+            tg-svg.tw-text-red-500(
                 ng-if="vm.item.get('project_blocked_code')"
                 svg-icon="icon-blocked-project"
                 svgTitleTranslate: "PROJECT.BLOCKED_PROJECT.BLOCKED"
             )
-        .list-itemtype-data-title
-            span.ticket-id(tg-bo-ref="vm.item.get('ref')")
-            a.ticket-title(
+        .list-itemtype-data-title.tw-flex.tw-items-baseline.tw-gap-2
+            span.ticket-id.tw-text-xs.tw-text-gray-400(tg-bo-ref="vm.item.get('ref')")
+            a.ticket-title.tw-text-sm.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
                 href="#"
                 ng-if="::vm.item.get('type') === 'epic'"
                 tg-nav="project-epics-detail:project=vm.item.get('project_slug'),ref=vm.item.get('ref')"
                 title="#{{ ::vm.item.get('ref') }} {{ ::vm.item.get('subject') }}"
                 ng-bind-html="vm.item.get('subject') | emojify"
             )
-            a.ticket-title(
+            a.ticket-title.tw-text-sm.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
                 href="#"
                 ng-if="::vm.item.get('type') === 'userstory'"
                 tg-nav="project-userstories-detail:project=vm.item.get('project_slug'),ref=vm.item.get('ref')"
                 title="#{{ ::vm.item.get('ref') }} {{ ::vm.item.get('subject') }}"
                 ng-bind-html="vm.item.get('subject') | emojify"
             )
-            a.ticket-title(
+            a.ticket-title.tw-text-sm.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
                 href="#"
                 ng-if="::vm.item.get('type') === 'task'"
                 tg-nav="project-tasks-detail:project=vm.item.get('project_slug'),ref=vm.item.get('ref')"
                 title="#{{ ::vm.item.get('ref') }} {{ ::vm.item.get('subject') }}"
                 ng-bind-html="vm.item.get('subject') | emojify"
             )
-            a.ticket-title(
+            a.ticket-title.tw-text-sm.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
                 href="#"
                 ng-if="::vm.item.get('type') === 'issue'"
                 tg-nav="project-issues-detail:project=vm.item.get('project_slug'),ref=vm.item.get('ref')"
@@ -84,16 +84,16 @@
                 ng-bind-html="vm.item.get('subject') | emojify"
             )
 
-    div.list-itemtype-track
-        span.list-itemtype-track-likers(
-            ng-class="{'active': vm.item.get('is_voter')}",
+    div.list-itemtype-track.tw-flex.tw-items-center.tw-gap-3.tw-flex-shrink-0
+        span.list-itemtype-track-likers.tw-inline-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-500(
+            ng-class="{'active': vm.item.get('is_voter'), 'tw-text-blue-500': vm.item.get('is_voter')}",
             title="{{ 'COMMON.VOTE_BUTTON.COUNTER_TITLE'|translate:{total:vm.item.get(\"total_voters\")||0}:'messageformat' }}"
         )
             tg-svg(svg-icon="icon-upvote")
             span {{ ::vm.item.get('total_voters') }}
 
-        span.list-itemtype-track-watchers(
-            ng-class="{'active': vm.item.get('is_watcher')}"
+        span.list-itemtype-track-watchers.tw-inline-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-500(
+            ng-class="{'active': vm.item.get('is_watcher'), 'tw-text-blue-500': vm.item.get('is_watcher')}"
             title="{{ 'COMMON.WATCH_BUTTON.COUNTER_TITLE'|translate:{total:vm.item.get(\"total_watchers\")||0}:'messageformat' }}"
         )
             tg-svg(svg-icon="icon-watch")

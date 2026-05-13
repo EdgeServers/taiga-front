@@ -5,48 +5,48 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-ul.search-filter
+ul.search-filter.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-list-none.tw-m-0.tw-p-0.tw-mb-4
     li.epics(data-name="epics")
-        a(
+        a.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.hover_tw-bg-gray-50(
             href="#"
             title="{{ 'SEARCH.FILTER_EPICS' | translate }}"
         )
             tg-svg(svg-icon="icon-epics")
-            span.num
+            span.num.tw-text-xs.tw-text-gray-500
             span.name(translate="SEARCH.FILTER_EPICS")
 
     li.userstories(data-name="userstories")
-        a.active(
+        a.active.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-sm.tw-text-white.tw-no-underline.tw-border.tw-border-blue-600.tw-rounded-md.tw-bg-blue-600.hover_tw-bg-blue-700(
             href="#"
             title="{{ 'SEARCH.FILTER_USER_STORIES' | translate }}"
         )
             tg-svg(svg-icon="icon-bulk")
-            span.num
+            span.num.tw-text-xs
             span.name(translate="SEARCH.FILTER_USER_STORIES")
 
     li.issues(data-name="issues")
-        a(
+        a.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.hover_tw-bg-gray-50(
             href="#"
             title="{{ 'SEARCH.FILTER_ISSUES' | translate }}"
         )
             tg-svg(svg-icon="icon-issues")
-            span.num
+            span.num.tw-text-xs.tw-text-gray-500
             span.name(translate="SEARCH.FILTER_ISSUES")
 
     li.tasks(data-name="tasks")
-        a(
+        a.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.hover_tw-bg-gray-50(
             href="#"
             title="{{ 'SEARCH.FILTER_TASKS' | translate }}"
         )
             tg-svg(svg-icon="icon-bulk")
-            span.num
+            span.num.tw-text-xs.tw-text-gray-500
             span.name(translate="SEARCH.FILTER_TASKS")
 
     li.wikipages(data-name="wikipages")
-        a(
+        a.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.hover_tw-bg-gray-50(
             href="#"
             title="{{ 'SEARCH.FILTER_WIKI' | translate }}"
         )
             tg-svg(svg-icon="icon-wiki")
-            span.num
+            span.num.tw-text-xs.tw-text-gray-500
             span.name(translate="SEARCH.FILTER_WIKI")

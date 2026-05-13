@@ -5,10 +5,10 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.project-csv(tg-select-input-text)
-    div.project-values-title
-        h2(translate="{{::sectionTitle}}")
-        a.btn-small(
+section.project-csv.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.tw-mb-4(tg-select-input-text)
+    div.project-values-title.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-3
+        h2.tw-text-base.tw-font-semibold.tw-text-gray-900(translate="{{::sectionTitle}}")
+        a.btn-small.tw-inline-flex.tw-items-center.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.tw-no-underline.hover_tw-bg-gray-50(
             title="{{'ADMIN.CSV.DOWNLOAD' | translate}}",
             ng-href="{{csvUrl}}",
             ng-show="csvUrl",
@@ -16,20 +16,20 @@ section.project-csv(tg-select-input-text)
         )
             span(translate="ADMIN.CSV.DOWNLOAD")
 
-    div.csv-regenerate-field
-        div.field-with-options
-            input(type="text", placeholder="{{'ADMIN.CSV.URL_FIELD_PLACEHOLDER' | translate}}",
+    div.csv-regenerate-field.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
+        div.field-with-options.tw-flex.tw-items-center.tw-gap-2.tw-flex-1.tw-min-w-0.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-gray-50
+            input.tw-flex-1.tw-min-w-0.tw-bg-transparent.tw-border-0.tw-text-sm.tw-text-gray-700.tw-outline-none(type="text", placeholder="{{'ADMIN.CSV.URL_FIELD_PLACEHOLDER' | translate}}",
                   readonly, ng-model="csvUrl")
-            div.option-wrapper.select-input-content
+            div.option-wrapper.select-input-content.tw-text-gray-400.tw-cursor-pointer.hover_tw-text-gray-600
                 tg-svg(svg-icon="icon-clipboard")
 
-        a(href="", title="{{'ADMIN.CSV.TITLE_REGENERATE_URL' | translate}}", ng-click="ctrl.regenerateUuid()")
+        a.tw-inline-flex.tw-items-center.tw-gap-1.tw-px-3.tw-py-2.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(href="", title="{{'ADMIN.CSV.TITLE_REGENERATE_URL' | translate}}", ng-click="ctrl.regenerateUuid()")
            tg-svg(svg-icon="icon-add", ng-hide="csvUrl")
            span(ng-hide="csvUrl", translate="ADMIN.CSV.ACTION_GENERATE_URL")
 
            tg-svg(svg-icon="icon-reload", ng-show="csvUrl")
            span(ng-Show="csvUrl", translate="ADMIN.CSV.ACTION_REGENERATE")
 
-        a(href="", ng-show="csvUrl" title="{{'ADMIN.CSV.TITLE_DELETE_URL' | translate}}", ng-click="ctrl.deleteUuid()")
+        a.tw-inline-flex.tw-items-center.tw-gap-1.tw-px-3.tw-py-2.tw-text-sm.tw-text-red-600.tw-no-underline.hover_tw-underline(href="", ng-show="csvUrl" title="{{'ADMIN.CSV.TITLE_DELETE_URL' | translate}}", ng-click="ctrl.deleteUuid()")
            tg-svg(svg-icon="icon-trash", ng-show="csvUrl")
            span(ng-Show="csvUrl", translate="ADMIN.CSV.ACTION_DELETE_URL")

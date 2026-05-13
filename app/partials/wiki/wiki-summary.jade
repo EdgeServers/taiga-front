@@ -5,26 +5,26 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.wiki-username-edition
-    .avatar
-        img(
+.wiki-username-edition.tw-flex.tw-items-center.tw-gap-3.tw-flex-1
+    .avatar.tw-flex-shrink-0
+        img.tw-w-10.tw-h-10.tw-rounded-full.tw-object-cover(
             style!="background-color: <%- user.avatar.bg %>"
             src!="<%- user.avatar.url %>"
             alt!="<%- user.name %>"
         )
-    .wiki-user-modification
-        span.description(translate="WIKI.SUMMARY.LAST_MODIFICATION")
-        span.username <%- user.name %>
+    .wiki-user-modification.tw-flex.tw-flex-col
+        span.description.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider(translate="WIKI.SUMMARY.LAST_MODIFICATION")
+        span.username.tw-text-sm.tw-font-medium.tw-text-gray-900 <%- user.name %>
 
-.wiki-last-modified
-    span.number <%- lastModifiedDate %>
-    span.description(translate="WIKI.SUMMARY.LAST_EDIT")
+.wiki-last-modified.tw-flex.tw-flex-col.tw-items-center
+    span.number.tw-text-sm.tw-font-medium.tw-text-gray-900 <%- lastModifiedDate %>
+    span.description.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider(translate="WIKI.SUMMARY.LAST_EDIT")
 
-.wiki-times-edited
-    span.number <%- totalEditions %>
-    span.description(translate="WIKI.SUMMARY.TIMES_EDITED")
+.wiki-times-edited.tw-flex.tw-flex-col.tw-items-center
+    span.number.tw-text-sm.tw-font-medium.tw-text-gray-900 <%- totalEditions %>
+    span.description.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider(translate="WIKI.SUMMARY.TIMES_EDITED")
 
-tg-svg.remove(
+tg-svg.remove.tw-ml-auto.tw-text-gray-400.tw-cursor-pointer.hover_tw-text-red-600(
     tg-check-permission="delete_wiki_page"
     title="{{'WIKI.REMOVE' | translate}}"
     ng-click="ctrl.delete()"

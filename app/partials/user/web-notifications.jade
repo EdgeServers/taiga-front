@@ -7,24 +7,24 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     tg-user-web-notifications
     ng-controller="UserWebNotificationsController as ctrl",
     ng-init="section='web-notifications'"
 )
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-user-settings-navigation="web-notifications")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-user-settings-navigation="web-notifications")
         include ../includes/modules/user-settings-menu
 
-    section.main.admin-common
-        header
-            h1
+    section.main.admin-common.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        header.tw-mb-4
+            h1.tw-flex.tw-items-center.tw-gap-2.tw-text-2xl.tw-font-semibold.tw-text-gray-900
                 span {{sectionName | translate}}
                 tg-svg(svg-icon="icon-bell")
 
-        p.total
+        p.total.tw-text-sm.tw-text-gray-700.tw-mb-3
             span(translate="USER_SETTINGS.EVENTS.SECTION_DESCRIPTION")
             | &nbsp;
-            small(translate="USER_SETTINGS.EVENTS.SECTION_DESCRIPTION_EXPANDED")
+            small.tw-text-xs.tw-text-gray-500(translate="USER_SETTINGS.EVENTS.SECTION_DESCRIPTION_EXPANDED")
 
         include ../includes/modules/user-settings/web-notifications-table

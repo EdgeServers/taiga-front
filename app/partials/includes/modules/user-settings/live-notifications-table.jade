@@ -5,15 +5,15 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.policy-table
+section.policy-table.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-overflow-hidden
     div.policy-table-header
-        div.policy-table-row
+        div.policy-table-row.tw-grid.tw-grid-cols-4.tw-gap-3.tw-px-4.tw-py-3.tw-bg-gray-50.tw-border-b.tw-border-gray-200.tw-text-xs.tw-font-medium.tw-text-gray-500.tw-uppercase.tw-tracking-wider
             div.policy-table-project
                 span(translate="USER_SETTINGS.NOTIFICATIONS.COLUMN_PROJECT")
-            div.policy-table-all
+            div.policy-table-all.tw-text-center
                 span(translate="USER_SETTINGS.NOTIFICATIONS.COLUMN_RECEIVE_ALL")
-            div.policy-table-involved
+            div.policy-table-involved.tw-text-center
                 span(translate="USER_SETTINGS.NOTIFICATIONS.COLUMN_ONLY_INVOLVED")
-            div.policy-table-none
+            div.policy-table-none.tw-text-center
                 span(translate="USER_SETTINGS.NOTIFICATIONS.COLUMN_NO_NOTIFICATIONS")
     div.policy-table-body(tg-user-live-notifications-list, ng-model="notifyPolicies")

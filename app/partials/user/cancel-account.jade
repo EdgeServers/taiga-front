@@ -7,12 +7,12 @@
 
 doctype html
 
-div.wrapper.cancel-account
-    div.auth
-        div.auth-container
-            div.logo-svg
+div.wrapper.cancel-account.tw-min-h-screen.tw-bg-gray-50
+    div.auth.tw-flex.tw-items-center.tw-justify-center.tw-min-h-screen.tw-px-4.tw-py-8
+        div.auth-container.tw-w-full.tw-max-w-md.tw-bg-white.tw-rounded-lg.tw-shadow-md.tw-p-8
+            div.logo-svg.tw-flex.tw-justify-center.tw-mb-4
                 include ../../svg/logo-color.svg
-            h1.logo Taiga
-            h2.tagline(translate="COMMON.TAG_LINE")
+            h1.logo.tw-text-center.tw-text-2xl.tw-font-semibold.tw-text-gray-900.tw-mb-2 Taiga
+            h2.tagline.tw-text-center.tw-text-sm.tw-text-gray-500.tw-mb-6(translate="COMMON.TAG_LINE")
 
             include ../includes/modules/cancel-account-form

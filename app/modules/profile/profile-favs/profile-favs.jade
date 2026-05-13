@@ -5,68 +5,68 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.profile-favs
-    div.profile-filter
-        div.searchbox(ng-if="::vm.enableFilterByTextQuery")
-            tg-svg(svg-icon="icon-search")
-            input(
+section.profile-favs.tw-flex.tw-flex-col.tw-gap-3
+    div.profile-filter.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-flex-wrap.tw-mb-2
+        div.searchbox.tw-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-bg-white.tw-border.tw-border-gray-300.tw-rounded-md(ng-if="::vm.enableFilterByTextQuery")
+            tg-svg.tw-text-gray-400(svg-icon="icon-search")
+            input.tw-flex-1.tw-border-0.tw-bg-transparent.tw-text-sm.tw-outline-none(
                 type="text"
                 ng-model="vm.q"
                 ng-change="vm.filterByTextQuery()"
                 placeholder="{{ 'USER.PROFILE_FAVS.FILTER_INPUT_PLACEHOLDER'|translate }}"
             )
 
-        div.filters
-            a(
+        div.filters.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByAll"
                 ng-click="vm.showAll()"
-                ng-class="{active: vm.type === null}"
+                ng-class="{active: vm.type === null, 'tw-bg-blue-600': vm.type === null, 'tw-text-white': vm.type === null, 'tw-border-blue-600': vm.type === null}"
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_ALL_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_ALL'|translate }}"
             )
-            a(
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByProjects"
                 ng-click="vm.showProjectsOnly()"
-                ng-class="{active: vm.type === 'project'}"
+                ng-class="{active: vm.type === 'project', 'tw-bg-blue-600': vm.type === 'project', 'tw-text-white': vm.type === 'project', 'tw-border-blue-600': vm.type === 'project'}"
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_PROJECTS_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_PROJECTS'|translate }}"
             )
-            a(
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByEpics"
                 ng-click="vm.showEpicsOnly()"
-                ng-class="{active: vm.type === 'epic'}"
+                ng-class="{active: vm.type === 'epic', 'tw-bg-blue-600': vm.type === 'epic', 'tw-text-white': vm.type === 'epic', 'tw-border-blue-600': vm.type === 'epic'}"
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_EPICS_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_EPICS'|translate }}"
             )
-            a(
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByUserStories"
                 ng-click="vm.showUserStoriesOnly()"
-                ng-class="{active: vm.type === 'userstory'}",
+                ng-class="{active: vm.type === 'userstory', 'tw-bg-blue-600': vm.type === 'userstory', 'tw-text-white': vm.type === 'userstory', 'tw-border-blue-600': vm.type === 'userstory'}",
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_USER_STORIES_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_USER_STORIES'|translate }}"
             )
-            a(
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByTasks"
                 ng-click="vm.showTasksOnly()"
-                ng-class="{active: vm.type === 'task'}"
+                ng-class="{active: vm.type === 'task', 'tw-bg-blue-600': vm.type === 'task', 'tw-text-white': vm.type === 'task', 'tw-border-blue-600': vm.type === 'task'}"
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_TASKS_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_TASKS'|translate }}"
             )
-            a(
+            a.tw-px-3.tw-py-1.tw-text-xs.tw-text-gray-700.tw-no-underline.tw-rounded.tw-border.tw-border-gray-200.tw-bg-white.hover_tw-bg-gray-50(
                 href=""
                 ng-if="::vm.enableFilterByIssues"
                 ng-click="vm.showIssuesOnly()"
-                ng-class="{active: vm.type === 'issue'}"
+                ng-class="{active: vm.type === 'issue', 'tw-bg-blue-600': vm.type === 'issue', 'tw-text-white': vm.type === 'issue', 'tw-border-blue-600': vm.type === 'issue'}"
                 title="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_ISSUES_TITLE'|translate }}"
                 translate="{{ 'USER.PROFILE_FAVS.FILTER_TYPE_ISSUES'|translate }}"
             )
 
-    div(
+    div.tw-flex.tw-flex-col.tw-gap-2(
         infinite-scroll="vm.loadItems()"
         infinite-scroll-disabled="vm.scrollDisabled"
     )
@@ -100,27 +100,27 @@ section.profile-favs
                 item-type="issue"
             )
 
-    div(ng-if="vm.isLoading")
+    div.tw-flex.tw-justify-center.tw-py-8(ng-if="vm.isLoading")
         div.spin
-            img(
+            img.tw-w-8.tw-h-8(
                 src="#{v}/svg/spinner-circle.svg"
                 alt="{{ 'COMMON.LOADING'|translate }}"
             )
 
-    .empty-small(ng-if="vm.hasNoResults && !vm.isLoading")
-        img(
+    .empty-small.tw-flex.tw-flex-col.tw-items-center.tw-justify-center.tw-py-12.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200(ng-if="vm.hasNoResults && !vm.isLoading")
+        img.tw-max-w-40.tw-mb-4.tw-opacity-60(
             ng-if="vm.tabName === 'likes'"
             src="#{v}/images/empty/empty_like.png"
             alt="{{ 'USER.PROFILE_FAVS.EMPTY_TITLE' | translate }}"
         )
-        img(
+        img.tw-max-w-40.tw-mb-4.tw-opacity-60(
             ng-if="vm.tabName === 'upvotes'"
             src="#{v}/images/empty/empty_upvote.png"
             alt="{{ 'USER.PROFILE_FAVS.EMPTY_TITLE' | translate }}"
         )
-        img(
+        img.tw-max-w-40.tw-mb-4.tw-opacity-60(
             ng-if="vm.tabName === 'watchers'"
             src="#{v}/images/empty/empty_watch.png"
             alt="{{ 'USER.PROFILE_FAVS.EMPTY_TITLE' | translate }}"
         )
-        p.title {{ 'USER.PROFILE_FAVS.EMPTY_TITLE' | translate }}
+        p.title.tw-text-sm.tw-text-gray-600 {{ 'USER.PROFILE_FAVS.EMPTY_TITLE' | translate }}

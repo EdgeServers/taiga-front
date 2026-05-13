@@ -5,17 +5,17 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.activity
-    img.activity-avatar(
+.activity.tw-flex.tw-items-start.tw-gap-3
+    img.activity-avatar.tw-w-8.tw-h-8.tw-rounded-full.tw-flex-shrink-0.tw-object-cover(
         tg-avatar="singleHistoryEntry.user"
         ng-alt="{{singleHistoryEntry.user.name}}"
     )
-    .activity-main
-        .activity-data
-            span.activity-creator {{singleHistoryEntry.user.name}}
-            span.activity-date {{singleHistoryEntry.created_at | momentFormat:'DD MMM YYYY HH:mm'}}
+    .activity-main.tw-flex-1.tw-min-w-0
+        .activity-data.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-flex-wrap.tw-mb-2
+            span.activity-creator.tw-text-sm.tw-font-medium.tw-text-gray-900 {{singleHistoryEntry.user.name}}
+            span.activity-date.tw-text-xs.tw-text-gray-500 {{singleHistoryEntry.created_at | momentFormat:'DD MMM YYYY HH:mm'}}
 
-        .activity-diff(
+        .activity-diff.tw-mt-1.tw-text-sm.tw-text-gray-700(
             ng-repeat="(key, diff) in singleHistoryEntry.values_diff"
             tg-wiki-history-diff
             key='key'

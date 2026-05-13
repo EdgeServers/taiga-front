@@ -6,13 +6,13 @@
 //- Copyright (c) 2021-present Kaleidos INC
 
 div
-    nav.profile-content-tabs
-        a.tab(
+    nav.profile-content-tabs.tw-flex.tw-items-center.tw-gap-1.tw-border-b.tw-border-gray-200.tw-overflow-x-auto
+        a.tab.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-4.tw-py-2.tw-text-sm.tw-text-gray-600.tw-no-underline.tw-border-b-2.tw-border-transparent.tw-whitespace-nowrap.hover_tw-text-gray-900(
             href=""
             ng-repeat="tab in ::vm.tabs"
             title="{{tab.title}}"
             ng-click="vm.toggleTab(tab)"
-            ng-class="{active: tab.active}"
+            ng-class="{active: tab.active, 'tw-text-blue-600': tab.active, 'tw-border-blue-600': tab.active, 'tw-font-medium': tab.active}"
         )
             tg-svg(svg-icon="{{::tab.icon}}")
             span {{::tab.name}}

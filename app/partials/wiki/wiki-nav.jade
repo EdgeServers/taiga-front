@@ -5,61 +5,61 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-header
-    h1.title(translate="WIKI.NAVIGATION.SECTION_NAME")
+header.tw-mb-3
+    h1.title.tw-text-base.tw-font-semibold.tw-text-gray-900.tw-uppercase.tw-tracking-wider(translate="WIKI.NAVIGATION.SECTION_NAME")
 
-ul.wiki-link-container
+ul.wiki-link-container.tw-list-none.tw-m-0.tw-p-0.tw-mb-3
     li.wiki-link.fixed-link
-        a.link-title(
+        a.link-title.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(
             href=""
             tg-nav="project-wiki:project=project.slug"
             translate="WIKI.NAVIGATION.HOME"
         )
 
-ul.sortable.wiki-link-container
-    li.wiki-link.e2e-wiki-page-link(
+ul.sortable.wiki-link-container.tw-list-none.tw-m-0.tw-p-0.tw-mb-3.tw-flex.tw-flex-col.tw-gap-1
+    li.wiki-link.e2e-wiki-page-link.tw-flex.tw-items-center.tw-gap-2.tw-px-2.tw-py-1.tw-rounded.hover_tw-bg-gray-100.tw-group(
         ng-repeat="link in wikiLinks"
         data-id!="{{ $index }}"
         tg-bind-scope
         tg-class-permission="{'is-sortable': 'add_wiki_link'}"
-        ng-class="{'active': wiki.slug == link.href}"
+        ng-class="{'active': wiki.slug == link.href, 'tw-bg-blue-50': wiki.slug == link.href}"
     )
         <% if (addWikiLinkPermission) { %>
-        tg-svg.dragger(svg-icon="icon-drag")
+        tg-svg.dragger.tw-text-gray-400.tw-cursor-grab(svg-icon="icon-drag")
         <% } %>
-        a.link-title(title!="{{ link.title }}", href!="{{ link.url }}") {{ link.title }}
+        a.link-title.tw-flex-1.tw-text-sm.tw-text-gray-700.tw-no-underline.tw-truncate(title!="{{ link.title }}", href!="{{ link.url }}") {{ link.title }}
 
         <% if (deleteWikiLinkPermission) { %>
-        a.js-delete-link.remove-wiki-page(title!="{{'WIKI.DELETE_LINK_TITLE' | translate}}")
+        a.js-delete-link.remove-wiki-page.tw-text-gray-400.tw-opacity-0.group-hover_tw-opacity-100.hover_tw-text-red-600(title!="{{'WIKI.DELETE_LINK_TITLE' | translate}}")
             tg-svg(svg-icon="icon-trash")
         <% } %>
 
-        input.hidden(
+        input.hidden.tw-hidden.tw-w-full.tw-px-2.tw-py-1.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded(
             type="text"
             placeholder="{{'COMMON.FIELDS.NAME' | translate}}"
             value!="{{ link.title }}"
         )
 
-ul.sortable.wiki-link-container
-    li.new.hidden
-        input(
+ul.sortable.wiki-link-container.tw-list-none.tw-m-0.tw-p-0
+    li.new.hidden.tw-hidden
+        input.tw-w-full.tw-px-2.tw-py-1.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded(
             type="text"
             placeholder="{{'COMMON.FIELDS.NAME' | translate}}"
         )
 
 <% if (addWikiLinkPermission) { %>
-a.add-button(
+a.add-button.tw-flex.tw-items-center.tw-gap-2.tw-mt-3.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(
     href=""
     title="{{'WIKI.NAVIGATION.ACTION_ADD_LINK' | translate}}"
 )
-    .button-primary.button-small
+    .button-primary.button-small.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-5.tw-h-5.tw-rounded.tw-bg-blue-600.tw-text-white
         tg-svg(svg-icon="icon-add")
     span(translate="WIKI.NAVIGATION.ACTION_ADD_LINK")
 <% } %>
 
-ul.wiki-link-container.wiki-all-links(ng-if="wikiLinks.length")
+ul.wiki-link-container.wiki-all-links.tw-list-none.tw-m-0.tw-p-0.tw-mt-4.tw-pt-3.tw-border-t.tw-border-gray-200(ng-if="wikiLinks.length")
     li.wiki-link.fixed-link
-        a.link-title.secondary(
+        a.link-title.secondary.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-500.tw-no-underline.tw-rounded.hover_tw-bg-gray-100(
             href=""
             tg-nav="project-wiki-list:project=project.slug"
             translate="WIKI.NAVIGATION.ALL_PAGES"

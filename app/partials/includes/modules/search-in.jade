@@ -5,11 +5,11 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.search-in
-    input.search-input(
+section.search-in.tw-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.focus-within_tw-ring-2.focus-within_tw-ring-blue-500
+    input.search-input.tw-flex-1.tw-border-0.tw-bg-transparent.tw-text-sm.tw-outline-none.focus_tw-ring-0(
         type="text"
         placeholder="{{'SEARCH.PLACEHOLDER_SEARCH' | translate}}"
         ng-model="searchTerm"
     )
-    .icon-search-wrapper(tg-loading="loading")
+    .icon-search-wrapper.tw-text-gray-400.tw-flex-shrink-0(tg-loading="loading")
         tg-svg(svg-icon="icon-search", title="{{'SEARCH.TITLE_ACTION_SEARCH' | translate}}")

@@ -5,33 +5,33 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.profile-contacts
-    div(ng-if="vm.contacts === undefined")
+section.profile-contacts.tw-flex.tw-flex-col.tw-gap-2
+    div.tw-flex.tw-justify-center.tw-py-8(ng-if="vm.contacts === undefined")
         div.spin
-            img(src="#{v}/svg/spinner-circle.svg", alt="Loading...")
+            img.tw-w-8.tw-h-8(src="#{v}/svg/spinner-circle.svg", alt="Loading...")
 
-    div.empty-small(ng-if="vm.contacts && !vm.contacts.size")
-        img(
+    div.empty-small.tw-flex.tw-flex-col.tw-items-center.tw-justify-center.tw-py-12.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200(ng-if="vm.contacts && !vm.contacts.size")
+        img.tw-max-w-40.tw-mb-4.tw-opacity-60(
             src="#{v}/images/empty/empty_contact.png"
             alt="{{ 'USER.PROFILE.CONTACTS_EMPTY' | translate }}"
         )
 
         div(ng-if="!vm.isCurrentUser")
-            p(translate="USER.PROFILE.CONTACTS_EMPTY", translate-values="{username: vm.user.get('full_name_display')}")
+            p.tw-text-sm.tw-text-gray-600(translate="USER.PROFILE.CONTACTS_EMPTY", translate-values="{username: vm.user.get('full_name_display')}")
         div(ng-if="vm.isCurrentUser")
-            p(translate="USER.PROFILE.CURRENT_USER_CONTACTS_EMPTY")
-            p(translate="USER.PROFILE.CURRENT_USER_CONTACTS_EMPTY_EXPLAIN")
+            p.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(translate="USER.PROFILE.CURRENT_USER_CONTACTS_EMPTY")
+            p.tw-text-sm.tw-text-gray-500(translate="USER.PROFILE.CURRENT_USER_CONTACTS_EMPTY_EXPLAIN")
 
-    div.list-itemtype-user(tg-repeat="contact in ::vm.contacts")
-        a.list-itemtype-avatar(tg-nav="user-profile:username=contact.get('username')", title="{{::contact.get('name')}}")
-            img(
+    div.list-itemtype-user.tw-flex.tw-items-start.tw-gap-3.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.hover_tw-shadow-md.tw-transition(tg-repeat="contact in ::vm.contacts")
+        a.list-itemtype-avatar.tw-flex-shrink-0(tg-nav="user-profile:username=contact.get('username')", title="{{::contact.get('name')}}")
+            img.tw-w-12.tw-h-12.tw-rounded-full.tw-object-cover(
                 tg-avatar="contact"
                 alt="{{::contact.get('full_name')}}"
             )
 
-        div.list-itemtype-user-data
+        div.list-itemtype-user-data.tw-flex-1.tw-min-w-0
             h2
-                a(tg-nav="user-profile:username=contact.get('username')", title="{{::contact.get('full_name_display') }}") {{::contact.get('full_name_display')}}
+                a.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(tg-nav="user-profile:username=contact.get('username')", title="{{::contact.get('full_name_display') }}") {{::contact.get('full_name_display')}}
 
-            p {{::contact.get('roles').join(", ")}}
-            p.extra-info(ng-if="contact.get('bio')") {{::contact.get('bio')}}
+            p.tw-text-sm.tw-text-gray-500 {{::contact.get('roles').join(", ")}}
+            p.extra-info.tw-text-sm.tw-text-gray-700.tw-mt-1(ng-if="contact.get('bio')") {{::contact.get('bio')}}

@@ -7,18 +7,18 @@
 
 doctype html
 
-div.wrapper(ng-controller="ProjectValuesSectionController",
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(ng-controller="ProjectValuesSectionController",
             ng-init="sectionName='ADMIN.PROJECT_DUE_DATE_STATUS.TITLE'")
 
     tg-project-menu
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-admin-navigation="project-values")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-admin-navigation="project-values")
         include ../includes/modules/admin-menu
 
-    sidebar.menu-tertiary.sidebar(tg-admin-navigation="values-due-dates")
+    sidebar.menu-tertiary.sidebar.tw-w-full.lg_tw-w-56.tw-flex-shrink-0.tw-bg-gray-50.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-admin-navigation="values-due-dates")
         include ../includes/modules/admin-submenu-project-values
 
-    section.main.admin-common.admin-attributes
+    section.main.admin-common.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0.admin-attributes
         include ../includes/components/mainTitle
         p.admin-subtitle(translate="ADMIN.PROJECT_DUE_DATE_STATUS.SUBTITLE")
 

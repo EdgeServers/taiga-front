@@ -7,17 +7,17 @@
 
 doctype html
 
-div.wrapper.roles(ng-controller="RolesController as ctrl",
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50.roles(ng-controller="RolesController as ctrl",
                         ng-init="section='admin'", tg-roles)
     tg-project-menu
 
-    sidebar.menu-secondary.sidebar.settings-nav(tg-admin-navigation="roles")
+    sidebar.menu-secondary.sidebar.settings-nav.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6(tg-admin-navigation="roles")
         include ../includes/modules/admin-menu
 
-    sidebar.menu-tertiary.sidebar
+    sidebar.menu-tertiary.sidebar.tw-w-full.lg_tw-w-56.tw-flex-shrink-0.tw-bg-gray-50.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6
         include ../includes/modules/admin-submenu-roles
 
-    section.main.admin-roles.admin-common
+    section.main.admin-roles.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0.admin-common
         header.header-with-actions
             include ../includes/components/mainTitle
             .action-buttons(ng-if="!role.external_user")

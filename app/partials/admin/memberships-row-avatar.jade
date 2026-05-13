@@ -5,23 +5,23 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.avatar
-    img(
+.avatar.tw-flex.tw-items-center.tw-gap-3
+    img.tw-w-10.tw-h-10.tw-rounded-full.tw-object-cover.tw-flex-shrink-0(
         src!="<%- imgurl %>"
         alt!="<%- full_name %>"
         style!="background-color: <%- bg %>"
     )
-    .user-data
-        .name
-            span(ng-non-bindable) <%- full_name %>
+    .user-data.tw-flex-1.tw-min-w-0
+        .name.tw-flex.tw-items-center.tw-gap-1
+            span.tw-text-sm.tw-font-medium.tw-text-gray-900(ng-non-bindable) <%- full_name %>
             <% if (isOwner) { %>
-            tg-svg.owner-badge(
+            tg-svg.owner-badge.tw-text-amber-500(
                 svg-icon="icon-badge",
                 svg-title-translate="COMMON.OWNER"
             )
             <% }  %>
-        .data
+        .data.tw-flex.tw-items-center.tw-gap-2.tw-text-xs.tw-text-gray-500
             span.email <%- email %>
             <% if (pending) { %>
-            span.pending <%- pending %>
+            span.pending.tw-px-2.tw-py-0.5.tw-rounded.tw-bg-amber-100.tw-text-amber-700 <%- pending %>
             <% }  %>

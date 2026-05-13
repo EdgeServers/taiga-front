@@ -5,13 +5,13 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-p.member-limit-warning(
+p.member-limit-warning.tw-text-sm.tw-text-amber-900.tw-bg-amber-50.tw-border.tw-border-amber-200.tw-rounded-md.tw-px-3.tw-py-2(
     ng-if="project.get('i_am_owner') == true"
     translate="LIGHTBOX.CREATE_MEMBER.LIMIT_USERS_WARNING_MESSAGE_FOR_OWNER"
     translate-values="{maxMembers: project.get('max_memberships')}"
 )
 
-p.member-limit-warning(
+p.member-limit-warning.tw-text-sm.tw-text-amber-900.tw-bg-amber-50.tw-border.tw-border-amber-200.tw-rounded-md.tw-px-3.tw-py-2(
     ng-if="project.get('i_am_owner') == false"
     translate="LIGHTBOX.CREATE_MEMBER.LIMIT_USERS_WARNING_MESSAGE"
     translate-values="{maxMembers: project.get('max_memberships')}"

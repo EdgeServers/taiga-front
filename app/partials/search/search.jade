@@ -7,14 +7,14 @@
 
 doctype html
 
-div.wrapper(tg-search, ng-controller="SearchController as ctrl",
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(tg-search, ng-controller="SearchController as ctrl",
             ng-init="section='search'")
     tg-project-menu
 
-    sidebar.sidebar
+    sidebar.sidebar.tw-w-full.lg_tw-w-64.tw-flex-shrink-0.tw-bg-white.tw-border-r.tw-border-gray-200.tw-px-4.tw-py-6
         include ../includes/modules/search-in
 
-    section.main.search-result
+    section.main.search-result.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
         include ../includes/components/mainTitle
         include ../includes/modules/search-filter
         include ../includes/modules/search-results/search-result-table
