@@ -1,69 +1,59 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.project-list-wrapper.centered
-    .project-list-title
-        h1(translate="PROJECTS.MY_PROJECTS")
-        .create-options
-            a.create-project-btn.btn-small(
-                variant="primary"
-                href="#"
-                tg-nav="create-project"
-                title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}"
-                translate="PROJECT.NAVIGATION.ACTION_CREATE_PROJECT"
+.tw-max-w-6xl.tw-mx-auto.tw-px-6.tw-py-8
+    header.tw-flex.tw-items-center.tw-justify-between.tw-mb-6
+        h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900(translate="PROJECTS.MY_PROJECTS")
+        a.tw-inline-flex.tw-items-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
+            variant="primary"
+            href="#"
+            tg-nav="create-project"
+            title="{{'PROJECT.NAVIGATION.ACTION_CREATE_PROJECT' | translate}}"
+            translate="PROJECT.NAVIGATION.ACTION_CREATE_PROJECT"
+        )
+
+    section
+        ul.tw-list-none.tw-m-0.tw-p-0.tw-grid.tw-grid-cols-1.md_tw-grid-cols-2.tw-gap-4(tg-sort-projects="vm.projects")
+            li.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-4.tw-shadow-sm.hover_tw-shadow-md.tw-transition(
+                tg-bind-scope
+                tg-repeat="project in vm.projects track by project.get('id')"
+                ng-class="{'tw-opacity-50': project.get('blocked_code')}"
             )
-
-    section.project-list-section
-        .project-list
-            ul(tg-sort-projects="vm.projects")
-                li.list-itemtype-project(
-                    tg-bind-scope
-                    tg-repeat="project in vm.projects track by project.get('id')"
-                    ng-class="{'blocked-project': project.get('blocked_code')}"
-                )
-                    .list-itemtype-project-left
-
-                        .list-itemtype-project-data-wrapper
-                            a.list-itemtype-project-image(
+                .tw-flex.tw-items-start.tw-gap-3
+                    a.tw-block.tw-w-12.tw-h-12.tw-rounded.tw-overflow-hidden.tw-flex-shrink-0(
+                        href="#"
+                        tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
+                        title="{{ ::project.get('name') }}"
+                    )
+                        img.tw-w-full.tw-h-full.tw-object-cover(
+                            tg-project-logo-small-src="::project"
+                            alt="{{::project.get('name')}}"
+                        )
+                    .tw-flex-1.tw-min-w-0
+                        .tw-flex.tw-items-center.tw-gap-2.tw-mb-1
+                            a.tw-text-base.tw-font-medium.tw-text-gray-900.tw-no-underline.tw-truncate.hover_tw-text-blue-600(
                                 href="#"
                                 tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                                 title="{{ ::project.get('name') }}"
+                            ) {{project.get('name')}}
+                            tg-svg.tw-text-gray-400.tw-flex-shrink-0(
+                                ng-if="project.get('is_private')"
+                                svg-icon="icon-private"
+                                svg-title-translate="PROJECT.PRIVATE"
                             )
-                                img(
-                                    tg-project-logo-small-src="::project"
-                                    alt="{{::project.get('name')}}"
-                                )
-                            .list-itemtype-project-data
-                                .list-itemtype-data-title
-                                    a.project-title(
-                                        href="#"
-                                        tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
-                                        title="{{ ::project.get('name') }}"
-                                    ) {{project.get('name')}}
-                                    tg-svg(
-                                        ng-if="project.get('is_private')",
-                                        svg-icon="icon-private",
-                                        svg-title-translate="PROJECT.PRIVATE"
-                                    )
-                                    tg-svg(
-                                        ng-if="project.get('i_am_owner')",
-                                        svg-icon="icon-badge",
-                                        svg-title-translate="COMMON.OWNER"
-                                    )
-                                    tg-svg(
-                                        ng-if="project.get('blocked_code')",
-                                        svg-icon="icon-blocked-project",
-                                        svg-title-translate="PROJECT.BLOCKED_PROJECT.BLOCKED"
-                                    )
+                            tg-svg.tw-text-amber-500.tw-flex-shrink-0(
+                                ng-if="project.get('i_am_owner')"
+                                svg-icon="icon-badge"
+                                svg-title-translate="COMMON.OWNER"
+                            )
+                            tg-svg.tw-text-amber-600.tw-flex-shrink-0(
+                                ng-if="project.get('blocked_code')"
+                                svg-icon="icon-blocked-project"
+                                svg-title-translate="PROJECT.BLOCKED_PROJECT.BLOCKED"
+                            )
+                        p.tw-text-sm.tw-text-gray-600.tw-line-clamp-3 {{ ::project.get('description') | limitTo:300 }}
+                            span(ng-if="::project.get('description').length > 300") ...
 
-                                .list-itemtype-data-meta.project-description {{ ::project.get('description') | limitTo:300 }}
-                                    span(ng-if="::project.get('description').length > 300") ...
+                    tg-svg.tw-text-gray-300.tw-cursor-move(svg-icon="icon-draggable")
 
-                    tg-svg.drag(svg-icon="icon-draggable")
-
-        aside.help-area
+        aside.tw-mt-6.tw-text-center.tw-text-xs.tw-text-gray-500
             p(translate="PROJECT.HELP")

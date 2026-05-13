@@ -1,25 +1,18 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.most-active(ng-if="vm.highlighted.size")
-    .header
-        .title-wrapper
-            tg-svg(svg-icon="icon-activity")
-            h1.title {{ 'DISCOVER.MOST_ACTIVE' | translate }}
+.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-5(ng-if="vm.highlighted.size")
+    header.tw-flex.tw-items-center.tw-justify-between.tw-mb-4
+        .tw-flex.tw-items-center.tw-gap-2
+            tg-svg.tw-text-emerald-500(svg-icon="icon-activity")
+            h2.tw-text-base.tw-font-semibold.tw-text-gray-900 {{ 'DISCOVER.MOST_ACTIVE' | translate }}
         tg-discover-home-order-by(on-change="vm.orderBy(orderBy)", order-by="vm.currentOrderBy")
-    
+
     tg-highlighted(
-        loading="vm.loading",
+        loading="vm.loading"
         highlighted="vm.highlighted"
         order-by="vm.order_by"
     )
 
-.empty-highlighted-project(
-    ng-if="!vm.highlighted.size"
-)
-    tg-svg(svg-icon="icon-activity")
-    span {{ 'DISCOVER.MOST_ACTIVE_EMPTY' | translate }}
+.tw-bg-gray-50.tw-border.tw-border-dashed.tw-border-gray-300.tw-rounded-lg.tw-p-10.tw-text-center(ng-if="!vm.highlighted.size")
+    tg-svg.tw-text-gray-300(svg-icon="icon-activity")
+    p.tw-text-sm.tw-text-gray-500.tw-mt-3 {{ 'DISCOVER.MOST_ACTIVE_EMPTY' | translate }}

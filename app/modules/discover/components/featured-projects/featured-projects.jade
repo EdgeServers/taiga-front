@@ -1,60 +1,55 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.featured-projects(ng-if="vm.featured.size")
-    h1.title {{ 'DISCOVER.FEATURED' | translate }}
+section(ng-if="vm.featured.size")
+    h2.tw-text-xl.tw-font-semibold.tw-text-gray-900.tw-mb-4 {{ 'DISCOVER.FEATURED' | translate }}
 
-    .featured-projects-inner
-        .featured-project(tg-repeat="project in vm.featured track by project.get('id')")
-            .tags-container
-                .project-tag(
+    .tw-grid.tw-grid-cols-1.md_tw-grid-cols-2.lg_tw-grid-cols-3.tw-gap-4
+        .tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-4.tw-shadow-sm.hover_tw-shadow-md.tw-transition(tg-repeat="project in vm.featured track by project.get('id')")
+            .tw-flex.tw-flex-wrap.tw-gap-1.tw-mb-3
+                span.tw-inline-block.tw-text-white.tw-text-xs.tw-font-medium.tw-px-2.tw-py-1.tw-rounded(
                     style="background: {{tag.get('color')}}"
                     title="{{tag.get('name')}}"
                     tg-repeat="tag in project.get('colorized_tags') track by tag.get('name')"
+                ) {{tag.get('name')}}
+
+            .tw-flex.tw-items-center.tw-gap-3.tw-mb-3
+                a.tw-block.tw-w-10.tw-h-10.tw-rounded.tw-overflow-hidden.tw-flex-shrink-0(
+                    href="#"
+                    tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
+                    title="{{::project.get('name')}}"
                 )
-            .project-card-inner
-                .project-card-header
-                    a.project-card-logo(
+                    img.tw-w-full.tw-h-full.tw-object-cover(
+                        tg-project-logo-small-src="::project"
+                        alt="{{::project.get('name')}}"
+                    )
+                h3.tw-flex.tw-items-center.tw-gap-1.tw-text-base.tw-font-medium.tw-text-gray-900.tw-min-w-0
+                    a.tw-no-underline.tw-text-gray-900.tw-truncate.hover_tw-text-blue-600(
                         href="#"
                         tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                         title="{{::project.get('name')}}"
+                    ) {{::project.get('name')}}
+                    tg-svg.tw-text-purple-500.tw-flex-shrink-0(
+                        ng-if="project.get('is_looking_for_people')"
+                        svg-icon="icon-recruit"
+                        svg-title="{{ ::project.get('looking_for_people_note') }}"
                     )
-                        img(
-                            tg-project-logo-small-src="::project"
-                            alt="{{::project.get('name')}}"
-                        )
-                    h2.project-card-name
-                        a(
-                            href="#"
-                            tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
-                            title="{{::project.get('name')}}"
-                        ) {{::project.get('name')}}
-                        tg-svg.look-for-people(
-                            ng-if="project.get('is_looking_for_people')"
-                            svg-icon="icon-recruit"
-                            svg-title="{{ ::project.get('looking_for_people_note') }}"
-                        )
-                p.project-card-description {{ ::project.get('description') | limitTo:100 }}{{ ::project.get('description').length < 100 ? '' : '...'}}
-                .project-card-statistics
-                    span.statistic(
-                        ng-class="{'active': project.get('is_fan')}"
-                        title="{{ 'PROJECT.FANS_COUNTER_TITLE'|translate:{total:project.get('total_fans')||0}:'messageformat' }}"
-                    )
-                        tg-svg(svg-icon="icon-like")
-                        span {{::project.get('total_fans')}}
-                    span.statistic(
-                        ng-class="{'active': project.get('is_watcher')}"
-                        title="{{ 'PROJECT.WATCHERS_COUNTER_TITLE'|translate:{total:project.get('total_watchers')||0}:'messageformat' }}"
-                    )
-                        tg-svg(svg-icon="icon-watch")
-                        span {{::project.get('total_watchers')}}
-                    span.statistic(
-                        ng-class="{'active': project.get('i_am_member')}"
-                        title="{{ 'PROJECT.MEMBERS_COUNTER_TITLE'|translate:{total:project.get('members').size||0}:'messageformat' }}"
-                    )
-                        tg-svg(svg-icon="icon-team")
-                        span.statistics-num {{ ::project.get('members').size }}
+            p.tw-text-sm.tw-text-gray-600.tw-mb-3.tw-line-clamp-3 {{ ::project.get('description') | limitTo:100 }}{{ ::project.get('description').length < 100 ? '' : '...'}}
+            .tw-flex.tw-items-center.tw-gap-3.tw-text-xs.tw-text-gray-500
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('is_fan')}"
+                    title="{{ 'PROJECT.FANS_COUNTER_TITLE'|translate:{total:project.get('total_fans')||0}:'messageformat' }}"
+                )
+                    tg-svg(svg-icon="icon-like")
+                    span {{::project.get('total_fans')}}
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('is_watcher')}"
+                    title="{{ 'PROJECT.WATCHERS_COUNTER_TITLE'|translate:{total:project.get('total_watchers')||0}:'messageformat' }}"
+                )
+                    tg-svg(svg-icon="icon-watch")
+                    span {{::project.get('total_watchers')}}
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('i_am_member')}"
+                    title="{{ 'PROJECT.MEMBERS_COUNTER_TITLE'|translate:{total:project.get('members').size||0}:'messageformat' }}"
+                )
+                    tg-svg(svg-icon="icon-team")
+                    span {{ ::project.get('members').size }}

@@ -1,97 +1,93 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.home-project-list(ng-if="vm.projects.size")
+section.tw-space-y-3(ng-if="vm.projects.size")
+    h2.tw-text-sm.tw-font-semibold.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-3 {{ 'PROJECT.NAVIGATION.PROJECTS' | translate }}
 
-    .home-project(
+    .tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-4.hover_tw-shadow-md.tw-transition(
         tg-bind-scope
         tg-repeat="project in vm.projects"
-        ng-class="{'blocked-project': project.get('blocked_code')}"
+        ng-class="{'tw-opacity-50': project.get('blocked_code')}"
     )
-        .project-card-inner(
+        a.tw-no-underline.tw-text-gray-900(
             href="#"
             tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
         )
-            .project-card-header
-                a.project-card-logo(
+            .tw-flex.tw-items-center.tw-gap-3.tw-mb-2
+                a.tw-block.tw-w-10.tw-h-10.tw-rounded.tw-overflow-hidden.tw-flex-shrink-0(
                     href="#"
                     tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                     title="{{::project.get('name')}}"
                 )
-                    img(
+                    img.tw-w-full.tw-h-full.tw-object-cover(
                         tg-project-logo-small-src="::project"
                         alt="{{::project.get('name')}}"
                     )
-                h3.project-card-name
-                    a.project-title(
+                h3.tw-text-sm.tw-font-medium.tw-text-gray-900.tw-flex.tw-items-center.tw-gap-1.tw-min-w-0
+                    a.tw-no-underline.tw-text-gray-900.tw-truncate(
                         href="#"
                         tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
                         title="{{::project.get('name')}}"
                     ) {{::project.get('name')}}
 
-                    tg-svg.look-for-people(
+                    tg-svg.tw-text-purple-500.tw-flex-shrink-0(
                         ng-if="project.get('is_looking_for_people')"
                         svg-icon="icon-recruit"
                         svg-title="{{ ::project.get('looking_for_people_note') }}"
                     )
-
-                    tg-svg.owner-badge(
+                    tg-svg.tw-text-amber-500.tw-flex-shrink-0(
                         ng-if="project.get('i_am_owner')"
                         svg-icon="icon-badge"
                         svg-title="COMMON.OWNER"
                     )
-
-                    tg-svg(
+                    tg-svg.tw-text-amber-600.tw-flex-shrink-0(
                         ng-if="project.get('blocked_code')"
                         svg-icon="icon-blocked-project"
                         svg-title-translate="PROJECT.BLOCKED_PROJECT.BLOCKED"
                     )
 
-            p.project-card-description {{::project.get('description')| limitTo:100 }}
-                 span(ng-if="::project.get('description').length > 100") ...
-            .project-card-statistics
-                span.statistic(
-                    ng-class="{'active': project.get('is_fan')}"
+            p.tw-text-xs.tw-text-gray-600.tw-mb-2.tw-line-clamp-2 {{::project.get('description')| limitTo:100 }}
+                span(ng-if="::project.get('description').length > 100") ...
+
+            .tw-flex.tw-items-center.tw-gap-3.tw-text-xs.tw-text-gray-500
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('is_fan')}"
                     title="{{ 'PROJECT.FANS_COUNTER_TITLE'|translate:{total:project.get('total_fans')||0}:'messageformat' }}"
                 )
                     tg-svg(svg-icon="icon-like")
                     span {{::project.get('total_fans')}}
-                span.statistic(
-                    ng-class="{'active': project.get('is_watcher')}"
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('is_watcher')}"
                     title="{{ 'PROJECT.WATCHERS_COUNTER_TITLE'|translate:{total:project.get('total_watchers')||0}:'messageformat' }}"
                 )
                     tg-svg(svg-icon="icon-watch")
                     span {{::project.get('total_watchers')}}
-                span.statistic(
-                    ng-class="{'active': project.get('i_am_member')}"
+                span.tw-flex.tw-items-center.tw-gap-1(
+                    ng-class="{'tw-text-blue-600': project.get('i_am_member')}"
                     title="{{ 'PROJECT.MEMBERS_COUNTER_TITLE'|translate:{total:project.get('members').size||0}:'messageformat' }}"
                 )
                     tg-svg(svg-icon="icon-team")
-                    span.statistics-num {{ ::project.get('members').size }}
-                span.statistic(
+                    span {{ ::project.get('members').size }}
+                span.tw-flex.tw-items-center(
                     ng-if="::project.get('is_private')"
                     title="{{ 'PROJECT.PRIVATE' | translate }}"
                 )
                     tg-svg(svg-icon="icon-private")
-    a.btn-small.see-more-projects-btn(
+
+    a.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-full.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline.tw-py-2(
         variant="primary"
-        href="#",
-        ng-show="vm.projects.size",
-        tg-nav="projects",
-        title="{{'PROJECT.NAVIGATION.MANAGE_PROJECTS' | translate}}",
+        href="#"
+        ng-show="vm.projects.size"
+        tg-nav="projects"
+        title="{{'PROJECT.NAVIGATION.MANAGE_PROJECTS' | translate}}"
         translate="PROJECT.NAVIGATION.MANAGE_PROJECTS"
     )
 
-section.projects-empty(ng-if="vm.projects != undefined && vm.projects.size === 0")
-    tg-svg(svg-icon="icon-project")
-    p(translate="HOME.EMPTY_PROJECT_LIST")
-    a.btn-small.create-project-button(
+section.tw-bg-gray-50.tw-border.tw-border-dashed.tw-border-gray-300.tw-rounded-lg.tw-p-8.tw-text-center(ng-if="vm.projects != undefined && vm.projects.size === 0")
+    tg-svg.tw-text-gray-300(svg-icon="icon-project")
+    p.tw-text-sm.tw-text-gray-500.tw-mt-3.tw-mb-4(translate="HOME.EMPTY_PROJECT_LIST")
+    a.tw-inline-flex.tw-items-center.tw-justify-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover_tw-bg-blue-700.tw-transition(
         variant="primary"
-        href="#",
+        href="#"
         tg-nav="create-project"
         title="{{'PROJECT.NAVIGATION.TITLE_CREATE_PROJECT' | translate}}"
         translate="PROJECT.NAVIGATION.ACTION_CREATE_PROJECT"

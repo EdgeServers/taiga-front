@@ -1,23 +1,18 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.filter-highlighted(ng-mouseleave="vm.close()")
-    a.current-filter(
+.tw-relative(ng-mouseleave="vm.close()")
+    a.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-600.tw-no-underline.tw-px-2.tw-py-1.tw-rounded.hover_tw-bg-gray-100.tw-transition(
         href="#"
         ng-click="vm.open()"
     ) {{vm.currentText()}}
         tg-svg(svg-icon="icon-arrow-down")
 
-    ul.filter-list(ng-if="vm.is_open")
-        li(ng-click="vm.orderBy('week')")
-            a.status {{ 'DISCOVER.FILTERS.WEEK' | translate }}
-        li(ng-click="vm.orderBy('month')")
-            a.status {{ 'DISCOVER.FILTERS.MONTH' | translate }}
-        li(ng-click="vm.orderBy('year')")
-            a.status {{ 'DISCOVER.FILTERS.YEAR' | translate }}
-        li(ng-click="vm.orderBy('all')")
-            a.status {{ 'DISCOVER.FILTERS.ALL_TIME' | translate }}
+    ul.tw-absolute.tw-right-0.tw-top-full.tw-mt-1.tw-z-30.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-md.tw-shadow-lg.tw-py-1.tw-list-none.tw-m-0.tw-min-w-32(ng-if="vm.is_open")
+        li.tw-cursor-pointer.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.hover_tw-bg-gray-50(ng-click="vm.orderBy('week')")
+            a.tw-no-underline.tw-text-gray-700 {{ 'DISCOVER.FILTERS.WEEK' | translate }}
+        li.tw-cursor-pointer.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.hover_tw-bg-gray-50(ng-click="vm.orderBy('month')")
+            a.tw-no-underline.tw-text-gray-700 {{ 'DISCOVER.FILTERS.MONTH' | translate }}
+        li.tw-cursor-pointer.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.hover_tw-bg-gray-50(ng-click="vm.orderBy('year')")
+            a.tw-no-underline.tw-text-gray-700 {{ 'DISCOVER.FILTERS.YEAR' | translate }}
+        li.tw-cursor-pointer.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.hover_tw-bg-gray-50(ng-click="vm.orderBy('all')")
+            a.tw-no-underline.tw-text-gray-700 {{ 'DISCOVER.FILTERS.ALL_TIME' | translate }}

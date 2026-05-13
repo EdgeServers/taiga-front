@@ -1,19 +1,14 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
 doctype html
 
-section.discover
-    header
+section.tw-bg-gray-50.tw-min-h-screen
+    header.tw-bg-white.tw-border-b.tw-border-gray-200
         tg-discover-search-bar(on-change="vm.onSubmit(q)")
 
-    tg-featured-projects
+    .tw-max-w-7xl.tw-mx-auto.tw-px-6.tw-py-8.tw-space-y-10
+        tg-featured-projects
 
-    section.highlighted
-        tg-most-liked
-        tg-most-active
-
+        section.tw-grid.tw-grid-cols-1.lg_tw-grid-cols-2.tw-gap-6
+            tg-most-liked
+            tg-most-active

@@ -1,86 +1,82 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-div(tg-discover-search)
-    .discover-search
+div.tw-bg-gray-50.tw-min-h-screen(tg-discover-search)
+    .tw-bg-white.tw-border-b.tw-border-gray-200
         tg-discover-search-bar(
-            filter="vm.filter",
-            q="vm.q",
+            filter="vm.filter"
+            q="vm.q"
             on-change="vm.onChangeFilter(filter, q)"
         )
 
-    .empty-large(ng-if="!vm.searchResult.size && !vm.loadingGlobal && !vm.loadingList")
-        img(
-            src="#{v}/images/empty/empty_tex.png",
-            alt="{{ DISCOVER.EMPTY | translate }}"
-        )
-        p.title(translate="DISCOVER.EMPTY")
-
-    .discover-results(ng-if="vm.searchResult.size || vm.loadingGlobal || vm.loadingList")
-        .spin(tg-loading="vm.loadingGlobal")
-
-        .discover-results-inner(ng-if="!vm.loadingGlobal")
-            tg-discover-search-list-header(
-                on-change="vm.onChangeOrder(orderBy)",
-                order-by="vm.orderBy"
+    .tw-max-w-6xl.tw-mx-auto.tw-px-6.tw-py-8
+        .tw-bg-white.tw-border.tw-border-dashed.tw-border-gray-300.tw-rounded-lg.tw-p-10.tw-text-center(ng-if="!vm.searchResult.size && !vm.loadingGlobal && !vm.loadingList")
+            img.tw-mx-auto.tw-mb-4.tw-max-w-xs(
+                src="#{v}/images/empty/empty_tex.png"
+                alt="{{ DISCOVER.EMPTY | translate }}"
             )
+            p.tw-text-base.tw-text-gray-700(translate="DISCOVER.EMPTY")
 
-            .spin(ng-show="vm.loadingList", tg-loading="vm.loadingList")
+        .tw-space-y-4(ng-if="vm.searchResult.size || vm.loadingGlobal || vm.loadingList")
+            .tw-text-center.tw-py-6(tg-loading="vm.loadingGlobal")
 
-            ul.project-list(ng-if="!vm.loadingList && vm.searchResult.size")
-                li.list-itemtype-project(tg-repeat="project in vm.searchResult track by project.get('id')")
-                    .list-itemtype-project-left
-                        a.list-itemtype-project-image(
-                            href="#"
-                            tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
-                            title="{{ ::project.get('name') }}"
-                        )
-                            img(
-                                tg-project-logo-small-src="::project"
-                                alt="{{::project.get('name')}}"
+            .tw-space-y-4(ng-if="!vm.loadingGlobal")
+                tg-discover-search-list-header(
+                    on-change="vm.onChangeOrder(orderBy)"
+                    order-by="vm.orderBy"
+                )
+
+                .tw-text-center.tw-py-6(ng-show="vm.loadingList", tg-loading="vm.loadingList")
+
+                ul.tw-list-none.tw-m-0.tw-p-0.tw-space-y-3(ng-if="!vm.loadingList && vm.searchResult.size")
+                    li.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-4.tw-shadow-sm.hover_tw-shadow-md.tw-transition(tg-repeat="project in vm.searchResult track by project.get('id')")
+                        .tw-flex.tw-items-start.tw-gap-4
+                            a.tw-block.tw-w-14.tw-h-14.tw-rounded.tw-overflow-hidden.tw-flex-shrink-0(
+                                href="#"
+                                tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
+                                title="{{ ::project.get('name') }}"
                             )
-                        .list-itemtype-project-data
-                            .list-itemtype-data-title
-                                a(
-                                    href="#"
-                                    tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
-                                    title="{{ ::project.get('name') }}"
-                                ) {{project.get('name')}}
-                                tg-svg.look-for-people(
-                                    ng-if="project.get('is_looking_for_people')"
-                                    svg-icon="icon-recruit"
-                                    svg-title="{{ ::project.get('looking_for_people_note') }}"
+                                img.tw-w-full.tw-h-full.tw-object-cover(
+                                    tg-project-logo-small-src="::project"
+                                    alt="{{::project.get('name')}}"
                                 )
-                            .list-itemtype-data-meta {{ ::project.get('description') | limitTo:300 }}
-                                span(ng-if="::project.get('description').length > 300") ...
-                    .list-itemtype-project-right.project-statistics
-                        span.statistic(
-                            ng-class="{'active': project.get('is_fan')}"
-                            title="{{ 'PROJECT.FANS_COUNTER_TITLE'|translate:{total:project.get('total_fans')||0}:'messageformat' }}"
-                        )
-                            tg-svg(svg-icon="icon-like")
-                            span {{::project.get('total_fans')}}
-                        span.statistic(
-                            ng-class="{'active': project.get('is_watcher')}"
-                            title="{{ 'PROJECT.WATCHERS_COUNTER_TITLE'|translate:{total:project.get('total_watchers')||0}:'messageformat' }}"
-                        )
-                            tg-svg(svg-icon="icon-watch")
-                            span {{::project.get('total_watchers')}}
-                        span.statistic(
-                            ng-class="{'active': project.get('i_am_member')}"
-                            title="{{ 'PROJECT.MEMBERS_COUNTER_TITLE'|translate:{total:project.get('members').size||0}:'messageformat' }}"
-                        )
-                            tg-svg(svg-icon="icon-team")
-                            span.statistics-num {{ ::project.get('members').size }}
+                            .tw-flex-1.tw-min-w-0
+                                .tw-flex.tw-items-center.tw-gap-2.tw-mb-1
+                                    a.tw-text-base.tw-font-medium.tw-text-gray-900.tw-no-underline.hover_tw-text-blue-600(
+                                        href="#"
+                                        tg-nav="project:project=project.get('slug'),section=project.get('my_homepage')"
+                                        title="{{ ::project.get('name') }}"
+                                    ) {{project.get('name')}}
+                                    tg-svg.tw-text-purple-500.tw-flex-shrink-0(
+                                        ng-if="project.get('is_looking_for_people')"
+                                        svg-icon="icon-recruit"
+                                        svg-title="{{ ::project.get('looking_for_people_note') }}"
+                                    )
+                                p.tw-text-sm.tw-text-gray-600 {{ ::project.get('description') | limitTo:300 }}
+                                    span(ng-if="::project.get('description').length > 300") ...
+                            .tw-flex.tw-items-center.tw-gap-3.tw-flex-shrink-0.tw-text-xs.tw-text-gray-500
+                                span.tw-flex.tw-items-center.tw-gap-1(
+                                    ng-class="{'tw-text-blue-600': project.get('is_fan')}"
+                                    title="{{ 'PROJECT.FANS_COUNTER_TITLE'|translate:{total:project.get('total_fans')||0}:'messageformat' }}"
+                                )
+                                    tg-svg(svg-icon="icon-like")
+                                    span {{::project.get('total_fans')}}
+                                span.tw-flex.tw-items-center.tw-gap-1(
+                                    ng-class="{'tw-text-blue-600': project.get('is_watcher')}"
+                                    title="{{ 'PROJECT.WATCHERS_COUNTER_TITLE'|translate:{total:project.get('total_watchers')||0}:'messageformat' }}"
+                                )
+                                    tg-svg(svg-icon="icon-watch")
+                                    span {{::project.get('total_watchers')}}
+                                span.tw-flex.tw-items-center.tw-gap-1(
+                                    ng-class="{'tw-text-blue-600': project.get('i_am_member')}"
+                                    title="{{ 'PROJECT.MEMBERS_COUNTER_TITLE'|translate:{total:project.get('members').size||0}:'messageformat' }}"
+                                )
+                                    tg-svg(svg-icon="icon-team")
+                                    span {{ ::project.get('members').size }}
 
-            a.btn-small.more-results(
-                variant="secondary"
-                tg-loading="vm.loadingPagination"
-                href="#"
-                ng-click="vm.showMore()"
-                ng-if="vm.nextSearchPage"
-            ) {{ 'DISCOVER.VIEW_MORE' | translate }}
+                a.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-full.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.tw-border.tw-border-gray-300.hover_tw-bg-gray-50.tw-transition(
+                    variant="secondary"
+                    tg-loading="vm.loadingPagination"
+                    href="#"
+                    ng-click="vm.showMore()"
+                    ng-if="vm.nextSearchPage"
+                ) {{ 'DISCOVER.VIEW_MORE' | translate }}

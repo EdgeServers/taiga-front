@@ -1,77 +1,54 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-div.discover-header
-    div.discover-header-inner
+.tw-max-w-6xl.tw-mx-auto.tw-px-6.tw-py-8
+    h1.tw-text-3xl.tw-font-semibold.tw-text-gray-900.tw-mb-2 {{ 'DISCOVER.DISCOVER_TITLE' | translate }}
 
-        h1.title {{ 'DISCOVER.DISCOVER_TITLE' | translate }}
+    p.tw-text-sm.tw-text-gray-500.tw-mb-6(
+        ng-if="vm.projects"
+        translate="DISCOVER.DISCOVER_SUBTITLE"
+        translate-values="{ projects: '{{vm.projects}}'}"
+        translate-interpolation="messageformat"
+    )
 
-        p.project-number(
-            ng-if="vm.projects",
-            translate="DISCOVER.DISCOVER_SUBTITLE",
-            translate-values="{ projects: '{{vm.projects}}'}"
-            translate-interpolation="messageformat"
-        )
+    form(ng-submit="vm.submitFilter()")
+        .tw-relative.tw-mb-4
+            input.tw-w-full.tw-pl-10.tw-pr-4.tw-py-3.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                name="search"
+                type="text"
+                placeholder="{{ 'DISCOVER.SEARCH.INPUT_PLACEHOLDER' | translate }}"
+                ng-model="vm.q"
+            )
+            tg-svg.tw-absolute.tw-left-3.tw-top-3.tw-text-gray-400.tw-cursor-pointer(
+                ng-click="vm.submitFilter()"
+                svg-icon="icon-search"
+                svg-title-translate="DISCOVER.SEARCH.ACTION_TITLE"
+            )
 
-        form(ng-submit="vm.submitFilter()")
-            div.searchbox
-                input(
-                    name="search"
-                    type="text"
-                    placeholder="{{ 'DISCOVER.SEARCH.INPUT_PLACEHOLDER' | translate }}"
-                    ng-model="vm.q"
-                )
-                tg-svg.search-button(
-                    ng-click="vm.submitFilter()"
-                    svg-icon="icon-search"
-                    svg-title-translate="DISCOVER.SEARCH.ACTION_TITLE"
-                )
+        fieldset.tw-flex.tw-items-center.tw-gap-2.tw-border-0.tw-p-0.tw-m-0(ng-if="vm.filter")
+            input.tw-sr-only(type='radio', id="filter-all", name="filter-search")
+            label.tw-cursor-pointer.tw-text-sm.tw-font-medium.tw-text-gray-600.tw-px-3.tw-py-1.tw-rounded-full.tw-border.tw-border-gray-300.hover_tw-bg-gray-100.tw-transition(
+                for="filter-all"
+                ng-click="vm.selectFilter('all')"
+                ng-class="{'tw-bg-blue-600 tw-text-white tw-border-blue-600 hover_tw-bg-blue-700': vm.filter == 'all'}"
+            ) {{ 'DISCOVER.FILTERS.ALL' | translate }}
 
-            fieldset.searchbox-filters(ng-if="vm.filter")
-                input(
-                    type='radio'
-                    id="filter-all"
-                    name="filter-search"
-                )
-                label(
-                    for="filter-all"
-                    ng-click="vm.selectFilter('all')"
-                    ng-class="{active: vm.filter == 'all'}",
-                ) {{ 'DISCOVER.FILTERS.ALL' | translate }}
+            input.tw-sr-only(type='radio', id="filter-kanban", name="filter-search")
+            label.tw-cursor-pointer.tw-text-sm.tw-font-medium.tw-text-gray-600.tw-px-3.tw-py-1.tw-rounded-full.tw-border.tw-border-gray-300.hover_tw-bg-gray-100.tw-transition(
+                for="filter-kanban"
+                ng-class="{'tw-bg-blue-600 tw-text-white tw-border-blue-600 hover_tw-bg-blue-700': vm.filter == 'kanban'}"
+                ng-click="vm.selectFilter('kanban')"
+            ) {{ 'DISCOVER.FILTERS.KANBAN' | translate }}
 
-                input(
-                    type='radio'
-                    id="filter-kanban"
-                    name="filter-search"
-                )
-                label(
-                    for="filter-kanban"
-                    ng-class="{active: vm.filter == 'kanban'}",
-                    ng-click="vm.selectFilter('kanban')"
-                ) {{ 'DISCOVER.FILTERS.KANBAN' | translate }}
+            input.tw-sr-only(type='radio', id="filter-scrum", name="filter-search")
+            label.tw-cursor-pointer.tw-text-sm.tw-font-medium.tw-text-gray-600.tw-px-3.tw-py-1.tw-rounded-full.tw-border.tw-border-gray-300.hover_tw-bg-gray-100.tw-transition(
+                for="filter-scrum"
+                ng-class="{'tw-bg-blue-600 tw-text-white tw-border-blue-600 hover_tw-bg-blue-700': vm.filter == 'scrum'}"
+                ng-click="vm.selectFilter('scrum')"
+            ) {{ 'DISCOVER.FILTERS.SCRUM' | translate }}
 
-                input(
-                    type='radio'
-                    id="filter-scrum"
-                    name="filter-search"
-                )
-                label(
-                    for="filter-scrum"
-                    ng-class="{active: vm.filter == 'scrum'}",
-                    ng-click="vm.selectFilter('scrum')"
-                ) {{ 'DISCOVER.FILTERS.SCRUM' | translate }}
-
-                input(
-                    type='radio'
-                    id="filter-people"
-                    name="filter-search"
-                )
-                label(
-                    for="filter-people"
-                    ng-class="{active: vm.filter == 'people'}",
-                    ng-click="vm.selectFilter('people')"
-                ) {{ 'DISCOVER.FILTERS.PEOPLE' | translate }}
+            input.tw-sr-only(type='radio', id="filter-people", name="filter-search")
+            label.tw-cursor-pointer.tw-text-sm.tw-font-medium.tw-text-gray-600.tw-px-3.tw-py-1.tw-rounded-full.tw-border.tw-border-gray-300.hover_tw-bg-gray-100.tw-transition(
+                for="filter-people"
+                ng-class="{'tw-bg-blue-600 tw-text-white tw-border-blue-600 hover_tw-bg-blue-700': vm.filter == 'people'}"
+                ng-click="vm.selectFilter('people')"
+            ) {{ 'DISCOVER.FILTERS.PEOPLE' | translate }}
