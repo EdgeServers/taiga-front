@@ -1,33 +1,28 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-div.kanban-table(
+div.kanban-table.tw-bg-white.tw-rounded-lg.tw-overflow-x-auto(
     ng-if="ctrl.initialLoad"
-    tg-kanban-swimlane,
-    tg-kanban-sortable,
-    tg-kanban-squish-column,
-    tg-kanban,
+    tg-kanban-swimlane
+    tg-kanban-sortable
+    tg-kanban-squish-column
+    tg-kanban
     ng-class="{'zoom-0': ctrl.zoomLevel == 0, 'zoom-1': ctrl.zoomLevel == 1, 'zoom-2': ctrl.zoomLevel == 2, 'zoom-3': ctrl.zoomLevel == 3, 'kanban-table-swimlane': swimlanesList.size}"
 )
-    div.kanban-table-header
-        div.kanban-table-inner
-            h2.task-colum-name(ng-repeat="s in usStatusList track by s.id",
-                    tg-bind-title="s.name",
-                    ng-class='{vfold:folds[s.id]}',
+    div.kanban-table-header.tw-border-b.tw-border-gray-200
+        div.kanban-table-inner.tw-flex.tw-items-stretch
+            h2.task-colum-name.tw-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-text-xs.tw-font-semibold.tw-uppercase.tw-tracking-wider.tw-text-gray-700.tw-flex-1.tw-min-w-40.tw-border-r.tw-border-gray-200(ng-repeat="s in usStatusList track by s.id"
+                    tg-bind-title="s.name"
+                    ng-class='{vfold:folds[s.id]}'
                     tg-class-permission="{'readonly': '!modify_task'}"
                 )
-                div.deco-square(
-                    ng-style="{'background-color':s.color}",
+                div.deco-square.tw-w-3.tw-h-3.tw-rounded(
+                    ng-style="{'background-color':s.color}"
                     ng-class='{ hidden:folds[s.id] }'
                 )
-                div.title
-                    div.name {{ s.name }}
-                div.options
-                    button.btn-board.option(
+                div.title.tw-flex-1.tw-min-w-0
+                    div.name.tw-truncate {{ s.name }}
+                div.options.tw-flex.tw-items-center.tw-gap-1
+                    button.btn-board.option.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-blue-600.tw-cursor-pointer.tw-p-1(
                         href=""
                         title="{{'KANBAN.TITLE_ACTION_ADD_US' | translate}}"
                         ng-click="ctrl.addNewUs('standard', s.id)"
@@ -36,7 +31,7 @@ div.kanban-table(
                     )
                         tg-svg.add-action(svg-icon="icon-add")
 
-                    button.btn-board.option(
+                    button.btn-board.option.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-blue-600.tw-cursor-pointer.tw-p-1(
                         href=""
                         title="{{'KANBAN.TITLE_ACTION_ADD_BULK' | translate}}"
                         ng-click="ctrl.addNewUs('bulk', s.id)"
@@ -44,7 +39,7 @@ div.kanban-table(
                         ng-hide="s.is_archived"
                     )
                         tg-svg.bulk-action(svg-icon="icon-bulk")
-                    button.btn-board.option(
+                    button.btn-board.option.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-blue-600.tw-cursor-pointer.tw-p-1(
                         href=""
                         ng-click='foldStatus(s)'
                         title="{{'KANBAN.TITLE_ACTION_FOLD' | translate}}"
@@ -52,7 +47,7 @@ div.kanban-table(
                     )
                         tg-svg(svg-icon="icon-fold-column")
 
-                    button.btn-board.option.hunfold(
+                    button.btn-board.option.hunfold.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-blue-600.tw-cursor-pointer.tw-p-1(
                         href=""
                         ng-click='foldStatus(s)'
                         title="{{'KANBAN.TITLE_ACTION_UNFOLD' | translate}}"
@@ -62,7 +57,7 @@ div.kanban-table(
                     )
                         tg-svg(svg-icon="icon-unfold-column")
 
-                    button.btn-board.option.hunfold(
+                    button.btn-board.option.hunfold.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-blue-600.tw-cursor-pointer.tw-p-1(
                         href=""
                         ng-click='foldStatus(s)'
                         title="{{'KANBAN.TITLE_ACTION_UNFOLD' | translate}}"
@@ -74,12 +69,12 @@ div.kanban-table(
         ng-if="swimlanesList.size"
         tg-repeat="swimlane in swimlanesList track by swimlane.id"
         data-swimlane="{{swimlane.id}}"
-        class="kanban-swimlane"
+        class="kanban-swimlane tw-border-t tw-border-gray-200"
     )
-        button.kanban-swimlane-title(
+        button.kanban-swimlane-title.tw-w-full.tw-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-bg-gray-50.tw-border-0.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-cursor-pointer.hover_tw-bg-gray-100(
                 ng-mouseover="mouseoverSwimlane($event, swimlane.id)"
                 ng-mouseleave="mouseleaveSwimlane($event)"
-                ng-class="{'unclassified-swimlane': swimlane.id == -1, folded: ctrl.foldedSwimlane.get(swimlane.id.toString())}"
+                ng-class="{'unclassified-swimlane tw-italic tw-text-gray-500': swimlane.id == -1, folded: ctrl.foldedSwimlane.get(swimlane.id.toString())}"
                 ng-click="ctrl.toggleSwimlane(swimlane.id)"
             )
             tg-svg.unfold-action(
@@ -90,28 +85,24 @@ div.kanban-table(
                 ng-if="ctrl.foldedSwimlane.get(swimlane.id.toString())"
                 svg-icon="icon-folded-swimlane"
             )
-            h2.title-name(
+            h2.title-name.tw-flex-1.tw-text-left.tw-truncate(
                 ng-class="{'unclassified-us-title': swimlane.id == -1}"
             )  {{ swimlane.name }}
-            .unclassified-us-info(ng-if="swimlane.id == -1")
-                tg-svg(
-                    svg-icon="icon-help-circle"
-                )
-                .tooltip.pop-help {{'KANBAN.UNCLASSIFIED_USER_STORIES_TOOLTIP' | translate}}
+            .unclassified-us-info.tw-relative.tw-group(ng-if="swimlane.id == -1")
+                tg-svg(svg-icon="icon-help-circle")
+                .tooltip.pop-help.tw-hidden.group-hover_tw-block.tw-absolute.tw-z-20.tw-bg-gray-900.tw-text-white.tw-text-xs.tw-rounded.tw-px-2.tw-py-1.tw-mt-1 {{'KANBAN.UNCLASSIFIED_USER_STORIES_TOOLTIP' | translate}}
 
-            .default-swimlane(ng-if="swimlane.id == project.default_swimlane && project.swimlanes.length > 1")
-                tg-svg.default-swimlane-icon(
-                    svg-icon="icon-star"
-                )
+            .default-swimlane.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-amber-600(ng-if="swimlane.id == project.default_swimlane && project.swimlanes.length > 1")
+                tg-svg.default-swimlane-icon(svg-icon="icon-star")
                 span.default-text {{'ADMIN.PROJECT_KANBAN_OPTIONS.DEFAULT' | translate }}
         div.kanban-table-body(
             ng-if="!ctrl.foldedSwimlane.get(swimlane.id.toString())"
             tg-loaded="kanbanTableLoaded($event, swimlane.id)"
         )
-            div.kanban-table-inner
-                div.kanban-uses-box.taskboard-column(
-                    ng-class='{vfold:folds[s.id], vunfold: unfold == s.id}',
-                    ng-repeat="s in ::swimlanesStatuses[swimlane.id] track by s.id",
+            div.kanban-table-inner.tw-flex.tw-items-stretch
+                div.kanban-uses-box.taskboard-column.tw-flex-1.tw-min-w-40.tw-px-2.tw-py-2.tw-bg-gray-50.tw-border-r.tw-border-gray-200(
+                    ng-class='{vfold:folds[s.id], vunfold: unfold == s.id}'
+                    ng-repeat="s in ::swimlanesStatuses[swimlane.id] track by s.id"
                     id="column-{{s.id}}"
                     tg-loaded="taskColumnLoaded($event, s.id, swimlane.id)"
                     tg-kanban-taskboard-column
@@ -119,7 +110,7 @@ div.kanban-table(
                     data-status="{{s.id}}"
                     data-swimlane="{{swimlane.id}}"
                 )
-                    .kanban-task-counter(
+                    .kanban-task-counter.tw-text-xs.tw-text-gray-500.tw-mb-2(
                         ng-if='!folds[s.id]'
                         ng-attr-title="{{'KANBAN.NUMBER_US' | translate}}"
                     )
@@ -138,7 +129,7 @@ div.kanban-table(
                                 div.archived(ng-if="s.is_archived") {{'KANBAN.ARCHIVED' | translate}}
                                 div.name(tg-bo-bind="s.name")
                             .square-color(
-                                ng-style="{'background-color':s.color}",
+                                ng-style="{'background-color':s.color}"
                             )
 
                     .card-placeholder(
@@ -150,7 +141,7 @@ div.kanban-table(
                     tg-card.card.ng-animate-disabled(
                         data-id="{{ usId }}"
                         tg-loaded="cardLoaded($event, s.id, swimlane.id)"
-                        tg-repeat="usId in usByStatusSwimlanes.getIn([swimlane.id, s.id])",
+                        tg-repeat="usId in usByStatusSwimlanes.getIn([swimlane.id, s.id])"
                         ng-class="{'kanban-task-maximized': ctrl.isMaximized(s.id), 'kanban-task-minimized': ctrl.isMinimized(s.id), 'kanban-task-selected': ctrl.selectedUss[usId], 'ui-multisortable-multiple': ctrl.selectedUss[usId], 'kanban-moved': ctrl.movedUs.indexOf(usId) != -1}"
                         tg-class-permission="{'readonly': '!modify_task'}"
                         on-toggle-fold="ctrl.toggleFold(id)"
@@ -170,12 +161,11 @@ div.kanban-table(
                     )
 
                     div.kanban-column-intro(
-                        ng-if="s.is_archived",
+                        ng-if="s.is_archived"
                         tg-kanban-archived-status-intro="s"
                     )
-    a(
+    a.kanban-swimlane-add.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-blue-600.tw-no-underline.tw-px-3.tw-py-2.hover_tw-bg-gray-50(
         ng-if="swimlanesList.size && project.i_am_admin && swimlanesList.size <= 1"
-        class="kanban-swimlane-add"
         tg-nav="project-admin-project-values-kanban-power-ups:project=project.slug"
     )
         tg-svg.add-action(svg-icon="icon-add")
@@ -185,17 +175,17 @@ div.kanban-table(
         ng-if="!swimlanesList.size"
         tg-loaded="kanbanTableLoaded($event)"
     )
-        div.kanban-table-inner
-            div.kanban-uses-box.taskboard-column(
-                ng-class='{vfold:folds[s.id], vunfold: unfold == s.id}',
-                ng-repeat="s in ::usStatusList track by s.id",
+        div.kanban-table-inner.tw-flex.tw-items-stretch
+            div.kanban-uses-box.taskboard-column.tw-flex-1.tw-min-w-40.tw-px-2.tw-py-2.tw-bg-gray-50.tw-border-r.tw-border-gray-200(
+                ng-class='{vfold:folds[s.id], vunfold: unfold == s.id}'
+                ng-repeat="s in ::usStatusList track by s.id"
                 id="column-{{s.id}}"
                 tg-loaded="taskColumnLoaded($event, s.id)"
                 tg-kanban-wip-limit="s"
                 tg-kanban-taskboard-column
                 data-status="{{s.id}}"
             )
-                .kanban-task-counter(
+                .kanban-task-counter.tw-text-xs.tw-text-gray-500.tw-mb-2(
                     ng-if='!folds[s.id]'
                     ng-attr-title="{{'KANBAN.NUMBER_US' | translate}}"
                 )
@@ -214,7 +204,7 @@ div.kanban-table(
                             div.archived(ng-if="s.is_archived") {{'KANBAN.ARCHIVED' | translate}}
                             div.name(tg-bo-bind="s.name")
                         .square-color(
-                            ng-style="{'background-color':s.color}",
+                            ng-style="{'background-color':s.color}"
                         )
 
                 .card-placeholder(
@@ -226,7 +216,7 @@ div.kanban-table(
                 tg-card.card.ng-animate-disabled(
                     data-id="{{ usId }}"
                     tg-loaded="cardLoaded($event, s.id)"
-                    tg-repeat="usId in usByStatus.get(s.id.toString())",
+                    tg-repeat="usId in usByStatus.get(s.id.toString())"
                     ng-class="{'kanban-task-maximized': ctrl.isMaximized(s.id), 'kanban-task-minimized': ctrl.isMinimized(s.id), 'kanban-task-selected': ctrl.selectedUss[usId], 'ui-multisortable-multiple': ctrl.selectedUss[usId]}"
                     tg-class-permission="{'readonly': '!modify_task'}"
                     on-toggle-fold="ctrl.toggleFold(id)"
@@ -245,6 +235,6 @@ div.kanban-table(
                 )
 
                 div.kanban-column-intro(
-                    ng-if="s.is_archived",
+                    ng-if="s.is_archived"
                     tg-kanban-archived-status-intro="s"
                 )
