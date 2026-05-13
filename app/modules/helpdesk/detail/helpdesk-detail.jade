@@ -1,0 +1,56 @@
+.project-list-wrapper.centered(ng-if="!vm.loading && !vm.error")
+    .project-list-title
+        a(href="#" ng-click="vm.back(); $event.preventDefault()") &larr; Back to helpdesk
+        h1 &#35;{{ vm.ticket.sequence_no }} {{ vm.ticket.subject }}
+
+    section.project-list-section
+        .project-list
+            div(style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:24px;")
+                div
+                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Status
+                    select(ng-model="vm.ticket.status", ng-change="vm.changeStatus(vm.ticket.status)")
+                        option(ng-repeat="s in vm.statuses track by s.id", ng-value="s.id") {{ s.name }}
+                div
+                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Queue
+                    div {{ vm.queueName(vm.ticket.queue) }}
+                div
+                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Priority
+                    div {{ vm.ticket.priority }}
+                div
+                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Requester
+                    div {{ vm.ticket.requester_email || vm.ticket.requester_user || "—" }}
+
+            h3 Description
+            pre(style="white-space:pre-wrap; background:#fafafa; padding:12px; border:1px solid #eee;") {{ vm.ticket.body }}
+
+            h3 Conversation
+            div(ng-if="vm.comments.length === 0") No replies yet.
+            div(
+                ng-repeat="c in vm.comments track by c.id"
+                ng-class="{'is-internal': c.is_internal_note}"
+                style="border:1px solid #eee; padding:12px; margin-bottom:8px;"
+                ng-style="{'background': c.is_internal_note ? '#fffbe6' : '#fff'}"
+            )
+                .meta(style="font-size:12px; color:#666;")
+                    span(ng-if="c.is_internal_note") [Internal note]
+                    span {{ c.author_email || c.author || "system" }} · {{ c.created_at | date:'short' }}
+                pre(style="white-space:pre-wrap; margin:8px 0 0;") {{ c.body }}
+
+            h3 Reply
+            form(ng-submit="vm.submitReply()")
+                textarea(
+                    ng-model="vm.reply.body"
+                    style="width:100%; min-height:80px;"
+                    placeholder="Type your reply…"
+                )
+                .reply-actions(style="margin-top:8px; display:flex; gap:12px; align-items:center;")
+                    label
+                        input(type="checkbox", ng-model="vm.reply.is_internal_note")
+                        span  &nbsp;Internal note (staff only)
+                    button(
+                        type="submit"
+                        ng-disabled="!vm.reply.body || !vm.reply.body.trim()"
+                    ) Send
+
+div(ng-if="vm.loading") Loading…
+div(ng-if="vm.error") Failed: {{ vm.error | json }}

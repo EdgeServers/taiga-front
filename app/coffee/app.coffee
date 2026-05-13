@@ -133,6 +133,32 @@ configure = ($routeProvider, $locationProvider, $httpProvider, $provide, $tgEven
         }
     )
 
+    # Helpdesk (EdgeServers): org-scoped ticket list + detail
+    $routeProvider.when("/helpdesk",
+        {
+            templateUrl: "helpdesk/listing/helpdesk-listing.html",
+            access: {
+                requiresLogin: true
+            },
+            title: "Helpdesk",
+            loader: true,
+            controller: "HelpdeskListing",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/helpdesk/:id",
+        {
+            templateUrl: "helpdesk/detail/helpdesk-detail.html",
+            access: {
+                requiresLogin: true
+            },
+            title: "Ticket",
+            loader: true,
+            controller: "HelpdeskDetail",
+            controllerAs: "vm"
+        }
+    )
+
     # Project
     $routeProvider.when("/project/new",
         {
@@ -1074,6 +1100,7 @@ modules = [
     "taigaNavigationBar",
     "taigaProjects",
     "taigaOrganizations",
+    "taigaHelpdesk",
     "taigaRelatedTasks",
     "taigaBacklog",
     "taigaTaskboard",
