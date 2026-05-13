@@ -51,6 +51,23 @@ nav.navbar(ng-if="vm.isEnabledHeader")
         )
             tg-svg(svg-icon="icon-compass")
 
+        //- EdgeServers: helpdesk + organizations entries.
+        //- Text links for now; replace with a proper dropdown when
+        //- design lands.
+        a.es-nav-link(
+            href="/helpdesk"
+            title="Helpdesk"
+            ng-class="{'active': vm.active == 'helpdesk' }"
+            style="padding:0 12px; line-height:50px; color:#fff; text-decoration:none;"
+        ) Helpdesk
+
+        a.es-nav-link(
+            href="/organizations"
+            title="Organizations"
+            ng-class="{'active': vm.active == 'organizations' }"
+            style="padding:0 12px; line-height:50px; color:#fff; text-decoration:none;"
+        ) Orgs
+
         .topnav-dropdown-wrapper.nav-bar-support(ng-if="vm.customSupportUrl")
             a(
                 ng-if="vm.customSupportUrl"
