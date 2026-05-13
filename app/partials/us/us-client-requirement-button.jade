@@ -1,13 +1,8 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-button.btn-icon.client-requirement(
+button.btn-icon.client-requirement.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-9.tw-h-9.tw-rounded.tw-border.tw-border-gray-300.tw-bg-white.tw-text-gray-600.tw-cursor-pointer.hover_tw-bg-gray-50.tw-transition(
     type="button"
-    class!="<% if(canEdit){ %>is-editable<% }; %> <% if(isRequired){ %>active<% }; %>"
+    class!="<% if(canEdit){ %>is-editable<% }; %> <% if(isRequired){ %>active tw-bg-blue-50 tw-text-blue-600 tw-border-blue-300<% }; %>"
     title="{{ 'COMMON.CLIENT_REQUIREMENT' | translate }}"
 )
     tg-svg(svg-icon="icon-client-requirement")

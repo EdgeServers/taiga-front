@@ -7,16 +7,16 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     ng-controller="IssueDetailController as ctrl",
     ng-init="section='issues'"
 )
     tg-project-menu
 
-    div.main.detail
-        .detail-header-container(ng-class="{blocked: issue.is_blocked}")
+    div.main.detail.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        .detail-header-container.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.tw-mb-4(ng-class="{blocked: issue.is_blocked}")
             tg-detail-nav(item="issue")
-            .detail-header
+            .detail-header.tw-mt-3
                 tg-detail-header(
                     item="issue"
                     section-name="sectionName"
@@ -27,9 +27,9 @@ div.wrapper(
                 )
 
                 //- Issue origin from github
-                .detail-header-line.issue-external-reference(ng-if="vm.item.external_reference")
+                .detail-header-line.issue-external-reference.tw-flex.tw-items-center.tw-gap-2.tw-mt-2.tw-text-sm.tw-text-gray-600(ng-if="vm.item.external_reference")
                     span(translate="ISSUES.EXTERNAL_REFERENCE")
-                    a(
+                    a.tw-text-blue-600.hover_tw-underline(
                         target="_blank"
                         ng-href="{{::vm.item.external_reference[1]}}"
                         ng-title="{{'ISSUES.GO_TO_EXTERNAL_REFERENCE' | translate}}"
@@ -37,19 +37,19 @@ div.wrapper(
                         span {{ ::vm.item.external_reference[1] }}
 
                 //- User Stories generated from issue
-                .detail-header-line.item-generated-us(
+                .detail-header-line.item-generated-us.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-mt-2.tw-text-sm.tw-text-gray-600(
                     ng-if="issue.generated_user_stories.length"
                     tg-check-permission="view_us"
                 )
                     span(ng-bind="'COMMON.PROMOTED_'+issue._name.toUpperCase() | translate")
-                    a.primary(
+                    a.primary.tw-text-blue-600.hover_tw-underline(
                         ng-repeat="userstory in issue.generated_user_stories track by userstory.id"
                         tg-nav="project-userstories-detail:project=project.slug,ref=userstory.ref"
                         ng-bind-html="'#' + userstory.ref + ' '+ userstory.subject | emojify"
                     )
 
-                .action-buttons
-                    a.btn-small(
+                .action-buttons.tw-flex.tw-items-center.tw-gap-2.tw-mt-3
+                    a.btn-small.tw-inline-flex.tw-items-center.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.tw-no-underline.hover_tw-bg-gray-50(
                         type="button"
                         variant="secondary"
                         tg-check-permission="view_milestones"
@@ -59,7 +59,7 @@ div.wrapper(
                         translate="ISSUES.LINK_TASKBOARD"
                     )
 
-                .subheader
+                .subheader.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-flex-wrap.tw-mt-3.tw-pt-3.tw-border-t.tw-border-gray-100
                     tg-tag-line.tags-block(
                         ng-if="issue && project"
                         project="project"
@@ -69,8 +69,8 @@ div.wrapper(
                     tg-created-by-display.ticket-created-by(ng-model="issue")
 
 
-        .detail-content(ng-if="attachmentsReady")
-            section.duty-content
+        .detail-content.tw-space-y-4(ng-if="attachmentsReady")
+            section.duty-content.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4
                 tg-item-wysiwyg(
                     type="issue",
                     model="issue",
@@ -100,8 +100,8 @@ div.wrapper(
                 project="project"
             )
 
-    sidebar.sidebar.ticket-data
-        section.ticket-header
+    sidebar.sidebar.ticket-data.tw-w-full.lg_tw-w-80.tw-flex-shrink-0.tw-bg-white.tw-border-l.tw-border-gray-200.tw-px-4.tw-py-6
+        section.ticket-header.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-4.tw-pb-3.tw-border-b.tw-border-gray-100
             span.ticket-title(
                 tg-issue-status-display
                 ng-model="issue"
@@ -111,7 +111,7 @@ div.wrapper(
                 ng-model="issue"
             )
 
-        section.ticket-section.ticket-data-container
+        section.ticket-section.ticket-data-container.tw-flex.tw-items-start.tw-gap-3.tw-flex-wrap.tw-py-3.tw-border-b.tw-border-gray-100
             div.ticket-status(
                 tg-issue-type-button
                 ng-model="issue"
@@ -125,13 +125,13 @@ div.wrapper(
                 ng-model="issue"
             )
 
-        section.ticket-section(
+        section.ticket-section.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-assigned-to
             ng-model="issue"
             required-perm="modify_issue"
         )
 
-        section.ticket-section.ticket-watchers(
+        section.ticket-section.ticket-watchers.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-watchers
             item="issue"
             active-users="activeUsers"
@@ -140,7 +140,7 @@ div.wrapper(
             required-perm="modify_issue"
         )
 
-        section.ticket-section.ticket-detail-settings
+        section.ticket-section.ticket-detail-settings.tw-py-3.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
             tg-due-date(
                 due-date="issue.due_date"
                 format="button"

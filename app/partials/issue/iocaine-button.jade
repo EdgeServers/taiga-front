@@ -1,17 +1,12 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-fieldset(title="{{ 'TASK.TITLE_ACTION_IOCAINE' | translate }}")
-    label.btn-icon.is-iocaine(
+fieldset.tw-p-0.tw-m-0.tw-border-0(title="{{ 'TASK.TITLE_ACTION_IOCAINE' | translate }}")
+    label.btn-icon.is-iocaine.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-9.tw-h-9.tw-rounded.tw-border.tw-border-gray-300.tw-cursor-pointer.hover_tw-bg-gray-50.tw-transition(
         for="is-iocaine"
-        class!="<% if(isEditable){ %>is-editable<% }; %> <% if(isIocaine){ %>active<% }; %>"
+        class!="<% if(isEditable){ %>is-editable<% }; %> <% if(isIocaine){ %>active tw-bg-amber-100 tw-text-amber-700 tw-border-amber-300<% }; %>"
     )
         tg-svg(svg-icon="icon-iocaine")
-    input(
+    input.tw-sr-only(
         type="checkbox"
         id="is-iocaine"
         name="is-iocaine"

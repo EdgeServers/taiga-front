@@ -7,7 +7,7 @@
 
 doctype html
 
-div.wrapper.issues.lightbox-generic-form(
+div.wrapper.issues.lightbox-generic-form.tw-flex.tw-flex-col.tw-min-h-screen.tw-bg-gray-50(
     tg-issues-ordering
     tg-issues-pagination
     ng-controller="IssuesController as ctrl"
@@ -15,13 +15,13 @@ div.wrapper.issues.lightbox-generic-form(
 )
     tg-project-menu
 
-    section.main.issue-main
-        .issue-top
-            header.issue-header
+    section.main.issue-main.tw-flex-1.tw-px-6.tw-py-6
+        .issue-top.tw-mb-4
+            header.issue-header.tw-flex.tw-items-center.tw-justify-between.tw-gap-4.tw-flex-wrap
                 include ../includes/components/mainTitle
-                .taskboard-actions
-                    .issue-table-options-start
-                        button.btn-filter.e2e-open-filter(
+                .taskboard-actions.tw-flex.tw-items-center.tw-gap-3.tw-flex-wrap
+                    .issue-table-options-start.tw-flex.tw-items-center.tw-gap-3.tw-flex-wrap
+                        button.btn-filter.e2e-open-filter.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-3.tw-py-2.tw-rounded-md.tw-border.tw-border-gray-300.tw-bg-white.tw-text-sm.tw-text-gray-700.tw-cursor-pointer.hover_tw-bg-gray-50.tw-transition(
                             ng-click="ctrl.openFilter = !ctrl.openFilter"
                             title="{{ctrl.selectedFilters.length}} {{'COMMON.FILTERS.APPLIED_FILTERS_NUM' | translate}}"
                             ng-class="{active: ctrl.openFilter}"
@@ -35,15 +35,15 @@ div.wrapper.issues.lightbox-generic-form(
                                 ng-if="ctrl.openFilter"
                                 translate="BACKLOG.FILTERS.HIDE_TITLE"
                             )
-                            span.selected-filters(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
+                            span.selected-filters.tw-inline-flex.tw-items-center.tw-justify-center.tw-min-w-5.tw-h-5.tw-px-1.tw-text-xs.tw-bg-blue-600.tw-text-white.tw-rounded-full(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
 
                         tg-input-search(
                             q="ctrl.filterQ"
                             change="ctrl.changeQ(q)"
                         )
 
-                        .display-tags-button#show-tags
-                            .check.js-check(
+                        .display-tags-button.tw-flex.tw-items-center.tw-gap-2#show-tags
+                            .check.js-check.tw-inline-flex(
                                 ng-class="{'active': ctrl.showTags}"
                             )
                                 input(
@@ -54,13 +54,13 @@ div.wrapper.issues.lightbox-generic-form(
                                     ng-change="ctrl.toggleShowTags()"
                                 )
                                 div
-                            label(
+                            label.tw-text-sm.tw-text-gray-700.tw-cursor-pointer(
                                 for="show-tags-input"
                                 translate="BACKLOG.TAGS.SHOW"
                             )
 
-                    .new-issue(tg-check-permission="add_issue")
-                        button(
+                    .new-issue.tw-flex.tw-items-center.tw-gap-2(tg-check-permission="add_issue")
+                        button.tw-inline-flex.tw-items-center.tw-gap-2.tw-px-4.tw-py-2.tw-rounded-md.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-cursor-pointer.hover_tw-bg-blue-700.tw-transition(
                             ng-class="{'btn-small': !ctrl.sprintIssues, 'btn-board': ctrl.sprintIssues}"
                             type="button"
                             variant="primary"
@@ -69,15 +69,15 @@ div.wrapper.issues.lightbox-generic-form(
                             tg-svg(svg-icon="icon-add")
                             span(ng-if="!ctrl.sprintIssues") {{"ISSUES.ACTION_NEW_ISSUE" | translate}}
 
-                        button(
+                        button.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-9.tw-h-9.tw-rounded-md.tw-border.tw-border-gray-300.tw-bg-white.tw-text-gray-600.tw-cursor-pointer.hover_tw-bg-gray-50.tw-transition(
                             ng-class="{'btn-icon': !ctrl.sprintIssues, 'btn-board': ctrl.sprintIssues}"
                             type="button"
                             variant="secondary"
                             ng-click="ctrl.addIssuesInBulk()"
                         )
                             tg-svg(svg-icon="icon-bulk")
-        .issue-container
-            sidebar.filters-bar(
+        .issue-container.tw-flex.tw-gap-4
+            sidebar.filters-bar.tw-w-72.tw-flex-shrink-0(
                 ng-if="ctrl.openFilter"
             )
                 tg-filter(
@@ -94,7 +94,7 @@ div.wrapper.issues.lightbox-generic-form(
                     on-change-q="ctrl.changeQ(q)"
                 )
 
-            section.issues-page(
+            section.issues-page.tw-flex-1.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4(
                 ng-class="{filter: ctrl.openFilter}"
             )
                 tg-issues-table(
@@ -107,7 +107,7 @@ div.wrapper.issues.lightbox-generic-form(
                 )
 
                 // Paginator is rendered using js.
-                div.paginator.issues-paginator
+                div.paginator.issues-paginator.tw-mt-4.tw-flex.tw-justify-center
 
     div.lightbox.lightbox-generic-form.lightbox-create-edit(tg-lb-create-edit)
 

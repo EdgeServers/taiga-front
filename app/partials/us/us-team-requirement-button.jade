@@ -1,13 +1,8 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-button.btn-icon.team-requirement(
+button.btn-icon.team-requirement.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-9.tw-h-9.tw-rounded.tw-border.tw-border-gray-300.tw-bg-white.tw-text-gray-600.tw-cursor-pointer.hover_tw-bg-gray-50.tw-transition(
     type="button"
-    class!=" <% if(canEdit){ %>is-editable<% }; %> <% if(isRequired){ %>active<% }; %>"
+    class!=" <% if(canEdit){ %>is-editable<% }; %> <% if(isRequired){ %>active tw-bg-emerald-50 tw-text-emerald-600 tw-border-emerald-300<% }; %>"
     title="{{ 'COMMON.TEAM_REQUIREMENT' | translate }}"
 )
     tg-svg(svg-icon="icon-team-requirement")

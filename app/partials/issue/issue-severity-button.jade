@@ -1,20 +1,15 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.severity-data(class!="<% if(editable){ %>clickable<% }%>")
-    .label.level-name(translate="COMMON.FIELDS.SEVERITY")
-    .level-data
-        span.label <%- severity.name %>
-        span.level-color(style!="background-color:<%- severity.color %>")
+.severity-data.tw-text-xs(class!="<% if(editable){ %>clickable tw-cursor-pointer<% }%>")
+    .label.level-name.tw-text-gray-500.tw-uppercase.tw-tracking-wider(translate="COMMON.FIELDS.SEVERITY")
+    .level-data.tw-flex.tw-items-center.tw-gap-1.tw-mt-1
+        span.label.tw-text-gray-900 <%- severity.name %>
+        span.level-color.tw-inline-block.tw-w-2.tw-h-2.tw-rounded-full(style!="background-color:<%- severity.color %>")
 
-    ul.popover.pop-severity
+    ul.popover.pop-severity.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-md.tw-shadow-lg.tw-py-1.tw-list-none.tw-m-0.tw-min-w-32
         <% _.each(severityes, function(sv) { %>
         li
-            a.severity(
+            a.severity.tw-block.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50(
                 href=""
                 title!="<%- sv.name %>"
                 data-severity-id!="<%- sv.id %>"

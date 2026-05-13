@@ -1,48 +1,43 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.task-reorder
+.task-reorder.tw-flex-shrink-0
     <% if(perms.modify_task) { %>
-    tg-svg.icon-drag(
+    tg-svg.icon-drag.tw-text-gray-300.tw-cursor-move(
         svg-icon="icon-draggable"
     )
     <% } %>
 
-.task-name
-    a.clickable(
+.task-name.tw-flex-1.tw-min-w-0
+    a.clickable.tw-flex.tw-items-center.tw-gap-2.tw-text-sm.tw-text-gray-900.tw-no-underline.tw-min-w-0.hover_tw-text-blue-600(
         tg-nav="project-tasks-detail:project=project.slug,ref=task.ref")
-        span.task-name-ref #<%- task.ref %>
-        span.task-name-subject(ng-non-bindable) <%= emojify(task.subject) %>
-    tg-due-date(
+        span.task-name-ref.tw-text-gray-400.tw-font-mono.tw-flex-shrink-0 #<%- task.ref %>
+        span.task-name-subject.tw-truncate(ng-non-bindable) <%= emojify(task.subject) %>
+    tg-due-date.tw-flex-shrink-0(
         due-date="task.due_date"
         obj-type="task"
         ng-if="task.due_date"
     )
-.task-settings
+.task-settings.tw-flex.tw-items-center.tw-gap-2.tw-flex-shrink-0
     <% if(perms.modify_task) { %>
-    a.edit-task(
+    a.edit-task.tw-text-gray-400.tw-no-underline.hover_tw-text-blue-600(
         href=""
         title="{{'COMMON.EDIT' | translate}}"
     )
         tg-svg(svg-icon="icon-edit")
     <% } %>
     <% if(perms.delete_task) { %>
-    a.delete-task(
+    a.delete-task.tw-text-gray-400.tw-no-underline.hover_tw-text-red-600(
         title="{{'COMMON.DELETE' | translate}}"
         href=""
     )
         tg-svg(svg-icon="icon-trash")
     <% } %>
 
-.status(
+.status.tw-flex-shrink-0(
     tg-related-task-status="task"
     ng-model="task"
 )
-    a.task-status(
+    a.task-status.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-no-underline(
         href=""
         title="{{'TASK.TITLE_SELECT_STATUS' | translate}}"
         ng-style="{'color': task.status_extra_info.color}"
@@ -52,14 +47,14 @@
         tg-svg(svg-icon="icon-arrow-down", ng-style="{'fill': task.status_extra_info.color}")
         <% } %>
 
-.assigned-to(
+.assigned-to.tw-flex-shrink-0(
     tg-related-task-assigned-to-inline-edition="task"
 )
-    .task-assignedto(
+    .task-assignedto.tw-flex.tw-items-center.tw-gap-1(
         title="{{'COMMON.FIELDS.ASSIGNED_TO' | translate}}"
-        class="<% if(perms.modify_task) { %>editable<% } %>"
+        class="<% if(perms.modify_task) { %>editable tw-cursor-pointer<% } %>"
     )
-        figure.avatar
+        figure.avatar.tw-m-0.tw-w-6.tw-h-6.tw-rounded-full.tw-overflow-hidden
         <% if(perms.modify_task) { %>
-        tg-svg(svg-icon="icon-arrow-down")
+        tg-svg.tw-text-gray-400(svg-icon="icon-arrow-down")
         <% } %>

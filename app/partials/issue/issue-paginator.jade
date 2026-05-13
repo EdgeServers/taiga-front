@@ -1,31 +1,26 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-ul(class="paginator")
+ul(class="paginator tw-flex tw-items-center tw-gap-1 tw-list-none tw-m-0 tw-p-0")
     <% if (showPrevious) { %>
     li(class="previous")
-        a(href="", class="previous next_prev_button", class="disabled")
+        a(href="", class="previous next_prev_button tw-flex tw-items-center tw-gap-1 tw-px-3 tw-py-1 tw-text-sm tw-text-gray-700 tw-no-underline tw-rounded hover_tw-bg-gray-100")
             tg-svg(svg-icon="icon-arrow-left")
             span(translate="PAGINATION.PREVIOUS")
     <% } %>
     <% _.each(pages, function(item) { %>
     li(class!="<%- item.classes %>")
         <% if (item.type === "page") { %>
-        a(href="", data-pagenum!="<%- item.num %>") <%- item.num %></a>
+        a(href="", class="tw-flex tw-items-center tw-justify-center tw-min-w-8 tw-h-8 tw-text-sm tw-text-gray-700 tw-no-underline tw-rounded hover_tw-bg-gray-100", data-pagenum!="<%- item.num %>") <%- item.num %></a>
         <% } else if (item.type === "page-active") { %>
-        span(class="active") <%- item.num %>
+        span(class="active tw-inline-flex tw-items-center tw-justify-center tw-min-w-8 tw-h-8 tw-text-sm tw-font-medium tw-bg-blue-600 tw-text-white tw-rounded") <%- item.num %>
         <% } else { %>
-        span ...
+        span.tw-px-2.tw-text-gray-500 ...
         <% } %>
     <% }); %>
 
     <% if (showNext) { %>
     li(class="next")
-        a(href="", class="next next_prev_button", class="disabled")
+        a(href="", class="next next_prev_button tw-flex tw-items-center tw-gap-1 tw-px-3 tw-py-1 tw-text-sm tw-text-gray-700 tw-no-underline tw-rounded hover_tw-bg-gray-100")
             span(translate="PAGINATION.NEXT")
             tg-svg(svg-icon="icon-arrow-right")
     <% } %>

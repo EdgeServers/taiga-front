@@ -1,37 +1,32 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.task-reorder
-    tg-svg.icon-drag(
+.task-reorder.tw-flex-shrink-0
+    tg-svg.icon-drag.tw-text-gray-300.tw-cursor-move(
         svg-icon="icon-draggable"
     )
-.task-name
-    input(
+.task-name.tw-flex-1.tw-min-w-0
+    input.tw-w-full.tw-px-3.tw-py-1.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
         type='text'
         placeholder="{{'TASK.PLACEHOLDER_SUBJECT' | translate}}"
     )
-.task-settings
-    a.save-task(
+.task-settings.tw-flex.tw-items-center.tw-gap-2.tw-flex-shrink-0
+    a.save-task.tw-text-emerald-600.tw-no-underline.hover_tw-text-emerald-700(
         href=""
         title="{{'COMMON.SAVE' | translate}}"
     )
         tg-svg(svg-icon="icon-save")
-    a.cancel-edit(
+    a.cancel-edit.tw-text-gray-400.tw-no-underline.hover_tw-text-gray-700(
         href=""
         title="{{'COMMON.CANCEL' | translate}}"
     )
         tg-svg(svg-icon="icon-cancel")
 
-.status(tg-related-task-status='task', ng-model='task')
-  a.task-status(href='', title="{{'TASK.TITLE_SELECT_STATUS' | translate}}")
+.status.tw-flex-shrink-0(tg-related-task-status='task', ng-model='task')
+  a.task-status.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-700.tw-no-underline(href='', title="{{'TASK.TITLE_SELECT_STATUS' | translate}}")
     span.task-status-bind
-    tg-svg(svg-icon="icon-arrow-down")
+    tg-svg.tw-text-gray-400(svg-icon="icon-arrow-down")
 
-.assigned-to(tg-related-task-assigned-to-inline-edition='task')
-  .task-assignedto(title="{{'COMMON.FIELDS.ASSIGNED_TO' | translate}}")
-    figure.avatar
-    tg-svg(svg-icon="icon-arrow-down")
+.assigned-to.tw-flex-shrink-0(tg-related-task-assigned-to-inline-edition='task')
+  .task-assignedto.tw-flex.tw-items-center.tw-gap-1.tw-cursor-pointer(title="{{'COMMON.FIELDS.ASSIGNED_TO' | translate}}")
+    figure.avatar.tw-m-0.tw-w-6.tw-h-6.tw-rounded-full.tw-overflow-hidden
+    tg-svg.tw-text-gray-400(svg-icon="icon-arrow-down")

@@ -7,16 +7,16 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     ng-controller="EpicDetailController as ctrl",
     ng-init="section='epics'"
 )
     tg-project-menu
 
-    div.main.detail
-        .detail-header-container(ng-class="{blocked: epic.is_blocked}")
+    div.main.detail.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        .detail-header-container.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.tw-mb-4(ng-class="{blocked: epic.is_blocked}")
             tg-detail-nav(item="epic")
-            .detail-header
+            .detail-header.tw-mt-3
                 tg-detail-header(
                     item="epic"
                     section-name="sectionName"
@@ -25,15 +25,15 @@ div.wrapper(
                     ng-if="project && epic"
                     format="text"
                 )
-                .epic-selector
-                    span.epic-selector-text {{'EPIC.EPIC_COLOR' | translate}}
+                .epic-selector.tw-flex.tw-items-center.tw-gap-3.tw-mt-3
+                    span.epic-selector-text.tw-text-sm.tw-text-gray-600 {{'EPIC.EPIC_COLOR' | translate}}
                     tg-color-selector.color-selector(
                         is-color-required="true"
                         init-color="epic.color"
                         on-select-color="ctrl.onSelectColor(color)"
                         required-perm="modify_epic"
                     )
-                .subheader
+                .subheader.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-flex-wrap.tw-mt-3.tw-pt-3.tw-border-t.tw-border-gray-100
                     tg-tag-line.tags-block(
                         ng-if="epic && project"
                         project="project"
@@ -43,8 +43,8 @@ div.wrapper(
                     tg-created-by-display.ticket-created-by(ng-model="epic")
 
 
-        .detail-content(ng-if="attachmentsReady")
-            section.duty-content
+        .detail-content.tw-space-y-4(ng-if="attachmentsReady")
+            section.duty-content.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4
                 tg-item-wysiwyg(
                     type="epic",
                     model="epic",
@@ -80,9 +80,9 @@ div.wrapper(
                 project="project"
             )
 
-    sidebar.sidebar.ticket-data
+    sidebar.sidebar.ticket-data.tw-w-full.lg_tw-w-80.tw-flex-shrink-0.tw-bg-white.tw-border-l.tw-border-gray-200.tw-px-4.tw-py-6
 
-        section.ticket-header
+        section.ticket-header.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-4.tw-pb-3.tw-border-b.tw-border-gray-100
             span.ticket-title(
                 tg-epic-status-display
                 ng-model="epic"
@@ -92,13 +92,13 @@ div.wrapper(
                 ng-model="epic"
             )
 
-        section.ticket-section.ticket-assigned-to(
+        section.ticket-section.ticket-assigned-to.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-assigned-to
             ng-model="epic"
             required-perm="modify_epic"
         )
 
-        section.ticket-section.ticket-watchers(
+        section.ticket-section.ticket-watchers.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-watchers
             item="epic"
             active-users="activeUsers"
@@ -107,7 +107,7 @@ div.wrapper(
             required-perm="modify_epic"
         )
 
-        section.ticket-section.ticket-detail-settings
+        section.ticket-section.ticket-detail-settings.tw-py-3.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
             tg-us-team-requirement-button(ng-model="epic")
             tg-us-client-requirement-button(ng-model="epic")
             tg-block-button(

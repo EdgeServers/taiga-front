@@ -7,15 +7,15 @@
 
 doctype html
 
-div.wrapper(
+div.wrapper.tw-flex.tw-flex-col.lg_tw-flex-row.tw-min-h-screen.tw-bg-gray-50(
     ng-controller="UserStoryDetailController as ctrl",
     ng-init="section='backlog-kanban'"
 )
     tg-project-menu
-    .main.detail
-        .detail-header-container(ng-class="{blocked: us.is_blocked}")
+    .main.detail.tw-flex-1.tw-px-6.tw-py-6.tw-min-w-0
+        .detail-header-container.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4.tw-mb-4(ng-class="{blocked: us.is_blocked}")
             tg-detail-nav(item="us")
-            .detail-header
+            .detail-header.tw-mt-3
                 tg-detail-header(
                     item="us"
                     section-name="sectionName"
@@ -26,7 +26,7 @@ div.wrapper(
                 )
 
                 //- User Story belongs to epic
-                .detail-header-line.belong-to-epics-wrapper(ng-if="!!project.is_epics_activated")
+                .detail-header-line.belong-to-epics-wrapper.tw-mt-2(ng-if="!!project.is_epics_activated")
                     .related-to-epics
                         tg-belong-to-epics(
                             epics="::us.epics"
@@ -35,11 +35,11 @@ div.wrapper(
                         )
 
                 //- User Story relate to Epic
-                .relate-to-epic(
+                .relate-to-epic.tw-mt-2(
                     ng-if="project.is_epics_activated",
                     tg-check-permission="modify_epic"
                 )
-                    a.relate-to-epic-button.ng-animate-disabled(
+                    a.relate-to-epic-button.ng-animate-disabled.tw-inline-flex.tw-items-center.tw-gap-2.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline(
                         href=""
                         title="{{'US.RELATE_TO_EPIC' | translate}}"
                         ng-click="relateToEpic(us)"
@@ -51,12 +51,12 @@ div.wrapper(
                         span.relate-to-epic-text(translate="US.RELATE_TO_EPIC")
 
                 //- User Story promoted from task
-                .detail-header-line.item-origin-task(
+                .detail-header-line.item-origin-task.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-mt-2.tw-text-sm.tw-text-gray-600(
                     ng-if="us.origin_task",
                     tg-check-permission="view_tasks"
                 )
                     span(translate="US.PROMOTED_FROM_TASK")
-                    a(
+                    a.tw-text-blue-600.hover_tw-underline(
                         href=""
                         tg-nav="project-tasks-detail:project=project.slug,ref=us.origin_task.ref"
                         title="{{'US.TITLE_LINK_GO_TO_TASK' | translate}}"
@@ -64,29 +64,29 @@ div.wrapper(
                     )
 
                 //- User Story promoted from task
-                .detail-header-line.item-origin-task(
+                .detail-header-line.item-origin-task.tw-flex.tw-items-center.tw-gap-2.tw-mt-2.tw-text-sm.tw-text-gray-600(
                     ng-if="us.from_task_ref",
                     tg-check-permission="view_tasks"
                 )
                     span(translate="US.CONVERTED_FROM_TASK")
 
                 //- User Story promoted from issue
-                .detail-header-line.item-origin-issue(
+                .detail-header-line.item-origin-issue.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap.tw-mt-2.tw-text-sm.tw-text-gray-600(
                     ng-if="us.origin_issue",
                     tg-check-permission="view_issues"
                 )
                     span(translate="US.PROMOTED_FROM_ISSUE")
-                    a(
+                    a.tw-text-blue-600.hover_tw-underline(
                         href=""
                         tg-nav="project-issues-detail:project=project.slug,ref=us.origin_issue.ref"
                         title="{{'US.TITLE_LINK_GO_TO_ISSUE' | translate}}"
                         ng-bind-html="'#' + us.origin_issue.ref + ' ' + us.origin_issue.subject | emojify"
                     )
 
-                .action-buttons(
+                .action-buttons.tw-flex.tw-items-center.tw-gap-2.tw-mt-3(
                     ng-if="sprint && project.is_backlog_activated"
                 )
-                    a.btn-small(
+                    a.btn-small.tw-inline-flex.tw-items-center.tw-px-3.tw-py-1.tw-text-sm.tw-text-gray-700.tw-border.tw-border-gray-300.tw-rounded-md.tw-bg-white.tw-no-underline.hover_tw-bg-gray-50(
                         variant="secondary"
                         href=""
                         tg-check-permission="view_milestones"
@@ -94,7 +94,7 @@ div.wrapper(
                         title="{{'US.TITLE_LINK_TASKBOARD' | translate}}"
                         translate="US.LINK_TASKBOARD"
                     )
-                .subheader(ng-class="{'has-tags': us.tags.length}")
+                .subheader.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-flex-wrap.tw-mt-3.tw-pt-3.tw-border-t.tw-border-gray-100(ng-class="{'has-tags': us.tags.length}")
 
                     tg-tag-line.tags-block(
                         ng-if="us && project"
@@ -104,8 +104,8 @@ div.wrapper(
                     )
                     tg-created-by-display.ticket-created-by(ng-model="us")
 
-        .detail-content(ng-if="attachmentsReady")
-            section.duty-content
+        .detail-content.tw-space-y-4(ng-if="attachmentsReady")
+            section.duty-content.tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-p-4
                 tg-item-wysiwyg(
                     type="us",
                     model="us",
@@ -138,9 +138,9 @@ div.wrapper(
                 total-comments="us.total_comments"
             )
 
-    sidebar.sidebar.ticket-data
+    sidebar.sidebar.ticket-data.tw-w-full.lg_tw-w-80.tw-flex-shrink-0.tw-bg-white.tw-border-l.tw-border-gray-200.tw-px-4.tw-py-6
 
-        section.ticket-header
+        section.ticket-header.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mb-4.tw-pb-3.tw-border-b.tw-border-gray-100
             span.ticket-title(
                 tg-us-status-display
                 ng-model="us"
@@ -150,18 +150,18 @@ div.wrapper(
                 ng-model="us"
             )
 
-        section.ticket-section.ticket-estimation(
+        section.ticket-section.ticket-estimation.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-us-estimation
             ng-model="us"
         )
 
-        section.ticket-section.ticket-assigned-users(
+        section.ticket-section.ticket-assigned-users.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-assigned-users
             ng-model="us"
             required-perm="modify_us"
         )
 
-        section.ticket-section.ticket-watchers(
+        section.ticket-section.ticket-watchers.tw-py-3.tw-border-b.tw-border-gray-100(
             tg-watchers
             item="us"
             active-users="activeUsers"
@@ -170,18 +170,18 @@ div.wrapper(
             required-perm="modify_us"
         )
 
-        section.ticket-section.ticket-to-tribe(ng-if="tribeEnabled && !us.tribe_gig")
+        section.ticket-section.ticket-to-tribe.tw-py-3.tw-border-b.tw-border-gray-100(ng-if="tribeEnabled && !us.tribe_gig")
             tg-tribe-button(
                 us-id="us.id"
                 project-slug="project.slug"
             )
-            a.tribe-more-info(
+            a.tribe-more-info.tw-text-sm.tw-text-blue-600.tw-no-underline.hover_tw-underline.tw-mt-2.tw-inline-block(
                 href=""
                 title="{{'US.TRIBE.PUBLISH_TITLE' | translate}}"
                 ng-click="ctrl.onTribeInfo()"
             ) {{'US.TRIBE.PUBLISH_INFO' | translate}}
 
-        section.ticket-section.ticket-detail-settings
+        section.ticket-section.ticket-detail-settings.tw-py-3.tw-flex.tw-items-center.tw-gap-2.tw-flex-wrap
             tg-due-date(
                 due-date="us.due_date"
                 format="button"
