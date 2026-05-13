@@ -1,0 +1,27 @@
+.project-list-wrapper.centered
+    .project-list-title
+        h1 Organizations
+
+    section.project-list-section
+        .project-list(ng-if="!vm.loading")
+            div(ng-if="vm.error")
+                p Failed to load organizations: {{ vm.error }}
+            ul
+                li.list-itemtype-project(
+                    ng-repeat="org in vm.organizations track by org.id"
+                    ng-class="{'is-current': org.id === vm.currentOrgId}"
+                )
+                    .list-itemtype-project-left
+                        .list-itemtype-project-data-wrapper
+                            .list-itemtype-project-data
+                                .list-itemtype-data-title
+                                    a.project-title(
+                                        href="#"
+                                        ng-click="vm.switchTo(org); $event.preventDefault()"
+                                        title="{{ org.name }}"
+                                    ) {{ org.name }}
+                                    span(ng-if="org.id === vm.currentOrgId")  &nbsp;(current)
+                                .list-itemtype-data-meta organization slug:&nbsp;{{ org.slug }}
+
+        .project-list(ng-if="vm.loading")
+            p Loading organizations…

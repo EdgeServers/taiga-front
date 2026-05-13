@@ -119,6 +119,20 @@ configure = ($routeProvider, $locationProvider, $httpProvider, $provide, $tgEven
         }
     )
 
+    # Organizations (EdgeServers): list and switch active org
+    $routeProvider.when("/organizations",
+        {
+            templateUrl: "organizations/listing/organizations-listing.html",
+            access: {
+                requiresLogin: true
+            },
+            title: "Organizations",
+            loader: true,
+            controller: "OrganizationsListing",
+            controllerAs: "vm"
+        }
+    )
+
     # Project
     $routeProvider.when("/project/new",
         {
@@ -1059,6 +1073,7 @@ modules = [
     "taigaHome",
     "taigaNavigationBar",
     "taigaProjects",
+    "taigaOrganizations",
     "taigaRelatedTasks",
     "taigaBacklog",
     "taigaTaskboard",
