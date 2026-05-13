@@ -1,39 +1,45 @@
-.project-list-wrapper.centered
-    .project-list-title
-        h1 Helpdesk
-        .create-options
-            a.btn-small(
-                href="#"
-                ng-click="vm.location.path('/helpdesk/new'); $event.preventDefault()"
-            ) New ticket
+.tw-max-w-6xl.tw-mx-auto.tw-px-6.tw-py-8
+    header.tw-flex.tw-items-center.tw-justify-between.tw-mb-6
+        h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900 Helpdesk
+        a.tw-inline-flex.tw-items-center.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-no-underline.hover:tw-bg-blue-700.tw-transition(
+            href="#"
+            ng-click="vm.location.path('/helpdesk/new'); $event.preventDefault()"
+        ) + New ticket
 
-    section.project-list-section
-        .project-list(ng-if="vm.loading") Loading tickets…
-        .project-list(ng-if="!vm.loading && vm.error") Failed to load: {{ vm.error | json }}
+    section
+        div(ng-if="vm.loading").tw-text-gray-500.tw-text-sm Loading tickets…
+        div(ng-if="!vm.loading && vm.error").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-text-sm.tw-rounded-md.tw-p-3
+            | Failed to load: {{ vm.error | json }}
 
-        .project-list(ng-if="!vm.loading && !vm.error")
-            div(ng-if="vm.tickets.length === 0")
-                p No tickets yet in this organization.
-            table.helpdesk-list(ng-if="vm.tickets.length > 0", style="width:100%; border-collapse:collapse;")
-                thead
-                    tr
-                        th(style="text-align:left; padding:8px;") Ref
-                        th(style="text-align:left; padding:8px;") Subject
-                        th(style="text-align:left; padding:8px;") Status
-                        th(style="text-align:left; padding:8px;") Queue
-                        th(style="text-align:left; padding:8px;") Priority
-                        th(style="text-align:left; padding:8px;") Requester
-                        th(style="text-align:left; padding:8px;") Updated
-                tbody
-                    tr(
-                        ng-repeat="t in vm.tickets track by t.id"
-                        ng-click="vm.open(t)"
-                        style="cursor:pointer; border-top:1px solid #eee;"
-                    )
-                        td(style="padding:8px;") &#35;{{ t.sequence_no }}
-                        td(style="padding:8px;") {{ t.subject }}
-                        td(style="padding:8px;") {{ vm.statusName(t.status) }}
-                        td(style="padding:8px;") {{ vm.queueName(t.queue) }}
-                        td(style="padding:8px;") {{ t.priority }}
-                        td(style="padding:8px;") {{ t.requester_email || t.requester_user || "—" }}
-                        td(style="padding:8px;") {{ t.updated_at | date:'short' }}
+        div(ng-if="!vm.loading && !vm.error")
+            div(ng-if="vm.tickets.length === 0").tw-bg-white.tw-border.tw-border-dashed.tw-border-gray-300.tw-rounded-lg.tw-p-10.tw-text-center.tw-text-gray-500
+                p.tw-mb-1 No tickets in this organization yet.
+                p.tw-text-sm Click "+ New ticket" to create one, or have a customer email your inbound address.
+
+            .tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-overflow-hidden(ng-if="vm.tickets.length > 0")
+                table.tw-w-full.tw-text-sm.tw-text-left
+                    thead.tw-bg-gray-50.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider
+                        tr
+                            th.tw-px-4.tw-py-3.tw-font-medium Ref
+                            th.tw-px-4.tw-py-3.tw-font-medium Subject
+                            th.tw-px-4.tw-py-3.tw-font-medium Status
+                            th.tw-px-4.tw-py-3.tw-font-medium Queue
+                            th.tw-px-4.tw-py-3.tw-font-medium Priority
+                            th.tw-px-4.tw-py-3.tw-font-medium Requester
+                            th.tw-px-4.tw-py-3.tw-font-medium Updated
+                    tbody.tw-divide-y.tw-divide-gray-200
+                        tr.hover:tw-bg-blue-50.tw-cursor-pointer.tw-transition(
+                            ng-repeat="t in vm.tickets track by t.id"
+                            ng-click="vm.open(t)"
+                        )
+                            td.tw-px-4.tw-py-3.tw-text-gray-500.tw-font-mono &#35;{{ t.sequence_no }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-900.tw-font-medium {{ t.subject }}
+                            td.tw-px-4.tw-py-3
+                                span.tw-inline-flex.tw-items-center.tw-bg-gray-100.tw-text-gray-700.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full {{ vm.statusName(t.status) }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-600 {{ vm.queueName(t.queue) }}
+                            td.tw-px-4.tw-py-3
+                                span.tw-inline-flex.tw-items-center.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full(
+                                    ng-class="{ 'tw-bg-red-100 tw-text-red-700': t.priority === 'urgent', 'tw-bg-amber-100 tw-text-amber-700': t.priority === 'high', 'tw-bg-blue-100 tw-text-blue-700': t.priority === 'normal', 'tw-bg-gray-100 tw-text-gray-600': t.priority === 'low' }"
+                                ) {{ t.priority }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-600 {{ t.requester_email || t.requester_user || "—" }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-500 {{ t.updated_at | date:'short' }}

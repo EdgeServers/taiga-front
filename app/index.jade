@@ -23,6 +23,9 @@ html(lang="en", ng-attr-dir="{{ isRTL ? 'rtl' : 'ltr' }}")
 
         //-meta(name="viewport", content="width=device-width, user-scalable=no")
         link(rel="stylesheet", href="#{v}/styles/theme-taiga.css")
+        //- EdgeServers: Tailwind utility CSS (tw- prefix), loaded
+        //- after the theme so utility classes win in cascade.
+        link(rel="stylesheet", href="#{v}/styles/tailwind.css")
         link(rel="icon", type="image/png", href="#{v}/images/favicon.png")
 
         //- PRERENDER SERVICE: This is to know when the page is completely loaded.

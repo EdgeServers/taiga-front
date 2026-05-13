@@ -1,75 +1,68 @@
-.project-list-wrapper.centered
-    .project-list-title
-        a(href="#" ng-click="vm.cancel(); $event.preventDefault()") &larr; Back to helpdesk
-        h1 New ticket
+.tw-max-w-3xl.tw-mx-auto.tw-px-6.tw-py-8
+    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover:tw-underline.tw-mb-3.tw-inline-block(
+        href="#"
+        ng-click="vm.cancel(); $event.preventDefault()"
+    ) &larr; Back to helpdesk
+    h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900.tw-mb-6 New ticket
 
-    section.project-list-section
-        .project-list(ng-if="vm.loading") Loading…
-        .project-list(ng-if="!vm.loading")
-            div(
-                ng-if="vm.error"
-                style="background:#fde0e0; padding:12px; margin-bottom:16px; border:1px solid #f5b6b6;"
-            )
-                | {{ vm.error | json }}
+    div(ng-if="vm.loading").tw-text-gray-500.tw-text-sm Loading…
 
-            form(ng-submit="vm.submit()")
-                .field(style="margin-bottom:16px;")
-                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Subject
-                    input(
-                        type="text"
-                        ng-model="vm.form.subject"
-                        style="width:100%; padding:8px;"
-                        required
-                        autofocus
-                    )
+    div(ng-if="!vm.loading")
+        div(ng-if="vm.error").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-text-sm.tw-rounded-md.tw-p-3.tw-mb-4
+            | {{ vm.error | json }}
 
-                .field(style="margin-bottom:16px;")
-                    label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Description
-                    textarea(
-                        ng-model="vm.form.body"
-                        style="width:100%; min-height:140px; padding:8px;"
-                        required
-                    )
+        form.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6.tw-space-y-4(ng-submit="vm.submit()")
+            div
+                label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Subject
+                input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent(
+                    type="text"
+                    ng-model="vm.form.subject"
+                    required
+                    autofocus
+                )
 
-                .field-row(style="display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;")
-                    .field(style="flex:1; min-width:200px;")
-                        label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Priority
-                        select(ng-model="vm.form.priority", style="width:100%; padding:8px;")
-                            option(value="low") Low
-                            option(value="normal") Normal
-                            option(value="high") High
-                            option(value="urgent") Urgent
-                    .field(style="flex:1; min-width:200px;")
-                        label(style="display:block; font-size:12px; text-transform:uppercase; color:#666;") Queue
-                        select(ng-model="vm.form.queue", style="width:100%; padding:8px;")
-                            option(ng-repeat="q in vm.queues track by q.id", ng-value="q.id") {{ q.name }}
+            div
+                label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Description
+                textarea.tw-w-full.tw-min-h-36.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent(
+                    ng-model="vm.form.body"
+                    required
+                )
 
-                fieldset(style="border:1px solid #ddd; padding:12px; margin-bottom:16px;")
-                    legend(style="font-size:12px; text-transform:uppercase; color:#666;") Requester (optional — defaults to you)
-                    .field-row(style="display:flex; gap:16px; flex-wrap:wrap;")
-                        .field(style="flex:1; min-width:200px;")
-                            label(style="display:block; font-size:12px;") Email
-                            input(
-                                type="email"
-                                ng-model="vm.form.requester_email"
-                                style="width:100%; padding:8px;"
-                            )
-                        .field(style="flex:1; min-width:200px;")
-                            label(style="display:block; font-size:12px;") Name
-                            input(
-                                type="text"
-                                ng-model="vm.form.requester_name"
-                                style="width:100%; padding:8px;"
-                            )
+            .tw-grid.tw-grid-cols-1.md:tw-grid-cols-2.tw-gap-4
+                div
+                    label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Priority
+                    select.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(ng-model="vm.form.priority")
+                        option(value="low") Low
+                        option(value="normal") Normal
+                        option(value="high") High
+                        option(value="urgent") Urgent
+                div
+                    label.tw-block.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Queue
+                    select.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(ng-model="vm.form.queue")
+                        option(ng-repeat="q in vm.queues track by q.id", ng-value="q.id") {{ q.name }}
 
-                .actions(style="display:flex; gap:12px;")
-                    button(
-                        type="submit"
-                        ng-disabled="vm.submitting || !vm.form.subject || !vm.form.body"
-                        style="padding:8px 16px;"
-                    ) {{ vm.submitting ? "Creating…" : "Create ticket" }}
-                    button(
-                        type="button"
-                        ng-click="vm.cancel()"
-                        style="padding:8px 16px;"
-                    ) Cancel
+            fieldset.tw-border.tw-border-gray-200.tw-rounded-md.tw-p-4
+                legend.tw-px-2.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500 Requester (optional — defaults to you)
+                .tw-grid.tw-grid-cols-1.md:tw-grid-cols-2.tw-gap-3
+                    div
+                        label.tw-block.tw-text-xs.tw-text-gray-600.tw-mb-1 Email
+                        input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(
+                            type="email"
+                            ng-model="vm.form.requester_email"
+                        )
+                    div
+                        label.tw-block.tw-text-xs.tw-text-gray-600.tw-mb-1 Name
+                        input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md(
+                            type="text"
+                            ng-model="vm.form.requester_name"
+                        )
+
+            .tw-flex.tw-gap-3.tw-pt-2
+                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled:tw-opacity-50.disabled:tw-cursor-not-allowed.hover:tw-bg-blue-700.tw-transition(
+                    type="submit"
+                    ng-disabled="vm.submitting || !vm.form.subject || !vm.form.body"
+                ) {{ vm.submitting ? "Creating…" : "Create ticket" }}
+                button.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-border.tw-border-gray-300.hover:tw-bg-gray-50.tw-transition(
+                    type="button"
+                    ng-click="vm.cancel()"
+                ) Cancel

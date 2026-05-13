@@ -1,56 +1,69 @@
-.project-list-wrapper.centered(ng-if="!vm.loading && !vm.error")
-    .project-list-title
-        a(href="#" ng-click="vm.back(); $event.preventDefault()") &larr; Back to helpdesk
-        h1 &#35;{{ vm.ticket.sequence_no }} {{ vm.ticket.subject }}
+.tw-max-w-4xl.tw-mx-auto.tw-px-6.tw-py-8(ng-if="!vm.loading && !vm.error")
+    a.tw-text-sm.tw-text-blue-600.tw-no-underline.hover:tw-underline.tw-mb-3.tw-inline-block(
+        href="#"
+        ng-click="vm.back(); $event.preventDefault()"
+    ) &larr; Back to helpdesk
+    h1.tw-text-2xl.tw-font-semibold.tw-text-gray-900.tw-mb-6
+        span.tw-text-gray-400.tw-font-mono.tw-mr-2 &#35;{{ vm.ticket.sequence_no }}
+        | {{ vm.ticket.subject }}
 
-    section.project-list-section
-        .project-list
-            div(style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:24px;")
-                div
-                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Status
-                    select(ng-model="vm.ticket.status", ng-change="vm.changeStatus(vm.ticket.status)")
+    section.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6.tw-mb-6
+        dl.tw-grid.tw-grid-cols-2.md:tw-grid-cols-4.tw-gap-4
+            div
+                dt.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Status
+                dd
+                    select.tw-w-full.tw-text-sm.tw-px-2.tw-py-1.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500(
+                        ng-model="vm.ticket.status"
+                        ng-change="vm.changeStatus(vm.ticket.status)"
+                    )
                         option(ng-repeat="s in vm.statuses track by s.id", ng-value="s.id") {{ s.name }}
-                div
-                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Queue
-                    div {{ vm.queueName(vm.ticket.queue) }}
-                div
-                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Priority
-                    div {{ vm.ticket.priority }}
-                div
-                    label(style="font-size:11px; text-transform:uppercase; color:#888;") Requester
-                    div {{ vm.ticket.requester_email || vm.ticket.requester_user || "—" }}
+            div
+                dt.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Queue
+                dd.tw-text-sm.tw-text-gray-900 {{ vm.queueName(vm.ticket.queue) }}
+            div
+                dt.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Priority
+                dd.tw-text-sm.tw-text-gray-900 {{ vm.ticket.priority }}
+            div
+                dt.tw-text-xs.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-1 Requester
+                dd.tw-text-sm.tw-text-gray-900 {{ vm.ticket.requester_email || vm.ticket.requester_user || "—" }}
 
-            h3 Description
-            pre(style="white-space:pre-wrap; background:#fafafa; padding:12px; border:1px solid #eee;") {{ vm.ticket.body }}
+    section.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6.tw-mb-6
+        h3.tw-text-sm.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-2 Description
+        pre.tw-whitespace-pre-wrap.tw-text-sm.tw-text-gray-900.tw-font-sans.tw-bg-gray-50.tw-rounded-md.tw-p-4.tw-border.tw-border-gray-100 {{ vm.ticket.body }}
 
-            h3 Conversation
-            div(ng-if="vm.comments.length === 0") No replies yet.
-            div(
-                ng-repeat="c in vm.comments track by c.id"
-                ng-class="{'is-internal': c.is_internal_note}"
-                style="border:1px solid #eee; padding:12px; margin-bottom:8px;"
-                ng-style="{'background': c.is_internal_note ? '#fffbe6' : '#fff'}"
+    section.tw-mb-6
+        h3.tw-text-sm.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-3 Conversation
+        div(ng-if="vm.comments.length === 0").tw-text-sm.tw-text-gray-500.tw-italic No replies yet.
+        div(
+            ng-repeat="c in vm.comments track by c.id"
+            ng-class="c.is_internal_note ? 'tw-bg-amber-50 tw-border-amber-200' : 'tw-bg-white tw-border-gray-200'"
+        ).tw-border.tw-rounded-lg.tw-shadow-sm.tw-p-4.tw-mb-3
+            .tw-flex.tw-items-center.tw-justify-between.tw-mb-2
+                .tw-flex.tw-items-center.tw-gap-2.tw-text-xs.tw-text-gray-600
+                    span(ng-if="c.is_internal_note").tw-inline-flex.tw-items-center.tw-bg-amber-100.tw-text-amber-800.tw-text-xs.tw-font-medium.tw-px-2.tw-py-0.5.tw-rounded-full Internal note
+                    span.tw-font-medium.tw-text-gray-700 {{ c.author_email || c.author || "system" }}
+                span.tw-text-xs.tw-text-gray-400 {{ c.created_at | date:'short' }}
+            pre.tw-whitespace-pre-wrap.tw-text-sm.tw-text-gray-900.tw-font-sans.tw-m-0 {{ c.body }}
+
+    section.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-shadow-sm.tw-p-6
+        h3.tw-text-sm.tw-font-medium.tw-uppercase.tw-tracking-wider.tw-text-gray-500.tw-mb-3 Reply
+        form(ng-submit="vm.submitReply()")
+            textarea.tw-w-full.tw-min-h-24.tw-text-sm.tw-px-3.tw-py-2.tw-border.tw-border-gray-300.tw-rounded-md.focus:tw-ring-2.focus:tw-ring-blue-500.focus:tw-border-transparent.tw-mb-3(
+                ng-model="vm.reply.body"
+                placeholder="Type your reply…"
             )
-                .meta(style="font-size:12px; color:#666;")
-                    span(ng-if="c.is_internal_note") [Internal note]
-                    span {{ c.author_email || c.author || "system" }} · {{ c.created_at | date:'short' }}
-                pre(style="white-space:pre-wrap; margin:8px 0 0;") {{ c.body }}
+            .tw-flex.tw-items-center.tw-justify-between
+                label.tw-flex.tw-items-center.tw-gap-2.tw-text-sm.tw-text-gray-700.tw-cursor-pointer
+                    input.tw-h-4.tw-w-4.tw-rounded.tw-border-gray-300(type="checkbox", ng-model="vm.reply.is_internal_note")
+                    span Internal note (staff only)
+                button.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.disabled:tw-opacity-50.disabled:tw-cursor-not-allowed.hover:tw-bg-blue-700.tw-transition(
+                    type="submit"
+                    ng-disabled="!vm.reply.body || !vm.reply.body.trim()"
+                ) Send reply
 
-            h3 Reply
-            form(ng-submit="vm.submitReply()")
-                textarea(
-                    ng-model="vm.reply.body"
-                    style="width:100%; min-height:80px;"
-                    placeholder="Type your reply…"
-                )
-                .reply-actions(style="margin-top:8px; display:flex; gap:12px; align-items:center;")
-                    label
-                        input(type="checkbox", ng-model="vm.reply.is_internal_note")
-                        span  &nbsp;Internal note (staff only)
-                    button(
-                        type="submit"
-                        ng-disabled="!vm.reply.body || !vm.reply.body.trim()"
-                    ) Send
+.tw-max-w-4xl.tw-mx-auto.tw-px-6.tw-py-8(ng-if="vm.loading")
+    p.tw-text-gray-500 Loading ticket…
 
-div(ng-if="vm.loading") Loading…
-div(ng-if="vm.error") Failed: {{ vm.error | json }}
+.tw-max-w-4xl.tw-mx-auto.tw-px-6.tw-py-8(ng-if="vm.error")
+    .tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-text-sm.tw-rounded-md.tw-p-3
+        | Failed: {{ vm.error | json }}

@@ -37,7 +37,8 @@ var gulp = require("gulp"),
     addsrc = require('gulp-add-src'),
     jsonminify = require('gulp-jsonminify'),
     classPrefix = require('gulp-class-prefix'),
-    coffeelint = require('gulp-coffeelint');
+    coffeelint = require('gulp-coffeelint'),
+    postcss = require('gulp-postcss');
 
 var argv = require('minimist')(process.argv.slice(2));
 
@@ -363,6 +364,19 @@ gulp.task("main-css", function() {
 
     return gulp.src(_paths)
         .pipe(concat("theme-" + themes.current.name + ".css"))
+        .pipe(gulpif(isDeploy, minifyCSS({})))
+        .pipe(gulp.dest(paths.distVersion + "styles/"))
+        .pipe(livereload());
+});
+
+// EdgeServers: build tailwind.css from app/styles/tailwind.css.
+// PostCSS pipeline (tailwindcss + autoprefixer) is configured in
+// postcss.config.js at the repo root. Output goes straight to
+// dist/v-<version>/styles/tailwind.css; app/index.jade links it
+// after theme-taiga.css so utility classes win in cascade.
+gulp.task("tailwind", function() {
+    return gulp.src(paths.app + "styles/tailwind.css")
+        .pipe(postcss())
         .pipe(gulpif(isDeploy, minifyCSS({})))
         .pipe(gulp.dest(paths.distVersion + "styles/"))
         .pipe(livereload());
@@ -725,7 +739,8 @@ gulp.task("deploy", gulp.series(
         "jslibs-deploy",
         "elements",
         "link-images",
-        "compile-themes"
+        "compile-themes",
+        "tailwind"
     )
 ));
 
@@ -736,6 +751,7 @@ gulp.task("default", gulp.series(
     gulp.parallel(
         "copy",
         "styles",
+        "tailwind",
         "app-watch",
         "jslibs-watch",
         "jade-deploy",
