@@ -1,43 +1,38 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
 doctype html
 
 div.wrapper(
-    tg-taskboard,
-    ng-controller="TaskboardController as ctrl",
+    tg-taskboard
+    ng-controller="TaskboardController as ctrl"
     ng-init="section='backlog'"
 )
     tg-project-menu
-    section.main.taskboard
-        .taskboard-header
-            h1
-                span.green(tg-bo-bind="sprint.name")
-                .date(tg-date-range="sprint.estimated_start,sprint.estimated_finish")
+    section.main.taskboard.tw-bg-gray-50.tw-min-h-screen
+        .taskboard-header.tw-bg-white.tw-border-b.tw-border-gray-200.tw-px-6.tw-py-3
+            h1.tw-flex.tw-items-center.tw-gap-2.tw-text-xl.tw-font-semibold.tw-text-gray-900
+                span.green.tw-text-emerald-600(tg-bo-bind="sprint.name")
+                .date.tw-text-xs.tw-text-gray-500(tg-date-range="sprint.estimated_start,sprint.estimated_finish")
 
-        .taskboard-inner
+        .taskboard-inner.tw-px-6.tw-py-4
             include ../includes/components/sprint-summary
 
-            div.graphics-container
-                .burndown-help-info
-                    .title
+            div.graphics-container.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-3.tw-mt-3.tw-relative
+                .burndown-help-info.tw-absolute.tw-top-2.tw-right-2.tw-z-10.tw-relative.tw-group
+                    .title.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-500
                         tg-svg(svg-icon="icon-help-circle")
                         span {{ 'TASKBOARD.CHARTS.HELP_LINK' | translate }}
-                    .tooltip.pop-help {{ 'TASKBOARD.CHARTS.HELP_TOOLTIP' | translate }}
+                    .tooltip.pop-help.tw-hidden.group-hover_tw-block.tw-absolute.tw-right-0.tw-top-full.tw-mt-1.tw-z-20.tw-bg-gray-900.tw-text-white.tw-text-xs.tw-rounded.tw-px-2.tw-py-1.tw-max-w-xs {{ 'TASKBOARD.CHARTS.HELP_TOOLTIP' | translate }}
 
                 div.burndown-chart(tg-sprint-chart)
                     include ../includes/modules/burndown
 
-            .taskboard-actions
-                .taskboard-table-options-start
-                    button.btn-filter.e2e-open-filter(
+            .taskboard-actions.tw-flex.tw-items-center.tw-justify-between.tw-gap-3.tw-mt-4.tw-flex-wrap
+                .taskboard-table-options-start.tw-flex.tw-items-center.tw-gap-2
+                    button.btn-filter.e2e-open-filter.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-gray-700.tw-bg-white.tw-border.tw-border-gray-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer.hover_tw-bg-gray-50(
                         ng-click="ctrl.openFilter = !ctrl.openFilter"
                         title="{{ctrl.selectedFilters.length}} {{'COMMON.FILTERS.APPLIED_FILTERS_NUM' | translate}}"
-                        ng-class="{active: ctrl.openFilter}"
+                        ng-class="{'tw-bg-blue-50 tw-text-blue-600 tw-border-blue-300': ctrl.openFilter}"
                     )
                         tg-svg(svg-icon="icon-filters")
                         span.text(
@@ -48,7 +43,7 @@ div.wrapper(
                             ng-if="ctrl.openFilter"
                             translate="BACKLOG.FILTERS.HIDE_TITLE"
                         )
-                        span.selected-filters(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
+                        span.selected-filters.tw-inline-flex.tw-items-center.tw-justify-center.tw-min-w-5.tw-h-5.tw-bg-blue-600.tw-text-white.tw-text-xs.tw-font-semibold.tw-rounded-full.tw-ml-1(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
 
                     tg-input-search(
                         q="ctrl.filterQ"
@@ -60,8 +55,8 @@ div.wrapper(
                         on-zoom-change="ctrl.setZoom(zoomLevel, zoom)"
                     )
 
-            .taskboard-manager.js-taskboard-manager(ng-class="{'expanded': !ctrl.openFilter}")
-                .taskboard-filter(
+            .taskboard-manager.js-taskboard-manager.tw-mt-3(ng-class="{'expanded': !ctrl.openFilter}")
+                .taskboard-filter.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-3.tw-mb-3(
                     ng-if="ctrl.openFilter"
                 )
                     tg-filter(

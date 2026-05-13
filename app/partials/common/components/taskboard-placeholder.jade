@@ -1,25 +1,20 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
 ng-container(ng-if="!ctrl.notFoundTasks")
-    .placeholder-board-card.clean
+    .placeholder-board-card.clean.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded.tw-p-3.tw-mb-2.tw-opacity-50
+        .placeholder-board-row.tw-flex.tw-items-center.tw-gap-2.tw-mb-2
+            .placeholder-board-text.small.tw-h-2.tw-w-12.tw-bg-gray-200.tw-rounded
+            .placeholder-board-text.big.tw-h-2.tw-flex-1.tw-bg-gray-200.tw-rounded
+        .placeholder-board-row.tw-mb-2
+            .placeholder-board-text.tw-h-2.tw-w-32.tw-bg-gray-200.tw-rounded
         .placeholder-board-row
-            .placeholder-board-text.small
-            .placeholder-board-text.big
-        .placeholder-board-row
-            .placeholder-board-text
-        .placeholder-board-row
-            .placeholder-board-last-text
-    p.title {{'TASKBOARD.PLACEHOLDER_CARD_TITLE' | translate}}
-    p.text(
+            .placeholder-board-last-text.tw-h-2.tw-w-20.tw-bg-gray-200.tw-rounded
+    p.title.tw-text-sm.tw-font-semibold.tw-text-gray-700 {{'TASKBOARD.PLACEHOLDER_CARD_TITLE' | translate}}
+    p.text.tw-text-xs.tw-text-gray-500(
         translate="TASKBOARD.PLACEHOLDER_CARD_TEXT"
         translate-values="{backlogUrl: ctrl.backToBacklogUrl}"
     )
 
 ng-container(ng-if="ctrl.notFoundTasks")
-    p.title(translate="TASKBOARD.TASK_NOT_FOUND_TITLE")
-    p(translate="TASKBOARD.TASK_NOT_FOUND_TEXT")
+    p.title.tw-text-sm.tw-font-semibold.tw-text-gray-700(translate="TASKBOARD.TASK_NOT_FOUND_TITLE")
+    p.tw-text-xs.tw-text-gray-500(translate="TASKBOARD.TASK_NOT_FOUND_TEXT")

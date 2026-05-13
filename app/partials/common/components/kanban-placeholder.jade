@@ -1,31 +1,26 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
 ng-container(ng-if="!ctrl.notFoundUserstories")
-    .placeholder-board-card
-        .placeholder-board-row
-            .placeholder-board-text.small
-            .placeholder-board-text.big
-        .placeholder-board-row
-            .placeholder-board-text
-        .placeholder-board-row.avatar
-            .placeholder-board-avatar
-            .placeholder-board-user
-    .placeholder-titles
+    .placeholder-board-card.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded.tw-p-3.tw-mb-2.tw-opacity-50
+        .placeholder-board-row.tw-flex.tw-items-center.tw-gap-2.tw-mb-2
+            .placeholder-board-text.small.tw-h-2.tw-w-12.tw-bg-gray-200.tw-rounded
+            .placeholder-board-text.big.tw-h-2.tw-flex-1.tw-bg-gray-200.tw-rounded
+        .placeholder-board-row.tw-flex.tw-items-center.tw-mb-2
+            .placeholder-board-text.tw-h-2.tw-w-32.tw-bg-gray-200.tw-rounded
+        .placeholder-board-row.avatar.tw-flex.tw-items-center.tw-gap-2
+            .placeholder-board-avatar.tw-w-6.tw-h-6.tw-rounded-full.tw-bg-gray-200
+            .placeholder-board-user.tw-h-2.tw-w-24.tw-bg-gray-200.tw-rounded
+    .placeholder-titles.tw-mt-4.tw-text-center
         .text-small
         .text-large
     .placeholder-avatar
         .image
         .text
 
-    p.title {{'KANBAN.PLACEHOLDER_CARD_TITLE' | translate}}
-    p {{'KANBAN.PLACEHOLDER_CARD_TEXT' | translate}}
+    p.title.tw-text-sm.tw-font-semibold.tw-text-gray-700.tw-mt-3 {{'KANBAN.PLACEHOLDER_CARD_TITLE' | translate}}
+    p.tw-text-xs.tw-text-gray-500 {{'KANBAN.PLACEHOLDER_CARD_TEXT' | translate}}
 
 ng-container(ng-if="ctrl.notFoundUserstories")
-    p.title(translate="KANBAN.US_NOT_FOUND_TITLE")
-    p(translate="KANBAN.US_NOT_FOUND_TEXT_P1")
-    p(translate="KANBAN.US_NOT_FOUND_TEXT_P2")
+    p.title.tw-text-sm.tw-font-semibold.tw-text-gray-700(translate="KANBAN.US_NOT_FOUND_TITLE")
+    p.tw-text-xs.tw-text-gray-500(translate="KANBAN.US_NOT_FOUND_TEXT_P1")
+    p.tw-text-xs.tw-text-gray-500(translate="KANBAN.US_NOT_FOUND_TEXT_P2")

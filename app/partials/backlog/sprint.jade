@@ -1,61 +1,57 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-header(tg-backlog-sprint-header)
+header.tw-mb-2(tg-backlog-sprint-header)
 
-.summary-progress-wrapper
-    .sprint-progress-bar(tg-progress-bar="100 * sprint.closed_points / sprint.total_points")
+.summary-progress-wrapper.tw-relative.tw-h-2.tw-bg-gray-100.tw-rounded.tw-overflow-hidden.tw-mb-3
+    .sprint-progress-bar.tw-absolute.tw-inset-y-0.tw-left-0.tw-bg-blue-600(tg-progress-bar="100 * sprint.closed_points / sprint.total_points")
 
-div.sprint-table(tg-bind-scope, ng-class="{'sprint-empty-wrapper': !sprint.user_stories.length}")
-    div.sprint-empty(ng-if="!sprint.user_stories.length")
+div.sprint-table.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-divide-y.tw-divide-gray-200.tw-mb-4(tg-bind-scope, ng-class="{'sprint-empty-wrapper': !sprint.user_stories.length}")
+    div.sprint-empty.tw-p-4.tw-text-sm.tw-text-gray-500.tw-text-center(ng-if="!sprint.user_stories.length")
         span(tg-class-permission="{'hidden': 'modify_us'}") {{ 'BACKLOG.SPRINTS.WARNING_EMPTY_SPRINT_ANONYMOUS' | translate }}
         span(tg-class-permission="{'hidden': '!modify_us'}") {{ 'BACKLOG.SPRINTS.WARNING_EMPTY_SPRINT' | translate }}
-    div.row.milestone-us-item-row(
+    div.row.milestone-us-item-row.tw-flex.tw-items-center.tw-gap-3.tw-px-4.tw-py-2.hover_tw-bg-gray-50(
         ng-repeat="us in sprint.user_stories track by us.id"
         tg-bind-scope
         data-id="{{ us.id }}"
         tg-class-permission="{'readonly': '!modify_us'}"
-        ng-class="{closedRow: us.is_closed, blockedRow: us.is_blocked}"
+        ng-class="{'tw-opacity-50': us.is_closed, 'tw-bg-amber-50': us.is_blocked}"
     )
-        div.column-us
-            a.us-name.clickable(tg-nav="project-userstories-detail:project=project.slug,ref=us.ref",
+        div.column-us.tw-flex-1.tw-min-w-0
+            a.us-name.clickable.tw-text-sm.tw-text-gray-900.tw-no-underline.tw-flex.tw-items-center.tw-gap-2.tw-min-w-0.hover_tw-text-blue-600(
+                tg-nav="project-userstories-detail:project=project.slug,ref=us.ref"
                 ng-if="us.milestone"
                 tg-nav-get-params="{\"milestone\": {{us.milestone}}}"
-                tg-bo-title="'#' + us.ref + ' ' +  us.subject",
-                ng-class="{closed: us.is_closed, blocked: us.is_blocked}"
+                tg-bo-title="'#' + us.ref + ' ' +  us.subject"
+                ng-class="{'tw-line-through': us.is_closed}"
             )
-                span.us-ref-text(
+                span.us-ref-text.tw-text-gray-400.tw-font-mono(
                     tg-bo-ref="us.ref"
                 )
-                span.us-name-text(
+                span.us-name-text.tw-truncate(
                     tg-bind-html="us.subject | emojify"
                 )
                 tg-belong-to-epics(
-                    class="us-epic-container"
+                    class="us-epic-container tw-flex-shrink-0"
                     format="pill"
                     ng-if="us.epics"
                     epics="us.epics"
                 )
-                tg-due-date.due-date(
+                tg-due-date.due-date.tw-flex-shrink-0(
                     due-date="us.due_date"
                     is-closed="us.is_closed"
                     ng-if="us.due_date"
                     obj-type="us"
                 )
-        div.column-points.width-1(
+        div.column-points.width-1.tw-flex-shrink-0.tw-text-xs.tw-text-gray-500(
             ng-if="us.total_points"
-            ng-class="{closed: us.is_closed, blocked: us.is_blocked}"
+            ng-class="{'tw-opacity-50': us.is_closed}"
         )
             span.points-container(tg-bo-bind="us.total_points")
 
-a.btn-small(
-    title="{{ 'BACKLOG.SPRINTS.TITLE_LINK_TASKBOARD' | translate: {\"name\": sprint.name} }}",
-    tg-nav="project-taskboard:project=project.slug,sprint=sprint.slug",
-    tg-check-permission="view_milestones",
+a.btn-small.tw-inline-flex.tw-items-center.tw-justify-center.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-bg-white.tw-border.tw-border-gray-300.tw-rounded-md.tw-py-2.tw-px-4.tw-no-underline.hover_tw-bg-gray-50.tw-transition(
+    title="{{ 'BACKLOG.SPRINTS.TITLE_LINK_TASKBOARD' | translate: {\"name\": sprint.name} }}"
+    tg-nav="project-taskboard:project=project.slug,sprint=sprint.slug"
+    tg-check-permission="view_milestones"
     variant="secondary"
     )
 

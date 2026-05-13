@@ -1,15 +1,10 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-ul.popover.pop-role
+ul.popover.pop-role.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-md.tw-shadow-lg.tw-py-1.tw-list-none.tw-m-0.tw-min-w-40
     li
-        a.clear-selection.active-popover(href="", title="{{'COMMON.ROLES.ALL' | translate}}", translate="COMMON.ROLES.ALL")
+        a.clear-selection.active-popover.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-blue-600.tw-no-underline.tw-font-medium.tw-border-b.tw-border-gray-100(href="", title="{{'COMMON.ROLES.ALL' | translate}}", translate="COMMON.ROLES.ALL")
     <% _.each(roles, function(role) { %>
     li
-        a(href="", class="role", title!="<%- role.name %>", data-role-id!="<%- role.id %>")
+        a.role.tw-block.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-no-underline.hover_tw-bg-gray-50(href="", title!="<%- role.name %>", data-role-id!="<%- role.id %>")
             span.item-text <%- role.name %>
     <% }); %>

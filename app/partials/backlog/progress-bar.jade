@@ -1,13 +1,8 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.defined-points(title="{{'BACKLOG.EXCESS_OF_POINTS' | translate}}")
+.defined-points.tw-absolute.tw-inset-0.tw-bg-red-200.tw-rounded(title="{{'BACKLOG.EXCESS_OF_POINTS' | translate}}")
 
-.project-points-progress(title="{{'BACKLOG.PENDING_POINTS' | translate}}",
+.project-points-progress.tw-absolute.tw-inset-y-0.tw-left-0.tw-bg-blue-200.tw-rounded-l(title="{{'BACKLOG.PENDING_POINTS' | translate}}"
                          style!="width: <%- projectPointsPercentaje %>%")
-.closed-points-progress(title="{{'BACKLOG.CLOSED_POINTS' | translate}}",
+.closed-points-progress.tw-absolute.tw-inset-y-0.tw-left-0.tw-bg-blue-600.tw-rounded-l(title="{{'BACKLOG.CLOSED_POINTS' | translate}}"
                         style!="width: <%- closedPointsPercentaje %>%")

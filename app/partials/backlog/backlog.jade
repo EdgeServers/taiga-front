@@ -1,8 +1,3 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
 doctype html
@@ -11,48 +6,48 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
             ng-init="section='backlog'")
     tg-project-menu
 
-    main.main.scrum
+    main.main.scrum.tw-bg-gray-50.tw-min-h-screen
 
-        section.backlog
+        section.backlog.tw-max-w-7xl.tw-mx-auto.tw-px-6.tw-py-6
             include ../includes/components/mainTitle
 
-            div.backlog-summary(tg-toggle-burndown-visibility)
+            div.backlog-summary.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-p-4.tw-mb-6(tg-toggle-burndown-visibility)
                 include ../includes/components/summary
 
-                div.empty-burndown(ng-if="showGraphPlaceholder && project.i_am_admin")
-                    tg-svg(svg-icon="icon-graph")
+                div.empty-burndown.tw-flex.tw-items-center.tw-gap-3.tw-py-3(ng-if="showGraphPlaceholder && project.i_am_admin")
+                    tg-svg.tw-text-gray-300(svg-icon="icon-graph")
                     div.empty-text
-                        p.title(translate="BACKLOG.CUSTOMIZE_GRAPH")
-                        p {{'BACKLOG.CUSTOMIZE_GRAPH_TEXT' | translate}} #[a(href="", tg-nav="project-admin-project-profile-modules:project=project.slug", title="{{'BACKLOG.CUSTOMIZE_GRAPH_TITLE' | translate}}") {{'BACKLOG.CUSTOMIZE_GRAPH_ADMIN' | translate}}]
+                        p.title.tw-text-sm.tw-font-semibold.tw-text-gray-900(translate="BACKLOG.CUSTOMIZE_GRAPH")
+                        p.tw-text-xs.tw-text-gray-500 {{'BACKLOG.CUSTOMIZE_GRAPH_TEXT' | translate}} #[a.tw-text-blue-600.hover_tw-underline(href="", tg-nav="project-admin-project-profile-modules:project=project.slug", title="{{'BACKLOG.CUSTOMIZE_GRAPH_TITLE' | translate}}") {{'BACKLOG.CUSTOMIZE_GRAPH_ADMIN' | translate}}]
 
                 div.graphics-container.js-burndown-graph
                     div.burndown(tg-burndown-backlog-graph)
 
-            .backlog-table
-                .backlog-top
+            .backlog-table.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg.tw-overflow-hidden
+                .backlog-top.tw-bg-white.tw-border-b.tw-border-gray-200.tw-px-4.tw-py-3
                     .backlog-menu
-                        .backlog-header
-                            .backlog-header-title
-                                h2 Backlog
+                        .backlog-header.tw-flex.tw-items-center.tw-justify-between.tw-mb-3
+                            .backlog-header-title.tw-flex.tw-items-center.tw-gap-2
+                                h2.tw-text-lg.tw-font-semibold.tw-text-gray-900 Backlog
                                 ng-container(ng-if="ctrl.selectedFilters.length")
-                                    span.backlog-stories-number.squared {{userstories.length}}
-                                    span.backlog-stories-number(
-                                        translate="BACKLOG.TOTAL_STORIES_FILTERED",
+                                    span.backlog-stories-number.squared.tw-inline-flex.tw-items-center.tw-justify-center.tw-min-w-6.tw-h-6.tw-px-2.tw-bg-blue-100.tw-text-blue-700.tw-text-xs.tw-font-semibold.tw-rounded {{userstories.length}}
+                                    span.backlog-stories-number.tw-text-xs.tw-text-gray-500(
+                                        translate="BACKLOG.TOTAL_STORIES_FILTERED"
                                         translate-values="{totalUserStories: ctrl.totalUserStories}"
                                     )
-                                span.backlog-stories-number(
+                                span.backlog-stories-number.tw-text-xs.tw-text-gray-500(
                                     ng-if="!ctrl.selectedFilters.length"
-                                    translate="BACKLOG.TOTAL_STORIES",
+                                    translate="BACKLOG.TOTAL_STORIES"
                                     translate-values="{totalUserStories: ctrl.totalUserStories}"
                                 )
                             .backlog-header-options
                                 include ../includes/components/addnewus
 
-                        .backlog-table-options
-                            .backlog-table-options-start
-                                button.btn-filter.e2e-open-filter.ng-animate-disabled(
+                        .backlog-table-options.tw-flex.tw-items-center.tw-justify-between.tw-flex-wrap.tw-gap-2
+                            .backlog-table-options-start.tw-flex.tw-items-center.tw-gap-2
+                                button.btn-filter.e2e-open-filter.ng-animate-disabled.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-gray-700.tw-bg-white.tw-border.tw-border-gray-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer.hover_tw-bg-gray-50(
                                     id="show-filters-button"
-                                    ng-class="{'active': ctrl.activeFilters}"
+                                    ng-class="{'tw-bg-blue-50 tw-text-blue-600 tw-border-blue-300': ctrl.activeFilters}"
                                 )
                                     tg-svg(svg-icon="icon-filters")
                                     span.text(
@@ -63,18 +58,18 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                                         ng-if="ctrl.activeFilters"
                                         translate="BACKLOG.FILTERS.HIDE_TITLE"
                                     )
-                                    span.selected-filters(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
+                                    span.selected-filters.tw-inline-flex.tw-items-center.tw-justify-center.tw-min-w-5.tw-h-5.tw-bg-blue-600.tw-text-white.tw-text-xs.tw-font-semibold.tw-rounded-full.tw-ml-1(ng-if="ctrl.selectedFilters.length") {{ctrl.selectedFilters.length}}
 
                                 tg-input-search(
                                     q="ctrl.filterQ"
                                     change="ctrl.changeQ(q)"
                                 )
 
-                                .display-tags-button#show-tags(ng-if="userstories.length")
+                                .display-tags-button.tw-flex.tw-items-center.tw-gap-1#show-tags(ng-if="userstories.length")
                                     .check.js-check(
                                         ng-class="{'active': ctrl.showTags}"
                                     )
-                                        input(
+                                        input.tw-h-4.tw-w-4.tw-rounded.tw-border-gray-300(
                                             type="checkbox"
                                             id="show-tags-input"
                                             ng-checked="ctrl.showTags"
@@ -82,20 +77,20 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                                             ng-change="ctrl.toggleTags()"
                                         )
                                         div
-                                    label(
+                                    label.tw-text-sm.tw-text-gray-700.tw-cursor-pointer(
                                         for="show-tags-input"
                                         translate="BACKLOG.TAGS.SHOW"
                                     )
 
-                            .backlog-table-options-end
-                                button.btn-filter.move-to-current-sprint.move-to-sprint.e2e-move-to-sprint(
+                            .backlog-table-options-end.tw-flex.tw-items-center.tw-gap-2
+                                button.btn-filter.move-to-current-sprint.move-to-sprint.e2e-move-to-sprint.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-blue-600.tw-bg-white.tw-border.tw-border-blue-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer.hover_tw-bg-blue-50(
                                     ng-if="currentSprint"
                                     title="{{'BACKLOG.MOVE_US_TO_CURRENT_SPRINT' | translate}}"
                                     id="move-to-current-sprint"
                                 )
                                     span.text(translate="BACKLOG.MOVE_US_TO_CURRENT_SPRINT")
                                     tg-svg(svg-icon="icon-add-to-sprint")
-                                button.btn-filter.move-to-latest-sprint.move-to-sprint.e2e-move-to-sprint(
+                                button.btn-filter.move-to-latest-sprint.move-to-sprint.e2e-move-to-sprint.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-blue-600.tw-bg-white.tw-border.tw-border-blue-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer.hover_tw-bg-blue-50(
                                     ng-if="!currentSprint"
                                     title="{{'BACKLOG.MOVE_US_TO_LATEST_SPRINT' | translate}}"
                                     id="move-to-latest-sprint"
@@ -103,7 +98,7 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                                     span.text(translate="BACKLOG.MOVE_US_TO_LATEST_SPRINT")
                                     tg-svg(svg-icon="icon-add-to-sprint")
 
-                                button.btn-filter.active.velocity-forecasting-btn.ng-animate-disabled.e2e-velocity-forecasting(
+                                button.btn-filter.active.velocity-forecasting-btn.ng-animate-disabled.e2e-velocity-forecasting.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-bg-blue-50.tw-text-blue-600.tw-border.tw-border-blue-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer(
                                     ng-if="userstories.length && ctrl.displayVelocity "
                                     title="{{'BACKLOG.FORECASTING.TITLE' | translate}}"
                                     ng-click="ctrl.toggleVelocityForecasting()"
@@ -112,7 +107,7 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                                     tg-svg(svg-icon="icon-fold-column")
                                     span.text(translate="BACKLOG.FORECASTING.BACKLOG")
 
-                                button.btn-filter.velocity-forecasting-btn.ng-animate-disabled.e2e-velocity-forecasting(
+                                button.btn-filter.velocity-forecasting-btn.ng-animate-disabled.e2e-velocity-forecasting.tw-flex.tw-items-center.tw-gap-1.tw-text-sm.tw-text-gray-700.tw-bg-white.tw-border.tw-border-gray-300.tw-rounded.tw-px-3.tw-py-1.tw-cursor-pointer.hover_tw-bg-gray-50(
                                     ng-if="userstories.length && !ctrl.displayVelocity && stats.speed > 0"
                                     title="{{'BACKLOG.FORECASTING.BACKLOG' | translate}}"
                                     translate="BACKLOG.FORECASTING.TITLE"
@@ -122,7 +117,7 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
 
                 .backlog-manager(ng-class="{'expanded': !ctrl.activeFilters}")
 
-                    .backlog-filter(
+                    .backlog-filter.tw-border-b.tw-border-gray-200.tw-bg-gray-50.tw-p-4(
                         id="backlog-filter"
                         ng-if="ctrl.activeFilters"
                     )
@@ -140,43 +135,43 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
 
                     section.backlog-table(ng-class="{'hidden': !userstories.length}")
                         include ../includes/modules/backlog-table
-                        .forecasting-add-sprint.e2e-velocity-forecasting-add(ng-if="ctrl.displayVelocity")
-                            span.forecasting-text(
+                        .forecasting-add-sprint.e2e-velocity-forecasting-add.tw-bg-amber-50.tw-border.tw-border-amber-200.tw-rounded.tw-p-3.tw-mt-2.tw-flex.tw-items-center.tw-justify-between(ng-if="ctrl.displayVelocity")
+                            span.forecasting-text.tw-text-sm.tw-text-amber-700(
                                 ng-if="forecastNewSprint"
                                 translate="BACKLOG.FORECASTING.NEW_SPRINT"
                             )
-                            span.forecasting-text(
+                            span.forecasting-text.tw-text-sm.tw-text-amber-700(
                                 ng-if="!forecastNewSprint"
                                 translate="BACKLOG.FORECASTING.CURRENT_SPRINT"
                             )
-                            .button.btn-link(
+                            .button.btn-link.tw-flex.tw-items-center.tw-gap-1(
                                 ng-if="forecastNewSprint"
                                 variant="icon"
                             )
                                 tg-svg(svg-icon="icon-add")
-                                button.text(
+                                button.text.tw-text-sm.tw-text-amber-700.tw-bg-transparent.tw-border-0.tw-cursor-pointer(
                                     translate="BACKLOG.FORECASTING.ADD_NEW_SPRINT"
                                 )
-                                button.text.short(
+                                button.text.short.tw-text-sm.tw-text-amber-700.tw-bg-transparent.tw-border-0.tw-cursor-pointer(
                                     translate="BACKLOG.FORECASTING.ADD_NEW_SPRINT_SHORT"
                                 )
 
-                            .button.btn-link(
+                            .button.btn-link.tw-flex.tw-items-center.tw-gap-1(
                                 ng-if="!forecastNewSprint"
                                 variant="icon"
                             )
                                 tg-svg(svg-icon="icon-add")
-                                button.text(
+                                button.text.tw-text-sm.tw-text-amber-700.tw-bg-transparent.tw-border-0.tw-cursor-pointer(
                                     translate="BACKLOG.MOVE_US_TO_CURRENT_SPRINT"
                                 )
 
-                    .empty-backlog.js-empty-backlog(ng-class="{'hidden': userstories === undefined || userstories.length || !ctrl.filterQ.length }")
-                        p.no-match {{ 'BACKLOG.NO_MATCH' | translate:ctrl.translationData }}
-                        p.no-match-help {{ 'BACKLOG.NO_MATCH_HELP' | translate }}
+                    .empty-backlog.js-empty-backlog.tw-text-center.tw-py-10(ng-class="{'hidden': userstories === undefined || userstories.length || !ctrl.filterQ.length }")
+                        p.no-match.tw-text-base.tw-font-semibold.tw-text-gray-900.tw-mb-1 {{ 'BACKLOG.NO_MATCH' | translate:ctrl.translationData }}
+                        p.no-match-help.tw-text-sm.tw-text-gray-500 {{ 'BACKLOG.NO_MATCH_HELP' | translate }}
 
-                    .empty-large.js-empty-backlog(ng-class="{'hidden': userstories === undefined || !!userstories.length || ctrl.filterQ.length}")
-                        p.title(translate="BACKLOG.EMPTY")
-                        button.btn-small(
+                    .empty-large.js-empty-backlog.tw-text-center.tw-py-12(ng-class="{'hidden': userstories === undefined || !!userstories.length || ctrl.filterQ.length}")
+                        p.title.tw-text-base.tw-font-semibold.tw-text-gray-900.tw-mb-3(translate="BACKLOG.EMPTY")
+                        button.btn-small.tw-inline-flex.tw-items-center.tw-gap-1.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.tw-py-2.tw-px-4.tw-rounded-md.tw-cursor-pointer.hover_tw-bg-blue-700.tw-transition(
                             title="{{'BACKLOG.CREATE_NEW_US' | translate}}"
                             variant="primary"
                             ng-click="ctrl.addNewUs('standard')"
@@ -184,7 +179,7 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                         )
                             tg-svg(svg-icon="icon-add")
                             span.text {{'BACKLOG.CREATE_NEW_US_EMPTY_HELP' | translate}}
-                        img(
+                        img.tw-mx-auto.tw-mt-6.tw-max-w-xs(
                             src="#{v}/images/empty/empty_mex.png"
                             alt="{{'BACKLOG.EMPTY' | translate}}"
                         )

@@ -1,24 +1,19 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.row.us-item-row(
+.row.us-item-row.tw-flex.tw-items-center.tw-gap-3.tw-px-3.tw-py-2.hover_tw-bg-gray-50(
     ng-repeat="us in userstories | inArray:visibleUserStories:'ref' track by us.ref"
     tg-bind-scope
-    ng-class="{blocked: us.is_blocked, new: us.new}"
+    ng-class="{'tw-bg-amber-50': us.is_blocked, 'tw-bg-blue-50': us.new}"
     tg-class-permission="{'readonly': '!modify_us'}"
     data-id="{{ us.id }}"
 )
-    .us-item-row-left
-        .draggable-us-row(tg-check-permission="modify_us")
+    .us-item-row-left.tw-flex.tw-items-center.tw-gap-2.tw-flex-shrink-0
+        .draggable-us-row.tw-text-gray-300.tw-cursor-move(tg-check-permission="modify_us")
             tg-svg(svg-icon="icon-draggable")
 
         .input(tg-check-permission="modify_us")
             .custom-checkbox
-                input(
+                input.tw-h-4.tw-w-4.tw-rounded.tw-border-gray-300(
                     type="checkbox"
                     name="filter-mode"
                     id="us-check-{{us.ref}}"
@@ -26,24 +21,24 @@
                     ng-model="vm.filterMode"
                 )
                 label(
-                    for="us-check-{{us.ref}}",
+                    for="us-check-{{us.ref}}"
                     tabindex="0"
                 )
-    .user-stories.user-story-main-data
-        a.user-story-link(
+    .user-stories.user-story-main-data.tw-flex-1.tw-min-w-0
+        a.user-story-link.tw-flex.tw-items-center.tw-gap-2.tw-text-sm.tw-text-gray-900.tw-no-underline.tw-min-w-0.hover_tw-text-blue-600(
             href=""
             tg-nav="project-userstories-detail:project=project.slug,ref=us.ref"
             tg-nav-get-params="{{ ctrl.getLinkParams() }}"
         )
-            span.user-story-number(tg-bo-ref="us.ref")
-            span.user-story-name(ng-bind-html="us.subject | emojify")
-        tg-due-date.due-date(
+            span.user-story-number.tw-text-gray-400.tw-font-mono.tw-flex-shrink-0(tg-bo-ref="us.ref")
+            span.user-story-name.tw-truncate(ng-bind-html="us.subject | emojify")
+        tg-due-date.due-date.tw-flex-shrink-0.tw-ml-2(
             due-date="us.due_date"
             is-closed="us.is_closed"
             ng-if="us.due_date"
             obj-type="us"
         )
-        .tag(
+        .tag.tw-inline-block.tw-text-xs.tw-text-white.tw-px-2.tw-py-1.tw-rounded.tw-ml-2(
             ng-if="ctrl.showTags"
             ng-attr-title="{{tag[0]}}"
             ng-repeat="tag in us.tags"
@@ -51,24 +46,24 @@
             ng-class="{'last':$last}"
         ) {{tag[0]}}
         - var hash = "#";
-        .belong-to-epic-pill(
+        .belong-to-epic-pill.tw-inline-block.tw-text-xs.tw-text-white.tw-px-2.tw-py-1.tw-rounded.tw-ml-2(
             ng-repeat="epic in us.epics"
             ng-style="{'background': epic.color}"
             ng-attr-title="#{hash}{{epic.ref}} {{epic.subject}}"
         )
 
-    .status(tg-us-status="us" on-update="ctrl.updateUserStoryStatus()")
-        a.us-status(href="", title="{{'BACKLOG.STATUS_NAME' | translate}}")
+    .status.tw-w-32.tw-flex-shrink-0(tg-us-status="us" on-update="ctrl.updateUserStoryStatus()")
+        a.us-status.tw-flex.tw-items-center.tw-gap-1.tw-text-xs.tw-text-gray-700.tw-no-underline(href="", title="{{'BACKLOG.STATUS_NAME' | translate}}")
             span.us-status-bind
-            tg-svg(
-                tg-check-permission="modify_us",
+            tg-svg.tw-text-gray-400(
+                tg-check-permission="modify_us"
                 svg-icon="icon-arrow-down"
             )
 
-    div.points(tg-backlog-us-points="us")
+    div.points.tw-w-20.tw-flex-shrink-0.tw-text-xs.tw-text-center.tw-text-gray-700(tg-backlog-us-points="us")
 
-    .us-option(tg-us-edit-selector, tg-check-permission="modify_us")
-        button.us-option-popup-button.js-popup-button(
+    .us-option.tw-w-8.tw-flex-shrink-0(tg-us-edit-selector, tg-check-permission="modify_us")
+        button.us-option-popup-button.js-popup-button.tw-bg-transparent.tw-border-0.tw-text-gray-400.hover_tw-text-gray-700.tw-cursor-pointer.tw-p-1(
           ng-class="{first: us.id === first_us_in_backlog}"
         )
             tg-svg(svg-icon="icon-more-vertical")

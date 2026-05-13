@@ -1,27 +1,22 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-ul.popover.us-option-popup
+ul.popover.us-option-popup.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-md.tw-shadow-lg.tw-py-1.tw-list-none.tw-m-0.tw-min-w-40
     li
-        button.e2e-edit.edit-story(
+        button.e2e-edit.edit-story.tw-w-full.tw-text-left.tw-flex.tw-items-center.tw-gap-2.tw-bg-transparent.tw-border-0.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-cursor-pointer.hover_tw-bg-gray-50(
             ng-click="ctrl.editUserStory(us.project, us.ref, $event)"
             tg-check-permission="modify_us"
         )
             tg-svg(svg-icon="icon-edit")
             span {{'COMMON.EDIT' | translate}}
     li
-        button.e2e-delete(
+        button.e2e-delete.tw-w-full.tw-text-left.tw-flex.tw-items-center.tw-gap-2.tw-bg-transparent.tw-border-0.tw-px-3.tw-py-2.tw-text-sm.tw-text-red-600.tw-cursor-pointer.hover_tw-bg-red-50(
             ng-click="ctrl.deleteUserStory(us)"
             tg-check-permission="delete_us"
         )
             tg-svg(svg-icon="icon-trash")
             span {{'COMMON.DELETE' | translate}}
     li
-        button.e2e-edit.move-to-top(
+        button.e2e-edit.move-to-top.tw-w-full.tw-text-left.tw-flex.tw-items-center.tw-gap-2.tw-bg-transparent.tw-border-0.tw-px-3.tw-py-2.tw-text-sm.tw-text-gray-700.tw-cursor-pointer.hover_tw-bg-gray-50(
             ng-click="ctrl.moveUsToTopOfBacklog(us)"
             tg-check-permission="modify_us"
         )

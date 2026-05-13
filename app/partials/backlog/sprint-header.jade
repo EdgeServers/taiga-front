@@ -1,37 +1,30 @@
-
-//- This source code is licensed under the terms of the
-//- GNU Affero General Public License found in the LICENSE file in
-//- the root directory of this source tree.
-//-
 //- Copyright (c) 2021-present Kaleidos INC
 
-
-
-.sprint-summary
-    .sprint-name-container
-        .sprint-name
-            button.compact-sprint(title="{{'BACKLOG.COMPACT_SPRINT' | translate}}")
+.sprint-summary.tw-flex.tw-items-center.tw-justify-between.tw-px-4.tw-py-3.tw-bg-white.tw-border.tw-border-gray-200.tw-rounded-lg
+    .sprint-name-container.tw-flex.tw-items-center.tw-gap-2.tw-min-w-0
+        .sprint-name.tw-flex.tw-items-center.tw-gap-2.tw-min-w-0
+            button.compact-sprint.tw-bg-transparent.tw-border-0.tw-text-gray-500.hover_tw-text-gray-900.tw-cursor-pointer.tw-flex-shrink-0(title="{{'BACKLOG.COMPACT_SPRINT' | translate}}")
                 tg-svg(svg-icon="icon-arrow-right")
-            a(
+            a.tw-text-sm.tw-font-semibold.tw-text-gray-900.tw-no-underline.tw-truncate.hover_tw-text-blue-600(
                 ng-if="::isVisible"
                 href="{{::taskboardUrl}}"
                 title="{{'BACKLOG.GO_TO_TASKBOARD' | translate}}"
             )
                 span {{::name}}
 
-        .sprint-date {{::estimatedDateRange}}
-    .sprint-points
-        a.edit-sprint(
+        .sprint-date.tw-text-xs.tw-text-gray-500 {{::estimatedDateRange}}
+    .sprint-points.tw-flex.tw-items-center.tw-gap-4
+        a.edit-sprint.tw-text-gray-500.hover_tw-text-blue-600(
             ng-if="::isEditable"
             href=""
             title="{{'BACKLOG.EDIT_SPRINT' | translate}}"
         )
             tg-svg(svg-icon="icon-edit")
         .sprint-info
-            ul
-                li
-                    span.number {{::closedPoints | number}}
-                    span.description(translate="BACKLOG.CLOSED_POINTS")
-                li
-                    span.number {{::totalPoints | number}}
-                    span.description(translate="BACKLOG.TOTAL_POINTS")
+            ul.tw-flex.tw-items-center.tw-gap-4.tw-m-0.tw-p-0.tw-list-none
+                li.tw-text-center
+                    span.number.tw-block.tw-text-sm.tw-font-semibold.tw-text-gray-900 {{::closedPoints | number}}
+                    span.description.tw-text-xs.tw-text-gray-500(translate="BACKLOG.CLOSED_POINTS")
+                li.tw-text-center
+                    span.number.tw-block.tw-text-sm.tw-font-semibold.tw-text-gray-900 {{::totalPoints | number}}
+                    span.description.tw-text-xs.tw-text-gray-500(translate="BACKLOG.TOTAL_POINTS")
