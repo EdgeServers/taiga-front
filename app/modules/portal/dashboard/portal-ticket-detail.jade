@@ -1,0 +1,44 @@
+.tw-min-h-screen.tw-bg-gray-50.tw-py-8.tw-px-4
+    .tw-max-w-3xl.tw-mx-auto
+        a.tw-text-sm.tw-text-blue-600.hover_tw-underline.tw-mb-6.tw-inline-block.tw-cursor-pointer(
+            ng-click="vm.back()"
+        ) ← Back to my tickets
+
+        div(ng-if="vm.loading").tw-text-gray-500.tw-text-sm Loading ticket…
+
+        div(ng-if="vm.error && !vm.loading").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-rounded-md.tw-p-4.tw-text-sm
+            | {{ vm.error | json }}
+
+        div(ng-if="!vm.loading && vm.ticket")
+            .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-6.tw-mb-4
+                .tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider Ticket &#35;{{ vm.ticket.sequence_no }}
+                h1.tw-text-xl.tw-font-bold.tw-text-gray-900.tw-mt-1 {{ vm.ticket.subject }}
+                .tw-text-sm.tw-text-gray-500.tw-mt-2 Opened {{ vm.ticket.created_at | date:'medium' }}
+
+            .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-6.tw-mb-4(ng-if="vm.ticket.body")
+                .tw-text-sm.tw-font-semibold.tw-text-gray-700.tw-mb-2 Original message
+                .tw-text-sm.tw-text-gray-700.tw-whitespace-pre-wrap.tw-break-words {{ vm.ticket.body }}
+
+            .tw-mb-4
+                h2.tw-text-sm.tw-font-semibold.tw-text-gray-700.tw-mb-3 Conversation ({{ vm.comments.length }})
+                div(ng-if="!vm.comments.length").tw-text-sm.tw-text-gray-400.tw-italic No replies yet.
+                .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-divide-y.tw-divide-gray-100(ng-if="vm.comments.length")
+                    .tw-p-4(ng-repeat="c in vm.comments track by c.id")
+                        .tw-flex.tw-items-center.tw-justify-between.tw-mb-2
+                            span.tw-text-sm.tw-font-medium.tw-text-gray-900 {{ c.author_name || 'Support' }}
+                            span.tw-text-xs.tw-text-gray-500 {{ c.created_at | date:'medium' }}
+                        .tw-text-sm.tw-text-gray-700.tw-whitespace-pre-wrap.tw-break-words {{ c.body }}
+
+            .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-6
+                h3.tw-text-sm.tw-font-semibold.tw-text-gray-700.tw-mb-3 Add a reply
+                form(ng-submit="vm.submitReply()")
+                    textarea.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.tw-min-h-24.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                        rows="4"
+                        ng-model="vm.reply.body"
+                        placeholder="Reply to support…"
+                    )
+                    .tw-mt-3.tw-text-right
+                        button.tw-inline-flex.tw-items-center.tw-px-4.tw-py-2.tw-rounded-md.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.hover_tw-bg-blue-700.disabled_tw-opacity-50.tw-transition(
+                            type="submit"
+                            ng-disabled="vm.submitting || !vm.reply.body"
+                        ) {{ vm.submitting ? 'Posting…' : 'Send reply' }}

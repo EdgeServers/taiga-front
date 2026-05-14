@@ -1,0 +1,43 @@
+.tw-min-h-screen.tw-bg-gray-50.tw-flex.tw-items-center.tw-justify-center.tw-px-4.tw-py-12
+    .tw-w-full.tw-max-w-md
+        a.tw-text-sm.tw-text-blue-600.hover_tw-underline.tw-mb-4.tw-inline-block(
+            tg-nav="portal:orgSlug={{vm.orgSlug}}"
+            ng-href="/portal/{{vm.orgSlug}}"
+        ) ← Back to portal
+
+        .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-8
+            h1.tw-text-2xl.tw-font-bold.tw-text-gray-900.tw-mb-1 Sign in
+            p.tw-text-sm.tw-text-gray-500.tw-mb-6 Sign in to view and reply to your support tickets.
+
+            div(ng-if="vm.error").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-rounded-md.tw-p-3.tw-mb-4.tw-text-sm
+                | {{ vm.error }}
+
+            form.tw-space-y-4(ng-submit="vm.submit()")
+                .tw-block
+                    label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-login-username") Username
+                    input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                        id="portal-login-username"
+                        type="text"
+                        autocomplete="username"
+                        autofocus
+                        required
+                        ng-model="vm.form.username"
+                    )
+                .tw-block
+                    label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-login-password") Password
+                    input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                        id="portal-login-password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        ng-model="vm.form.password"
+                    )
+                .tw-pt-2
+                    button.tw-w-full.tw-inline-flex.tw-items-center.tw-justify-center.tw-px-5.tw-py-3.tw-rounded-md.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-semibold.hover_tw-bg-blue-700.disabled_tw-opacity-50.tw-transition(
+                        type="submit"
+                        ng-disabled="vm.submitting"
+                    ) {{ vm.submitting ? 'Signing in…' : 'Sign in' }}
+
+            p.tw-text-sm.tw-text-gray-500.tw-text-center.tw-mt-6
+                | No account yet?&nbsp;
+                a.tw-text-blue-600.hover_tw-underline(ng-href="/portal/{{vm.orgSlug}}/register") Create one

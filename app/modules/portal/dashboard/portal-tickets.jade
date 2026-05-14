@@ -1,0 +1,42 @@
+.tw-min-h-screen.tw-bg-gray-50.tw-py-8.tw-px-4
+    .tw-max-w-4xl.tw-mx-auto
+        .tw-flex.tw-items-center.tw-justify-between.tw-mb-6
+            h1.tw-text-2xl.tw-font-bold.tw-text-gray-900 My tickets
+            div.tw-flex.tw-items-center.tw-gap-3
+                button.tw-inline-flex.tw-items-center.tw-px-4.tw-py-2.tw-rounded-md.tw-bg-blue-600.tw-text-white.tw-text-sm.tw-font-medium.hover_tw-bg-blue-700.tw-transition(
+                    type="button"
+                    ng-click="vm.goSubmit()"
+                ) + New ticket
+                button.tw-text-sm.tw-text-gray-500.hover_tw-text-gray-700(
+                    type="button"
+                    ng-click="vm.logout()"
+                ) Sign out
+
+        div(ng-if="vm.loading").tw-text-gray-500.tw-text-sm Loading tickets…
+
+        div(ng-if="vm.error && !vm.loading").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-rounded-md.tw-p-4.tw-text-sm
+            | {{ vm.error | json }}
+
+        div(ng-if="!vm.loading && !vm.error")
+            div(ng-if="vm.tickets.length === 0").tw-bg-white.tw-border.tw-border-dashed.tw-border-gray-300.tw-rounded-lg.tw-p-10.tw-text-center.tw-text-gray-500
+                p.tw-text-base.tw-font-medium.tw-mb-1 You don't have any tickets yet.
+                p.tw-text-sm Click "+ New ticket" to submit your first one.
+
+            .tw-bg-white.tw-rounded-lg.tw-border.tw-border-gray-200.tw-shadow-sm.tw-overflow-hidden(ng-if="vm.tickets.length > 0")
+                table.tw-w-full.tw-text-sm.tw-text-left
+                    thead.tw-bg-gray-50.tw-text-xs.tw-text-gray-500.tw-uppercase.tw-tracking-wider
+                        tr
+                            th.tw-px-4.tw-py-3.tw-font-medium Ref
+                            th.tw-px-4.tw-py-3.tw-font-medium Subject
+                            th.tw-px-4.tw-py-3.tw-font-medium Status
+                            th.tw-px-4.tw-py-3.tw-font-medium Last updated
+                    tbody.tw-divide-y.tw-divide-gray-100
+                        tr.hover_tw-bg-blue-50.tw-cursor-pointer.tw-transition(
+                            ng-repeat="t in vm.tickets track by t.id"
+                            ng-click="vm.open(t)"
+                        )
+                            td.tw-px-4.tw-py-3.tw-text-gray-500.tw-font-mono &#35;{{ t.sequence_no }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-900.tw-font-medium {{ t.subject }}
+                            td.tw-px-4.tw-py-3
+                                span.tw-inline-flex.tw-items-center.tw-bg-gray-100.tw-text-gray-700.tw-text-xs.tw-font-medium.tw-px-2.tw-py-1.tw-rounded-full {{ vm.statusName(t.status) }}
+                            td.tw-px-4.tw-py-3.tw-text-gray-500 {{ t.updated_at | date:'short' }}

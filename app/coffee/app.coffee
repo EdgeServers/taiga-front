@@ -173,6 +173,84 @@ configure = ($routeProvider, $locationProvider, $httpProvider, $provide, $tgEven
         }
     )
 
+    # Customer portal (EdgeServers): public/unauth landing + submit +
+    # magic-link, plus authenticated customer dashboard. The
+    # /portal/t/:token route is registered BEFORE /portal/:orgSlug so
+    # the literal "t" doesn't get swallowed as an orgSlug param.
+    $routeProvider.when("/portal/t/:token",
+        {
+            templateUrl: "portal/magic/portal-magic.html",
+            access: { requiresLogin: false },
+            title: "Ticket",
+            loader: true,
+            controller: "PortalMagic",
+            controllerAs: "vm"
+        }
+    )
+    # Order matters here too: more-specific paths first so
+    # /portal/:orgSlug/{submit,login,register,tickets} aren't shadowed
+    # by /portal/:orgSlug.
+    $routeProvider.when("/portal/:orgSlug/submit",
+        {
+            templateUrl: "portal/submit/portal-submit.html",
+            access: { requiresLogin: false },
+            title: "Submit a ticket",
+            loader: true,
+            controller: "PortalSubmit",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/portal/:orgSlug/login",
+        {
+            templateUrl: "portal/auth/portal-login.html",
+            access: { requiresLogin: false },
+            title: "Sign in",
+            loader: true,
+            controller: "PortalLogin",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/portal/:orgSlug/register",
+        {
+            templateUrl: "portal/auth/portal-register.html",
+            access: { requiresLogin: false },
+            title: "Create account",
+            loader: true,
+            controller: "PortalRegister",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/portal/:orgSlug/tickets/:id",
+        {
+            templateUrl: "portal/dashboard/portal-ticket-detail.html",
+            access: { requiresLogin: true },
+            title: "My ticket",
+            loader: true,
+            controller: "PortalTicketDetail",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/portal/:orgSlug/tickets",
+        {
+            templateUrl: "portal/dashboard/portal-tickets.html",
+            access: { requiresLogin: true },
+            title: "My tickets",
+            loader: true,
+            controller: "PortalTickets",
+            controllerAs: "vm"
+        }
+    )
+    $routeProvider.when("/portal/:orgSlug",
+        {
+            templateUrl: "portal/landing/portal-landing.html",
+            access: { requiresLogin: false },
+            title: "Support portal",
+            loader: true,
+            controller: "PortalLanding",
+            controllerAs: "vm"
+        }
+    )
+
     # Project
     $routeProvider.when("/project/new",
         {
@@ -1115,6 +1193,7 @@ modules = [
     "taigaProjects",
     "taigaOrganizations",
     "taigaHelpdesk",
+    "taigaPortal",
     "taigaRelatedTasks",
     "taigaBacklog",
     "taigaTaskboard",

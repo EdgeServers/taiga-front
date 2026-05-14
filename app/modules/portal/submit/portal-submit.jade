@@ -1,0 +1,81 @@
+.tw-min-h-screen.tw-bg-gray-50.tw-py-12.tw-px-4
+    .tw-max-w-xl.tw-mx-auto(ng-init="primary = vm.org.branding_primary_color || '#2563eb'")
+        a.tw-text-sm.tw-text-blue-600.hover_tw-underline.tw-mb-6.tw-inline-block.tw-cursor-pointer(
+            ng-click="vm.backHome()"
+        ) ← Back to portal
+
+        .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-8
+            div(ng-if="vm.loading").tw-text-gray-500.tw-text-sm Loading…
+
+            //- Pre-submit form
+            div(ng-if="!vm.loading && !vm.result && vm.org")
+                h1.tw-text-2xl.tw-font-bold.tw-text-gray-900.tw-mb-1 Submit a ticket
+                p.tw-text-sm.tw-text-gray-500.tw-mb-6 We'll email you a link to follow up on this ticket — keep an eye on your inbox.
+
+                div(ng-if="vm.error").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-rounded-md.tw-p-3.tw-mb-4.tw-text-sm
+                    | {{ vm.error | json }}
+
+                form.tw-space-y-4(ng-submit="vm.submit()")
+                    .tw-block
+                        label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-subject") Subject
+                        input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                            id="portal-subject"
+                            type="text"
+                            required
+                            maxlength="512"
+                            ng-model="vm.form.subject"
+                            placeholder="A short description of your issue"
+                        )
+
+                    .tw-block
+                        label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-body") Details
+                        textarea.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.tw-min-h-32.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                            id="portal-body"
+                            rows="6"
+                            ng-model="vm.form.body"
+                            placeholder="What happened, what you expected, anything we should know"
+                        )
+
+                    .tw-grid.tw-grid-cols-1.sm_tw-grid-cols-2.tw-gap-4
+                        .tw-block
+                            label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-email") Your email
+                            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                                id="portal-email"
+                                type="email"
+                                required
+                                ng-model="vm.form.requester_email"
+                                placeholder="you@example.com"
+                            )
+
+                        .tw-block
+                            label.tw-block.tw-text-sm.tw-font-medium.tw-text-gray-700.tw-mb-1(for="portal-name") Your name (optional)
+                            input.tw-w-full.tw-px-3.tw-py-2.tw-text-sm.tw-border.tw-border-gray-300.tw-rounded-md.focus_tw-ring-2.focus_tw-ring-blue-500.focus_tw-border-transparent(
+                                id="portal-name"
+                                type="text"
+                                ng-model="vm.form.requester_name"
+                                placeholder="Jane Doe"
+                            )
+
+                    .tw-pt-2
+                        button.tw-inline-flex.tw-items-center.tw-justify-center.tw-w-full.tw-px-5.tw-py-3.tw-rounded-md.tw-text-white.tw-text-sm.tw-font-semibold.tw-shadow-sm.hover_tw-opacity-90.disabled_tw-opacity-50.tw-transition(
+                            type="submit"
+                            ng-disabled="vm.submitting"
+                            ng-style="{'background-color': primary}"
+                        ) {{ vm.submitting ? 'Submitting…' : 'Submit ticket' }}
+
+            //- Post-submit success
+            div(ng-if="vm.result")
+                .tw-flex.tw-flex-col.tw-items-center.tw-text-center
+                    .tw-w-16.tw-h-16.tw-rounded-full.tw-bg-green-100.tw-flex.tw-items-center.tw-justify-center.tw-mb-4
+                        span.tw-text-2xl.tw-text-green-600 ✓
+                    h2.tw-text-xl.tw-font-bold.tw-text-gray-900.tw-mb-2 Ticket received
+                    p.tw-text-sm.tw-text-gray-600.tw-mb-1 Reference: #&#123;&#123; vm.result.sequence_no &#125;&#125;
+                    p.tw-text-sm.tw-text-gray-600.tw-mb-6 We've emailed you a private link to track and reply to this ticket. Save it somewhere safe — or bookmark this page.
+
+                    .tw-w-full.tw-bg-gray-50.tw-border.tw-border-gray-200.tw-rounded-md.tw-p-3.tw-mb-4.tw-text-xs.tw-text-gray-700.tw-break-all.tw-font-mono
+                        | {{ vm.result.portal_url }}
+
+                    a.tw-inline-flex.tw-items-center.tw-px-5.tw-py-3.tw-rounded-md.tw-text-white.tw-text-sm.tw-font-semibold.hover_tw-opacity-90.tw-transition.tw-no-underline(
+                        ng-href="{{vm.result.portal_url}}"
+                        ng-style="{'background-color': primary}"
+                    ) View my ticket

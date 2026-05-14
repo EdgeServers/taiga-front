@@ -1,0 +1,47 @@
+.tw-min-h-screen.tw-bg-gray-50.tw-flex.tw-items-center.tw-justify-center.tw-px-4.tw-py-12
+    .tw-w-full.tw-max-w-2xl(ng-init="primary = vm.org.branding_primary_color || '#2563eb'")
+        div(ng-if="vm.loading").tw-text-center.tw-text-gray-500 Loading portal…
+
+        div(ng-if="vm.error && !vm.loading").tw-bg-red-50.tw-border.tw-border-red-200.tw-text-red-700.tw-rounded-md.tw-p-4.tw-text-center
+            | {{ vm.error }}
+
+        .tw-bg-white.tw-rounded-lg.tw-shadow-sm.tw-border.tw-border-gray-200.tw-p-8(ng-if="!vm.loading && !vm.error && vm.org")
+            header.tw-text-center.tw-mb-6
+                img.tw-mx-auto.tw-h-16.tw-mb-4(
+                    ng-if="vm.org.branding_logo_url"
+                    ng-src="{{vm.org.branding_logo_url}}"
+                    alt="{{vm.org.name}}"
+                )
+                h1.tw-text-2xl.tw-font-bold.tw-text-gray-900 {{vm.org.name}}
+                p.tw-text-sm.tw-text-gray-500.tw-mt-1 Support portal
+
+            section.tw-text-gray-700.tw-text-base.tw-mb-8(ng-if="vm.org.branding_intro")
+                p {{vm.org.branding_intro}}
+
+            .tw-flex.tw-flex-col.tw-gap-3.sm_tw-flex-row.sm_tw-justify-center
+                button.tw-inline-flex.tw-items-center.tw-justify-center.tw-px-5.tw-py-3.tw-rounded-md.tw-text-white.tw-text-sm.tw-font-semibold.tw-shadow-sm.hover_tw-opacity-90.tw-transition(
+                    type="button"
+                    ng-if="vm.org.portal_public_submit_enabled"
+                    ng-click="vm.goSubmit()"
+                    ng-style="{'background-color': primary}"
+                ) + Submit a new ticket
+
+                button.tw-inline-flex.tw-items-center.tw-justify-center.tw-px-5.tw-py-3.tw-rounded-md.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-semibold.tw-border.tw-border-gray-300.hover_tw-bg-gray-50.tw-transition(
+                    type="button"
+                    ng-if="!vm.isAuthenticated"
+                    ng-click="vm.goLogin()"
+                ) Log in to view my tickets
+
+                button.tw-inline-flex.tw-items-center.tw-justify-center.tw-px-5.tw-py-3.tw-rounded-md.tw-bg-white.tw-text-gray-700.tw-text-sm.tw-font-semibold.tw-border.tw-border-gray-300.hover_tw-bg-gray-50.tw-transition(
+                    type="button"
+                    ng-if="vm.isAuthenticated"
+                    ng-click="vm.goDashboard()"
+                ) My tickets
+
+            .tw-text-center.tw-mt-6.tw-text-sm.tw-text-gray-500(ng-if="vm.org.portal_customer_register_enabled && !vm.isAuthenticated")
+                | New here?&nbsp;
+                a.tw-text-blue-600.hover_tw-underline.tw-cursor-pointer(ng-click="vm.goRegister()") Create a customer account
+
+            footer.tw-text-center.tw-mt-8.tw-pt-6.tw-border-t.tw-border-gray-100.tw-text-xs.tw-text-gray-400(ng-if="vm.org.support_email")
+                | Contact us at&nbsp;
+                a.tw-text-blue-600.hover_tw-underline(ng-href="mailto:{{vm.org.support_email}}") {{vm.org.support_email}}
